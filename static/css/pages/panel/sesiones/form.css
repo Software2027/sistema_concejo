@@ -1,0 +1,447 @@
+/* ========================================
+   SESIONES / FORM.CSS
+   Panel - Municipalidad de Malagueño
+   Color principal: #338c33
+   ======================================== */
+
+.container {
+    max-width: 900px;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+}
+
+h1 {
+    font-size: 2rem;
+    color: #2c3e50;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 3px solid #338c33;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+}
+
+/* ── ALERTAS ── */
+.alert {
+    padding: 1rem 1.25rem;
+    border-radius: 8px;
+    border-left: 4px solid transparent;
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+}
+.alert-danger { background: #ffebee; border-left-color: #c0392b; color: #c0392b; }
+
+/* ── SECCIONES ── */
+.form-section {
+    background: #fafcfc;
+    border: 1px solid #e8f0e8;
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.form-section h2 {
+    color: #338c33;
+    font-size: 1.15rem;
+    margin: 0 0 1.25rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #e0f0e0;
+}
+
+/* ── GRUPOS ── */
+.form-group { margin-bottom: 0; }
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: #2c3e50;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.form-group input[type="text"],
+.form-group input[type="datetime-local"],
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-family: inherit;
+    background: #fff;
+    transition: all 0.3s;
+    box-sizing: border-box;
+    color: #2c3e50;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: #338c33;
+    box-shadow: 0 0 0 4px rgba(51,140,51,0.1);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 90px;
+    line-height: 1.6;
+}
+
+/* Campo archivo PDF */
+.form-group input[type="file"] {
+    width: 100%;
+    padding: 0.75rem;
+    border: 2px dashed #a0c8a0;
+    border-radius: 8px;
+    background: #f5faf5;
+    cursor: pointer;
+    color: #2c3e50;
+    box-sizing: border-box;
+}
+.form-group input[type="file"]:hover {
+    border-color: #338c33;
+    background: #e8f2e8;
+}
+.form-group input[type="file"]::file-selector-button {
+    background: #338c33;
+    color: #fff;
+    padding: 0.45rem 1rem;
+    border: none;
+    border-radius: 6px;
+    margin-right: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.form-group input[type="file"]::file-selector-button:hover {
+    background: #267326;
+}
+
+/* Errores y ayuda */
+.error {
+    margin-top: 0.4rem;
+    padding: 0.4rem 0.75rem;
+    background: #ffebee;
+    border-left: 4px solid #c0392b;
+    color: #c0392b;
+    font-size: 0.88rem;
+    border-radius: 0 4px 4px 0;
+    font-weight: 500;
+}
+.help-text {
+    display: block;
+    margin-top: 0.4rem;
+    font-size: 0.83rem;
+    color: #5a6b7a;
+    font-style: italic;
+}
+.pdf-hint {
+    margin-top: 0.75rem;
+    font-size: 0.82rem;
+    color: #7a8c9a;
+    font-style: italic;
+}
+
+/* ── GRID 2 COLUMNAS ── */
+.grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    align-items: start;
+}
+
+/* ── GRID PDF ── */
+.grid-pdf {
+    display: grid;
+    grid-template-columns: 1fr 200px;
+    gap: 2rem;
+    align-items: start;
+}
+
+/* ── CARD PDF ── */
+.pdf-card {
+    border: 2px solid #e0f0e0;
+    border-radius: 12px;
+    background: #fff;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(51,140,51,0.08);
+    min-height: 140px;
+    transition: box-shadow 0.3s;
+}
+.pdf-card:hover { box-shadow: 0 6px 24px rgba(51,140,51,0.14); }
+
+.pdf-card-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem 1rem;
+    gap: 0.5rem;
+    min-height: 140px;
+    text-align: center;
+}
+.pdf-icono { font-size: 2.5rem; line-height: 1; }
+.pdf-icono--muted { opacity: 0.3; }
+.pdf-card-label { font-size: 0.82rem; font-weight: 600; color: #267326; text-transform: uppercase; letter-spacing: 0.5px; margin: 0; }
+.pdf-card-label--muted { color: #a0b0a0; }
+
+.btn-ver-pdf {
+    display: inline-block;
+    padding: 0.4rem 1rem;
+    background: #338c33;
+    color: #fff;
+    border-radius: 20px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.1s;
+    margin-top: 0.25rem;
+}
+.btn-ver-pdf:hover { background: #267326; transform: scale(1.03); }
+.pdf-card-aviso { font-size: 0.8rem; color: #267326; font-weight: 500; margin: 0.25rem 0 0; }
+.pdf-nombre { font-size: 0.78rem; color: #5a6b7a; word-break: break-all; max-width: 180px; margin: 0; font-style: italic; }
+
+/* ── CHECKBOX VISIBILIDAD ── */
+.estado-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: #f5faf5;
+    padding: 0.85rem 1rem;
+    border-radius: 8px;
+    border-left: 4px solid #338c33;
+}
+.estado-toggle input[type="checkbox"] {
+    width: 1.2rem;
+    height: 1.2rem;
+    accent-color: #338c33;
+    cursor: pointer;
+}
+.estado-toggle label {
+    margin: 0;
+    font-weight: 500;
+    font-size: 0.95rem;
+    cursor: pointer;
+    text-transform: none;
+    color: #2c3e50;
+}
+
+/* ── ACCIONES ── */
+.form-actions {
+    margin: 2.5rem 0 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 2px solid #e0e8e0;
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.btn {
+    display: inline-block;
+    padding: 0.75rem 2rem;
+    font-size: 1rem;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s;
+    border: none;
+    font-family: inherit;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    box-sizing: border-box;
+}
+.btn-primary { background: #338c33; color: #fff; border: 2px solid #338c33; }
+.btn-primary:hover {
+    background: #267326; border-color: #267326;
+    transform: translateY(-2px); box-shadow: 0 4px 12px rgba(51,140,51,0.3);
+}
+.btn-secondary { background: #fff; color: #2c3e50; border: 2px solid #d0dae0; }
+.btn-secondary:hover {
+    background: #f0f5f0; border-color: #a0c8a0; transform: translateY(-2px);
+}
+.btn-link {
+    background: none; color: #338c33;
+    padding: 0.5rem 0; text-decoration: none;
+    font-weight: 500; text-transform: none; display: inline-block; margin-top: 0.5rem;
+}
+.btn-link:hover { color: #267326; text-decoration: underline; }
+
+/* ── RESPONSIVE ── */
+
+/* Tablet grande */
+@media (max-width: 900px) {
+    .container {
+        padding: 0 1.25rem;
+        margin: 1.5rem auto;
+    }
+
+    .grid-2,
+    .grid-pdf {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+    }
+
+    .pdf-card {
+        max-width: 260px;
+        margin: 0 auto;
+    }
+}
+
+/* Tablet / móvil grande */
+@media (max-width: 768px) {
+    .container {
+        padding: 0 1rem;
+        margin: 1rem auto;
+    }
+
+    h1 {
+        font-size: 1.6rem;
+        margin-bottom: 1.25rem;
+    }
+
+    .form-section {
+        padding: 1.25rem 1rem;
+        margin-bottom: 1.25rem;
+        border-radius: 10px;
+    }
+
+    .form-section h2 {
+        font-size: 1.05rem;
+        margin-bottom: 1rem;
+    }
+
+    .grid-2,
+    .grid-pdf {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+    }
+
+    .pdf-card {
+        max-width: 240px;
+        margin: 0 auto;
+    }
+
+    .form-actions {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.75rem;
+        margin: 1.5rem 0 1rem;
+    }
+
+    .form-actions .btn {
+        width: 100%;
+        text-align: center;
+        box-sizing: border-box;
+        justify-content: center;
+    }
+
+    .btn-link {
+        display: block;
+        text-align: center;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .alert {
+        padding: 0.85rem 1rem;
+        font-size: 0.9rem;
+    }
+}
+
+/* Móvil pequeño */
+@media (max-width: 480px) {
+    .container {
+        padding: 0 0.75rem;
+        margin: 0.75rem auto;
+    }
+
+    h1 {
+        font-size: 1.35rem;
+        padding-bottom: 0.6rem;
+        margin-bottom: 1rem;
+    }
+
+    .form-section {
+        padding: 1rem 0.85rem;
+        border-radius: 8px;
+    }
+
+    .form-section h2 {
+        font-size: 0.95rem;
+    }
+
+    .form-group label {
+        font-size: 0.85rem;
+    }
+
+    /* Sin zoom en iOS + área táctil cómoda */
+    .form-group input[type="text"],
+    .form-group input[type="datetime-local"],
+    .form-group select,
+    .form-group textarea {
+        padding: 0.7rem 0.9rem;
+        font-size: 16px;
+        border-radius: 6px;
+    }
+
+    .form-group input[type="file"] {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .pdf-card {
+        max-width: 200px;
+    }
+
+    .pdf-hint {
+        font-size: 0.78rem;
+        text-align: center;
+    }
+
+    .btn {
+        font-size: 0.95rem;
+        padding: 0.7rem 1.5rem;
+        min-height: 44px;
+        box-sizing: border-box;
+    }
+
+    .help-text { font-size: 0.82rem; }
+    .error     { font-size: 0.85rem; }
+}
+
+/* ========================================
+   BOTÓN GUARDANDO — agregar al final de
+   cada form.css (concejales/noticias/
+   ordenes/sesiones)
+   ======================================== */
+
+/* Estado de carga del botón */
+.btn--guardando {
+    opacity: 0.8;
+    cursor: not-allowed;
+    pointer-events: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Spinner circular */
+.btn-spinner {
+    display: inline-block;
+    width: 0.9rem;
+    height: 0.9rem;
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: btn-spin 0.7s linear infinite;
+    flex-shrink: 0;
+}
+
+@keyframes btn-spin {
+    to { transform: rotate(360deg); }
+}

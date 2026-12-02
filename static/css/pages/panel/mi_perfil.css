@@ -1,0 +1,497 @@
+/* ========================================
+   ESTILOS PARA MI PERFIL - PANEL DE ADMINISTRACIÓN
+   MUNICIPALIDAD DE MALAGUEÑO
+   Color principal: #338c33
+   ======================================== */
+
+/* Contenedor principal */
+.perfil-container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 1rem 2rem;
+}
+
+/* ========================================
+   HEADER
+   ======================================== */
+.perfil-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.perfil-header h1 {
+    font-size: 2rem;
+    color: #2c3e50;
+    margin: 0;
+    padding-bottom: 0.75rem;
+    border-bottom: 3px solid #338c33;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+}
+
+.perfil-header h1 i {
+    color: #338c33;
+    margin-right: .4rem;
+}
+
+/* ========================================
+   CARDS
+   ======================================== */
+.perfil-card {
+    background: #fff;
+    border: 1px solid #e8f0e8;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(51, 140, 51, 0.08);
+    margin-bottom: 1.5rem;
+    transition: box-shadow 0.3s ease;
+}
+
+.perfil-card:hover {
+    box-shadow: 0 6px 24px rgba(51, 140, 51, 0.12);
+}
+
+.perfil-card-header {
+    padding: .9rem 1.4rem;
+    border-bottom: 2px solid #e0f0e0;
+    background: #f5faf5;
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    font-weight: 600;
+    color: #2c3e50;
+    font-size: .95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.perfil-card-header i {
+    color: #338c33;
+}
+
+.perfil-card-body {
+    padding: 1.4rem;
+}
+
+/* ========================================
+   GRIDS DE LAYOUT
+   ======================================== */
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.form-row.single {
+    grid-template-columns: 1fr;
+}
+
+.readonly-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+/* ========================================
+   GRUPOS DE FORMULARIO
+   ======================================== */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: .35rem;
+    margin-bottom: .1rem;
+}
+
+.form-group label {
+    font-size: .82rem;
+    font-weight: 600;
+    color: #2c3e50;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    padding: .75rem 1rem;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: .93rem;
+    background: #fff;
+    color: #2c3e50;
+    transition: all 0.3s ease;
+    width: 100%;
+    box-sizing: border-box;
+    font-family:  'Ubuntu';
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #338c33;
+    box-shadow: 0 0 0 4px rgba(51, 140, 51, 0.1);
+}
+
+.form-group .helptext {
+    font-size: .85rem;
+    color: #5a6b7a;
+    font-style: italic;
+    margin-top: 0.4rem;
+}
+
+.form-group .errorlist {
+    list-style: none;
+    padding: 0;
+    margin: 0.4rem 0 0;
+}
+
+.form-group .errorlist li {
+    font-size: .82rem;
+    color: #c0392b;
+    padding: 0.4rem 0.75rem;
+    background-color: #ffebee;
+    border-left: 4px solid #c0392b;
+    border-radius: 0 4px 4px 0;
+    font-weight: 500;
+}
+
+/* ========================================
+   CAMPO DE ARCHIVO (FOTO)
+   ======================================== */
+.form-group input[type="file"] {
+    padding: 0.75rem;
+    border: 2px dashed #a0c8a0;
+    background-color: #f5faf5;
+    cursor: pointer;
+}
+
+.form-group input[type="file"]:hover {
+    border-color: #338c33;
+    background-color: #e8f2e8;
+}
+
+.form-group input[type="file"]::file-selector-button {
+    background-color: #338c33;
+    color: white;
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 6px;
+    margin-right: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.form-group input[type="file"]::file-selector-button:hover {
+    background-color: #267326;
+}
+
+/* ========================================
+   TEXTAREA
+   ======================================== */
+.form-group textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+/* ========================================
+   SECCIÓN DE FOTO - PREVIEW
+   ======================================== */
+.foto-preview-wrap {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    margin-bottom: 1rem;
+}
+
+.foto-preview {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #e0f0e0;
+    background: #f5faf5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    flex-shrink: 0;
+    transition: border-color 0.3s ease;
+}
+
+.foto-preview:hover {
+    border-color: #338c33;
+}
+
+.foto-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.foto-preview i {
+    font-size: 2rem;
+    color: #a0b0a0;
+}
+
+/* ========================================
+   CAMPOS DE SOLO LECTURA
+   ======================================== */
+.readonly-item {
+    display: flex;
+    flex-direction: column;
+    gap: .25rem;
+}
+
+.readonly-item .readonly-label {
+    font-size: .78rem;
+    font-weight: 600;
+    color: #5a6b7a;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+}
+
+.readonly-item .readonly-value {
+    padding: .75rem 1rem;
+    background: #f5faf5;
+    border: 2px solid #e0f0e0;
+    border-radius: 8px;
+    font-size: .93rem;
+    color: #2c3e50;
+    font-weight: 500;
+}
+
+.lock-note {
+    font-size: .85rem;
+    color: #5a6b7a;
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+    margin-top: .75rem;
+    padding: 0.5rem;
+    background-color: #f5faf5;
+    border-radius: 6px;
+    border-left: 3px solid #338c33;
+}
+
+.lock-note i {
+    color: #338c33;
+}
+
+/* ========================================
+   BANNER SIN FICHA
+   ======================================== */
+.sin-ficha-banner {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-radius: 12px;
+    padding: 1.2rem 1.4rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    gap: .75rem;
+    align-items: flex-start;
+    border-left: 4px solid #d97706;
+}
+
+.sin-ficha-banner i {
+    color: #d97706;
+    font-size: 1.3rem;
+    margin-top: .1rem;
+    flex-shrink: 0;
+}
+
+.sin-ficha-banner p {
+    margin: 0;
+    color: #92400e;
+    font-size: .92rem;
+    line-height: 1.5;
+}
+
+/* ========================================
+   ALERTAS
+   ======================================== */
+.alert {
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
+    margin-bottom: 1.25rem;
+    font-size: .9rem;
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    font-weight: 500;
+    border-left: 4px solid transparent;
+}
+
+.alert-success {
+    background: #e8f2e8;
+    color: #267326;
+    border-left-color: #338c33;
+}
+
+.alert-error {
+    background: #ffebee;
+    color: #c0392b;
+    border-left-color: #c0392b;
+}
+
+.alert-warning {
+    background: #fffbeb;
+    color: #92400e;
+    border-left-color: #d97706;
+}
+
+.alert-info {
+    background: #e8f4fb;
+    color: #1a5276;
+    border-left-color: #2980b9;
+}
+
+/* ========================================
+   BOTONES
+   ======================================== */
+.form-actions {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    padding-top: 1.5rem;
+    margin: 2.5rem 0 2rem;
+    border-top: 2px solid #e0e8e0;
+}
+
+.btn-guardar {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .75rem 2rem;
+    background: #338c33;
+    color: #fff;
+    border: 2px solid #338c33;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.btn-guardar:hover {
+    background: #267326;
+    border-color: #267326;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(51, 140, 51, 0.3);
+}
+
+.btn-cancelar {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .75rem 1.5rem;
+    background: transparent;
+    color: #2c3e50;
+    border: 2px solid #d0dae0;
+    border-radius: 50px;
+    font-size: .93rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.btn-cancelar:hover {
+    background: #f0f5f0;
+    border-color: #a0c8a0;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* ========================================
+   ANIMACIONES
+   ======================================== */
+@keyframes slideIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.perfil-card {
+    animation: slideIn 0.3s ease-out;
+}
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+@media (max-width: 768px) {
+    .perfil-container {
+        padding: 0 1rem 2rem;
+    }
+
+    .perfil-header h1 {
+        font-size: 1.75rem;
+    }
+
+    .form-row,
+    .readonly-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .btn-guardar,
+    .btn-cancelar {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .foto-preview-wrap {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .foto-preview {
+        width: 100px;
+        height: 100px;
+    }
+}
+
+@media (max-width: 480px) {
+    .perfil-header h1 {
+        font-size: 1.5rem;
+    }
+
+    .perfil-card-header {
+        font-size: 0.9rem;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+        padding: 0.6rem 0.8rem;
+        font-size: 16px; /* Evita zoom automático en iOS */
+    }
+
+    .form-group label {
+        font-size: 0.9rem;
+    }
+}
+
+/* ========================================
+   UTILIDADES
+   ======================================== */
+.text-primary {
+    color: #338c33 !important;
+}
+
+.bg-primary-light {
+    background-color: #f5faf5 !important;
+}
+
+.border-primary {
+    border-color: #338c33 !important;
+}

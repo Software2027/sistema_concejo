@@ -1,0 +1,193 @@
+/* ========================================
+   NOTICIAS / CONFIRMAR_ELIMINAR.CSS
+   Panel - Municipalidad de Malagueño
+   Color principal: #338c33
+   ======================================== */
+
+.container {
+    max-width: 600px;
+    margin: 3rem auto;
+    padding: 0 1.5rem;
+}
+
+/* ── CARD CENTRAL ── */
+.confirmar-card {
+    background: #fff;
+    border: 1px solid #e8f0e8;
+    border-radius: 16px;
+    padding: 2.5rem 2rem;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+}
+
+.confirmar-icono {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    opacity: 0.7;
+}
+
+.confirmar-card h1 {
+    font-size: 1.6rem;
+    color: #2c3e50;
+    margin: 0 0 0.5rem;
+    font-weight: 700;
+    padding: 0;
+    border: none;
+}
+
+.confirmar-tipo {
+    color: #5a6b7a;
+    margin-bottom: 1.5rem;
+    font-size: 1rem;
+}
+
+/* ── DETALLE DEL OBJETO ── */
+.confirmar-objeto {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    background: #f5faf5;
+    border: 1px solid #d0e8d0;
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 1.5rem;
+    text-align: left;
+}
+
+.confirmar-imagen {
+    width: 70px;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 2px solid #c0d8c0;
+    flex-shrink: 0;
+}
+
+.confirmar-titulo {
+    font-weight: 600;
+    color: #2c3e50;
+    font-size: 1rem;
+    margin: 0 0 0.4rem;
+    line-height: 1.4;
+}
+
+.confirmar-meta {
+    font-size: 0.85rem;
+    color: #5a6b7a;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+/* Badges */
+.badge {
+    display: inline-block;
+    padding: 0.2rem 0.65rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+.badge-publicada {
+    background: #e8f5e9;
+    color: #267326;
+    border: 1px solid #a0c8a0;
+}
+
+.badge-borrador {
+    background: #fff3e0;
+    color: #b07800;
+    border: 1px solid #f0c060;
+}
+
+/* ── ADVERTENCIA ── */
+.confirmar-advertencia {
+    background: #fff3e0;
+    border: 1px solid #f0c060;
+    border-left: 4px solid #e67e22;
+    border-radius: 8px;
+    padding: 0.85rem 1.1rem;
+    font-size: 0.9rem;
+    color: #7a4f00;
+    text-align: left;
+    margin-bottom: 2rem;
+    line-height: 1.5;
+}
+
+/* ── ACCIONES ── */
+.confirmar-acciones {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-block;
+    padding: 0.75rem 2rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s;
+    border: none;
+    font-family:  'Ubuntu';
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+}
+
+.btn-danger {
+    background: #c0392b;
+    color: #fff;
+    border: 2px solid #c0392b;
+}
+
+.btn-danger:hover {
+    background: #a93226;
+    border-color: #a93226;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(192,57,43,0.3);
+}
+
+.btn-secondary {
+    background: #fff;
+    color: #2c3e50;
+    border: 2px solid #d0dae0;
+}
+
+.btn-secondary:hover {
+    background: #f0f5f0;
+    border-color: #a0c8a0;
+    transform: translateY(-2px);
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 480px) {
+    .confirmar-card {
+        padding: 1.75rem 1.25rem;
+    }
+
+    .confirmar-objeto {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .confirmar-meta {
+        justify-content: center;
+    }
+
+    .confirmar-acciones {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .confirmar-acciones .btn {
+        width: 100%;
+    }
+}

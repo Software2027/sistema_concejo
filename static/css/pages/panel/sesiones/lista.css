@@ -1,0 +1,411 @@
+/* ========================================
+   SESIONES / LISTA.CSS
+   Panel - Municipalidad de Malagueño
+   Color principal: #338c33
+   ======================================== */
+
+.container {
+    max-width: 1100px;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+}
+
+/* ── ENCABEZADO ── */
+.page-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 3px solid #338c33;
+}
+
+.page-header h1 {
+    font-size: 2rem;
+    color: #2c3e50;
+    margin: 0 0 0.25rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.page-subtitle {
+    color: #5a6b7a;
+    font-size: 0.95rem;
+    margin: 0;
+}
+
+/* ── ALERTAS ── */
+.alert {
+    padding: 0.9rem 1.25rem;
+    border-radius: 8px;
+    border-left: 4px solid transparent;
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+}
+.alert-success { background: #e8f2e8; border-left-color: #338c33; color: #267326; }
+.alert-error   { background: #ffebee; border-left-color: #c0392b; color: #c0392b; }
+
+/* ── FILTROS ── */
+.filtros-card {
+    background: #fafcfc;
+    border: 1px solid #e8f0e8;
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.filtros-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.filtro-group label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #2c3e50;
+    margin-bottom: 0.35rem;
+}
+
+.filtro-group input,
+.filtro-group select {
+    width: 100%;
+    padding: 0.6rem 0.9rem;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    background: #fff;
+    transition: border-color 0.2s;
+    box-sizing: border-box;
+}
+
+.filtro-group input:focus,
+.filtro-group select:focus {
+    outline: none;
+    border-color: #338c33;
+    box-shadow: 0 0 0 3px rgba(51, 140, 51, 0.1);
+}
+
+.filtros-acciones {
+    display: flex;
+    gap: 0.75rem;
+}
+
+/* ── TABLA ── */
+.tabla-card {
+    background: #fff;
+    border: 1px solid #e8f0e8;
+    border-radius: 12px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.tabla {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.tabla thead tr {
+    background: #f0f7f0;
+    border-bottom: 2px solid #d0e8d0;
+}
+
+.tabla th {
+    padding: 0.85rem 1rem;
+    text-align: left;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #338c33;
+    white-space: nowrap;
+}
+
+.tabla tbody tr {
+    border-bottom: 1px solid #f0f4f0;
+    transition: background 0.15s;
+}
+
+.tabla tbody tr:last-child { border-bottom: none; }
+.tabla tbody tr:hover { background: #f8fcf8; }
+
+.tabla td {
+    padding: 0.85rem 1rem;
+    vertical-align: middle;
+    font-size: 0.95rem;
+    color: #2c3e50;
+}
+
+/* Columnas */
+.col-titulo   { min-width: 180px; }
+.col-fecha    { width: 110px; white-space: nowrap; }
+.col-lugar    { min-width: 140px; }
+.col-carga    { width: 100px; white-space: nowrap; }
+.col-pdf      { width: 80px; text-align: center; }
+.col-estado   { width: 80px; text-align: center; }
+.col-acciones { width: 90px; }
+
+/* Título */
+.orden-titulo {
+    display: block;
+    font-weight: 500;
+    color: #2c3e50;
+    line-height: 1.4;
+}
+
+/* Fechas */
+.fecha-carga { display: block; font-weight: 500; }
+.hora-carga  { display: block; font-size: 0.78rem; color: #8a9ba8; }
+
+/* Botón PDF */
+.btn-pdf {
+    display: inline-block;
+    padding: 0.3rem 0.7rem;
+    background: #e8f0fb;
+    border: 1px solid #b0c8f0;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #1a5276;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.1s;
+    white-space: nowrap;
+}
+.btn-pdf:hover { background: #d0e4f8; transform: scale(1.05); }
+.sin-pdf { font-size: 0.8rem; color: #b0b8c0; font-style: italic; }
+
+/* Badges */
+.badge {
+    display: inline-block;
+    padding: 0.3rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+.badge-publicada { background: #e8f5e9; color: #267326; border: 1px solid #a0c8a0; }
+.badge-borrador  { background: #f5f5f5; color: #7a8c9a; border: 1px solid #d0d8e0; }
+.badge-proxima   {
+    background: #fff8e1;
+    color: #b07800;
+    border: 1px solid #f0c060;
+    margin-left: 0.5rem;
+    font-size: 0.72rem;
+}
+
+/* Acciones */
+.acciones { display: flex; gap: 0.4rem; align-items: center; }
+
+.btn-accion {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    font-size: 1rem;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.1s;
+    cursor: pointer;
+}
+.btn-editar   { background: #eef7ee; }
+.btn-eliminar { background: #fdecea; }
+.btn-editar:hover   { background: #d0ead0; transform: scale(1.1); }
+.btn-eliminar:hover { background: #f8c8c4; transform: scale(1.1); }
+
+/* ── PAGINACIÓN ── */
+.paginacion {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+}
+
+.pag-btn {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    border: 2px solid #d0e0d0;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #338c33;
+    text-decoration: none;
+    transition: all 0.2s;
+}
+.pag-btn:hover { background: #e8f2e8; border-color: #338c33; }
+.pag-activo    { background: #338c33; border-color: #338c33; color: #fff; cursor: default; }
+
+/* ── EMPTY STATE ── */
+.empty-state {
+    text-align: center;
+    padding: 4rem 2rem;
+    background: #fafcfc;
+    border: 2px dashed #c0d8c0;
+    border-radius: 12px;
+}
+.empty-icon { font-size: 3.5rem; margin-bottom: 1rem; opacity: 0.5; }
+.empty-state h3 { color: #2c3e50; font-size: 1.3rem; margin: 0 0 0.5rem; }
+.empty-state p  { color: #5a6b7a; margin-bottom: 1.5rem; }
+.empty-state a  { color: #fff; text-decoration: underline; }
+
+/* ── BOTONES ── */
+.btn {
+    display: inline-block;
+    padding: 0.7rem 1.75rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s;
+    border: none;
+    font-family: inherit;
+    letter-spacing: 0.4px;
+    box-sizing: border-box;
+}
+.btn-sm { padding: 0.5rem 1.25rem; font-size: 0.88rem; }
+.btn-primary { background: #338c33; color: #fff; border: 2px solid #338c33; }
+.btn-primary:hover {
+    background: #267326; border-color: #267326;
+    transform: translateY(-1px); box-shadow: 0 4px 12px rgba(51,140,51,0.3);
+}
+.btn-secondary { background: #fff; color: #2c3e50; border: 2px solid #d0dae0; }
+.btn-secondary:hover {
+    background: #f0f5f0; border-color: #a0c8a0; transform: translateY(-1px);
+}
+.btn-icon { font-style: normal; margin-right: 0.25rem; }
+
+/* ── RESPONSIVE ── */
+
+/* Tablet grande */
+@media (max-width: 900px) {
+    .filtros-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 0.85rem;
+    }
+}
+
+/* Tablet / móvil grande */
+@media (max-width: 640px) {
+    .container {
+        padding: 0 0.85rem;
+    }
+
+    .page-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.75rem;
+    }
+
+    .page-header h1 {
+        font-size: 1.5rem;
+    }
+
+    .page-header .btn {
+        width: 100%;
+        text-align: center;
+        box-sizing: border-box;
+        justify-content: center;
+    }
+
+    .filtros-card {
+        padding: 1rem;
+    }
+
+    .filtros-grid {
+        grid-template-columns: 1fr;
+        gap: 0.85rem;
+    }
+
+    .filtros-acciones {
+        flex-direction: column;
+    }
+
+    .filtros-acciones .btn {
+        width: 100%;
+        text-align: center;
+        box-sizing: border-box;
+    }
+
+    /* Tabla con scroll horizontal — min-width cubre todas las columnas */
+    .tabla {
+        min-width: 620px;
+    }
+
+    .tabla th,
+    .tabla td {
+        padding: 0.7rem 0.75rem;
+        font-size: 0.88rem;
+    }
+
+    .badge {
+        font-size: 0.72rem;
+        padding: 0.25rem 0.6rem;
+    }
+}
+
+/* Móvil pequeño */
+@media (max-width: 480px) {
+    .container {
+        padding: 0 0.65rem;
+    }
+
+    .page-header h1 {
+        font-size: 1.3rem;
+    }
+
+    .filtro-group label {
+        font-size: 0.78rem;
+    }
+
+    /* Sin zoom en iOS */
+    .filtro-group input,
+    .filtro-group select {
+        font-size: 16px;
+        padding: 0.65rem 0.85rem;
+    }
+
+    .btn {
+        min-height: 44px;
+        box-sizing: border-box;
+    }
+
+    .btn-sm {
+        font-size: 0.9rem;
+        padding: 0.65rem 1rem;
+        min-height: 44px;
+    }
+
+    .tabla th,
+    .tabla td {
+        padding: 0.6rem 0.6rem;
+        font-size: 0.85rem;
+    }
+
+    .empty-state {
+        padding: 2.5rem 1rem;
+    }
+
+    .empty-state h3 {
+        font-size: 1.1rem;
+    }
+
+    .paginacion {
+        gap: 0.35rem;
+    }
+
+    .pag-btn {
+        padding: 0.45rem 0.8rem;
+        font-size: 0.85rem;
+    }
+}

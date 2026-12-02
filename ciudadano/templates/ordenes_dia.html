@@ -1,0 +1,245 @@
+{% extends "base/base_estilo1.html" %}
+{% load static %}
+
+{% block title %}Órdenes del Día - Concejo Deliberante de Malagueño{% endblock %}
+
+{% block css_extra %}
+<link rel="stylesheet" href="{% static 'css/pages/ciudadano/ordenes_dia.css' %}">
+{% endblock %}
+
+{% block nav_ordenes %}active{% endblock %}
+
+{% block contenido %}
+<div class="page-ordenes-dia"> 
+
+    <!-- ── HERO ── -->
+    <section class="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="hero-contenido">
+            <h1 class="hero-titulo">Órdenes del Día</h1>
+            <p class="hero-subtitulo">Documentos oficiales de las sesiones del Concejo</p>
+        </div>
+    </section>
+
+    <!-- ── FILTROS ── -->
+    <section class="filtros-section">
+        <div class="container">
+            <form method="get" class="filtros-wrapper" id="filtros-form">
+
+                <div class="filtro-grupo">
+                    <label for="anio" class="filtro-label">Año</label>
+                    <select id="anio" name="anio" class="filtro-select">
+                        <option value="">Todos</option>
+                        {% for fecha in anios_disponibles %}
+                            <option value="{{ fecha.year }}"
+                                {% if anio == fecha.year|stringformat:"s" %}selected{% endif %}>
+                                {{ fecha.year }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="filtro-grupo">
+                    <label for="mes" class="filtro-label">Mes</label>
+                    <select id="mes" name="mes" class="filtro-select">
+                        <option value="">Todos</option>
+                        <option value="1"  {% if mes == "1"  %}selected{% endif %}>Enero</option>
+                        <option value="2"  {% if mes == "2"  %}selected{% endif %}>Febrero</option>
+                        <option value="3"  {% if mes == "3"  %}selected{% endif %}>Marzo</option>
+                        <option value="4"  {% if mes == "4"  %}selected{% endif %}>Abril</option>
+                        <option value="5"  {% if mes == "5"  %}selected{% endif %}>Mayo</option>
+                        <option value="6"  {% if mes == "6"  %}selected{% endif %}>Junio</option>
+                        <option value="7"  {% if mes == "7"  %}selected{% endif %}>Julio</option>
+                        <option value="8"  {% if mes == "8"  %}selected{% endif %}>Agosto</option>
+                        <option value="9"  {% if mes == "9"  %}selected{% endif %}>Septiembre</option>
+                        <option value="10" {% if mes == "10" %}selected{% endif %}>Octubre</option>
+                        <option value="11" {% if mes == "11" %}selected{% endif %}>Noviembre</option>
+                        <option value="12" {% if mes == "12" %}selected{% endif %}>Diciembre</option>
+                    </select>
+                </div>
+
+                <div class="filtro-grupo busqueda-grupo">
+                    <input type="text" name="q" value="{{ q }}"
+                           class="busqueda-input" placeholder="Buscar por número o tema...">
+                    <button type="submit" class="busqueda-btn" aria-label="Buscar">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+
+                {% if anio or mes or q %}
+                    <a href="{% url 'ciudadano:ordenes_dia' %}" class="filtro-limpiar" title="Limpiar filtros">
+                        <i class="fas fa-times"></i> Limpiar
+                    </a>
+                {% endif %}
+
+            </form>
+
+            {% if anio or mes or q %}
+                <p class="filtros-resumen">
+                    {% if page_obj.paginator.count == 0 %}
+                        Sin resultados
+                    {% else %}
+                        {{ page_obj.paginator.count }} resultado{{ page_obj.paginator.count|pluralize }}
+                    {% endif %}
+                    {% if q %}para <strong>"{{ q }}"</strong>{% endif %}
+                    {% if anio %}en <strong>{{ anio }}</strong>{% endif %}
+                    {% if mes %}&mdash; mes {{ mes }}{% endif %}
+                </p>
+            {% endif %}
+        </div>
+    </section>
+
+    <!-- ── LISTADO ── -->
+    <section class="ordenes-section">
+        <div class="container">
+
+            {% if page_obj.object_list %}
+
+                <div class="ordenes-lista">
+                    {% for orden in page_obj %}
+
+                        {# Primera orden de la página = destacada #}
+                        <div class="orden-item {% if forloop.first and page_obj.number == 1 %}destacada{% endif %}">
+
+                            <!-- Bloque de fecha -->
+                            <div class="orden-fecha">
+                                <span class="fecha-dia">{{ orden.fecha|date:"d" }}</span>
+                                <span class="fecha-mes">{{ orden.fecha|date:"M"|upper }}</span>
+                                <span class="fecha-anio">{{ orden.fecha|date:"Y" }}</span>
+                            </div>
+
+                            <!-- Info principal -->
+                            <div class="orden-info">
+                                <div class="orden-header">
+                                    <span class="orden-numero">Orden del Día N° {{ orden.numero }}</span>
+                                    {# Badge: primero del año destacado #}
+                                    {% if forloop.first and page_obj.number == 1 %}
+                                        <span class="orden-badge orden-badge--reciente">Más reciente</span>
+                                    {% endif %}
+                                </div>
+
+                                <h3 class="orden-titulo">{{ orden.titulo }}</h3>
+
+                                <div class="orden-meta">
+                                    {% if orden.archivo_pdf %}
+                                        <span class="meta-item">
+                                            <i class="far fa-file-pdf"></i> PDF disponible
+                                        </span>
+                                    {% endif %}
+                                    <span class="meta-item">
+                                        <i class="far fa-clock"></i>
+                                        Cargado: {{ orden.fecha_carga|date:"d/m/Y" }}
+                                    </span>
+                                </div>
+
+                                {% if orden.archivo_pdf %}
+                                    <div class="orden-acciones">
+                                        <a href="{{ orden.archivo_pdf.url }}"
+                                           target="_blank"
+                                           class="btn-ver">
+                                            <i class="far fa-eye"></i> Ver online
+                                        </a>
+                                        <a href="{{ orden.archivo_pdf.url }}"
+                                           download
+                                           class="btn-descargar">
+                                            <i class="fas fa-download"></i> Descargar PDF
+                                        </a>
+                                    </div>
+                                {% else %}
+                                    <p class="sin-pdf">
+                                        <i class="fas fa-info-circle"></i>
+                                        El archivo PDF aún no está disponible.
+                                    </p>
+                                {% endif %}
+
+                            </div>
+                        </div>
+
+                    {% endfor %}
+                </div>
+
+                <!-- ── PAGINACIÓN ── -->
+                {% if page_obj.has_other_pages %}
+                <div class="paginacion-wrapper">
+                    <ul class="paginacion">
+
+                        <li class="page-item {% if not page_obj.has_previous %}disabled{% endif %}">
+                            <a class="page-link"
+                               href="{% if page_obj.has_previous %}?page={{ page_obj.previous_page_number }}&anio={{ anio }}&mes={{ mes }}&q={{ q }}{% else %}#{% endif %}">
+                                <i class="fas fa-chevron-left"></i>
+                            </a>
+                        </li>
+
+                        {% for i in page_obj.paginator.page_range %}
+                            {% if page_obj.number == i %}
+                                <li class="page-item active">
+                                    <span class="page-link">{{ i }}</span>
+                                </li>
+                            {% elif i > page_obj.number|add:"-3" and i < page_obj.number|add:"3" %}
+                                <li class="page-item">
+                                    <a class="page-link"
+                                       href="?page={{ i }}&anio={{ anio }}&mes={{ mes }}&q={{ q }}">
+                                        {{ i }}
+                                    </a>
+                                </li>
+                            {% endif %}
+                        {% endfor %}
+
+                        <li class="page-item {% if not page_obj.has_next %}disabled{% endif %}">
+                            <a class="page-link"
+                               href="{% if page_obj.has_next %}?page={{ page_obj.next_page_number }}&anio={{ anio }}&mes={{ mes }}&q={{ q }}{% else %}#{% endif %}">
+                                <i class="fas fa-chevron-right"></i>
+                            </a>
+                        </li>
+
+                    </ul>
+
+                    <p class="paginacion-info">
+                        Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}
+                        &mdash; {{ page_obj.paginator.count }} orden{{ page_obj.paginator.count|pluralize }} en total
+                    </p>
+                </div>
+                {% endif %}
+
+            {% else %}
+
+                <!-- ── EMPTY STATE ── -->
+                <div class="empty-state">
+                    <div class="empty-icono">📑</div>
+                    <h3 class="empty-titulo">
+                        {% if anio or mes or q %}
+                            No se encontraron resultados
+                        {% else %}
+                            Aún no hay órdenes del día publicadas
+                        {% endif %}
+                    </h3>
+                    <p class="empty-texto">
+                        {% if anio or mes or q %}
+                            Probá con otros filtros o
+                            <a href="{% url 'ciudadano:ordenes_dia' %}">consultá todas las órdenes</a>.
+                        {% else %}
+                            Las órdenes del día aparecerán aquí a medida que sean publicadas.
+                        {% endif %}
+                    </p>
+                </div>
+
+            {% endif %}
+
+        </div>
+    </section>
+
+</div>
+{% endblock %}
+
+{% block scripts_head %}
+<script>
+/* Auto-submit al cambiar año o mes */
+(function () {
+    const form  = document.getElementById('filtros-form');
+    const anio  = document.getElementById('anio');
+    const mes   = document.getElementById('mes');
+    if (form && anio) anio.addEventListener('change', () => form.submit());
+    if (form && mes)  mes.addEventListener('change',  () => form.submit());
+})();
+</script>
+{% endblock %}

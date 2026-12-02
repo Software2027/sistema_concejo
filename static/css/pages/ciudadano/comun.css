@@ -1,0 +1,382 @@
+/* ===================================================
+   ESTILOS COMUNES - APP CIUDADANO
+   Compartido entre concejales, noticias, ordenes_dia, contacto
+   Variables heredadas de index.css / base
+   =================================================== */
+
+:root {
+    --verde-principal: #338C33;
+    --verde-oscuro: #2a7a2a;
+    --verde-muy-oscuro: #1e5a1e;
+    --verde-fondo: #0f3d0f;
+    --verde-casi-negro: #0a2b0a;
+    --dorado-acento: #F4C542;
+    --texto-blanco: #ffffff;
+    --texto-oscuro: #1e293b;
+    --texto-gris: #475569;
+    --texto-gris-claro: #64748b;
+    --bg-gris: #f8fafc;
+    --borde-gris: #e2e8f0;
+    --sombra-suave: 0 4px 12px rgba(0, 0, 0, 0.1);
+    --sombra-media: 0 8px 24px rgba(0, 0, 0, 0.12);
+    --transition-base: 0.25s ease;
+    --transition-cubic: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ===================================================
+   PAGE HEADER (banner superior de cada página)
+   =================================================== */
+.page-header {
+    background: linear-gradient(135deg, var(--verde-casi-negro) 0%, var(--verde-muy-oscuro) 50%, var(--verde-oscuro) 100%);
+    padding: 3.5rem 0 3rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.page-header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+.page-header-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    position: relative;
+    z-index: 1;
+}
+
+.page-header-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    font-size: 0.85rem;
+}
+
+.page-header-breadcrumb a {
+    color: rgba(255, 255, 255, 0.75);
+    text-decoration: none;
+    transition: color var(--transition-base);
+}
+
+.page-header-breadcrumb a:hover {
+    color: var(--dorado-acento);
+}
+
+.page-header-breadcrumb span {
+    color: var(--dorado-acento);
+    font-weight: 600;
+}
+
+.page-header-breadcrumb i {
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 0.7rem;
+}
+
+.page-header-titulo {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--texto-blanco);
+    margin-bottom: 0.75rem;
+    line-height: 1.2;
+}
+
+.page-header-subtitulo {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 1rem;
+    max-width: 600px;
+}
+
+.page-header-meta {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 0.75rem;
+}
+
+.page-header-meta span {
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+/* ===================================================
+   SECCIÓN DECORADOR (reutilizable)
+   =================================================== */
+.seccion-decorador {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+    justify-content: center;
+}
+
+.seccion-decorador span {
+    color: var(--verde-principal);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    background: rgba(51, 140, 51, 0.08);
+    padding: 0.3rem 1rem;
+    border-radius: 999px;
+    border: 1px solid rgba(51, 140, 51, 0.2);
+}
+
+.seccion-titulo {
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: var(--texto-oscuro);
+    text-align: center;
+    margin-bottom: 0.5rem;
+    line-height: 1.3;
+}
+
+.seccion-subtitulo {
+    text-align: center;
+    color: var(--texto-gris);
+    font-size: 1rem;
+    margin-bottom: 2.5rem;
+}
+
+/* ===================================================
+   FILTROS (compartido entre noticias y órdenes)
+   =================================================== */
+.noticias-filtros-seccion,
+.ordenes-filtros-seccion {
+    background: var(--texto-blanco);
+    border-bottom: 1px solid var(--borde-gris);
+    padding: 1.5rem 0;
+}
+
+.noticias-filtros-form,
+.ordenes-filtros-form {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    align-items: flex-end;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+}
+
+.filtro-grupo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.filtro-grupo-busqueda {
+    flex: 1;
+    min-width: 200px;
+}
+
+.filtro-grupo label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--texto-gris);
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.filtro-select,
+.filtro-input {
+    padding: 0.55rem 1rem;
+    border: 1.5px solid var(--borde-gris);
+    border-radius: 8px;
+    font-size: 0.9rem;
+    color: var(--texto-oscuro);
+    background: var(--bg-gris);
+    transition: border-color var(--transition-base), box-shadow var(--transition-base);
+    outline: none;
+}
+
+.filtro-input {
+    min-width: 260px;
+}
+
+.filtro-select:focus,
+.filtro-input:focus {
+    border-color: var(--verde-principal);
+    box-shadow: 0 0 0 3px rgba(51, 140, 51, 0.12);
+    background: var(--texto-blanco);
+}
+
+.filtro-acciones {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+}
+
+/* ===================================================
+   BOTONES (complemento a los de index.css)
+   =================================================== */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 1.4rem;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all var(--transition-cubic);
+    border: 2px solid transparent;
+    cursor: pointer;
+}
+
+.btn-sm {
+    padding: 0.45rem 1rem;
+    font-size: 0.85rem;
+    border-radius: 8px;
+}
+
+.btn-primario {
+    background: var(--verde-principal);
+    color: var(--texto-blanco);
+    box-shadow: 0 4px 12px rgba(51, 140, 51, 0.25);
+}
+
+.btn-primario:hover {
+    background: var(--verde-oscuro);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(51, 140, 51, 0.3);
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--verde-principal);
+    border-color: var(--verde-principal);
+}
+
+.btn-outline:hover {
+    background: var(--verde-principal);
+    color: var(--texto-blanco);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(51, 140, 51, 0.2);
+}
+
+/* ===================================================
+   PAGINACIÓN
+   =================================================== */
+.paginacion {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--borde-gris);
+}
+
+.paginacion-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.55rem 1.2rem;
+    background: var(--texto-blanco);
+    border: 1.5px solid var(--borde-gris);
+    border-radius: 8px;
+    color: var(--texto-gris);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all var(--transition-base);
+}
+
+.paginacion-btn:hover {
+    border-color: var(--verde-principal);
+    color: var(--verde-principal);
+    background: rgba(51, 140, 51, 0.05);
+}
+
+.paginacion-numeros {
+    display: flex;
+    gap: 0.4rem;
+}
+
+.paginacion-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1.5px solid var(--borde-gris);
+    color: var(--texto-gris);
+    transition: all var(--transition-base);
+}
+
+.paginacion-num:hover {
+    border-color: var(--verde-principal);
+    color: var(--verde-principal);
+    background: rgba(51, 140, 51, 0.05);
+}
+
+.paginacion-num.activo {
+    background: var(--verde-principal);
+    border-color: var(--verde-principal);
+    color: var(--texto-blanco);
+}
+
+/* ===================================================
+   SIN RESULTADOS
+   =================================================== */
+.sin-resultados-container {
+    text-align: center;
+    padding: 4rem 2rem;
+}
+
+.sin-resultados-icon {
+    font-size: 3rem;
+    color: var(--borde-gris);
+    display: block;
+    margin-bottom: 1rem;
+}
+
+.sin-resultados {
+    color: var(--texto-gris-claro);
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+/* ===================================================
+   RESPONSIVE COMÚN
+   =================================================== */
+@media (max-width: 768px) {
+    .page-header-titulo {
+        font-size: 1.7rem;
+    }
+
+    .noticias-filtros-form,
+    .ordenes-filtros-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .filtro-grupo {
+        width: 100%;
+    }
+
+    .filtro-input,
+    .filtro-select {
+        width: 100%;
+    }
+
+    .filtro-acciones {
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    .paginacion {
+        flex-wrap: wrap;
+    }
+}

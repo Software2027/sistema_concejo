@@ -1,0 +1,154 @@
+{% extends "base/base_estilo1.html" %}
+{% load static %}
+
+{% block title %}Noticias - Concejo Deliberante de Malagueño{% endblock %}
+
+{% block css_extra %}
+<link rel="stylesheet" href="{% static 'css/pages/ciudadano/noticias.css' %}">
+{% endblock %}
+
+{% block nav_noticias %}active{% endblock %}
+
+{% block contenido %}
+<div class="page-noticias">
+    <!-- Hero section --> 
+    <section class="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="hero-contenido">
+            <h1 class="hero-titulo">Noticias</h1>
+            <p class="hero-subtitulo">Mantente informado sobre las últimas novedades</p>
+        </div>
+    </section>
+
+    <!-- Filtros de noticias -->
+    <section class="filtros-section">
+        <div class="container">
+            <div class="filtros-wrapper">
+                <form method="get" action="{% url 'ciudadano:noticias' %}" class="filtros-form">
+                    <div class="busqueda-wrapper">
+                        <input type="text" name="q" class="busqueda-input" placeholder="Buscar noticias..." value="{{ q }}">
+                        <button type="submit" class="busqueda-btn">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                    <!-- Por ahora comentamos el filtro de categorías hasta tener el campo en el modelo 
+                    <div class="categorias-wrapper">
+                        <select name="categoria" class="categorias-select">
+                            <option value="">Todas las categorías</option>
+                            <option value="sesiones">Sesiones</option>
+                            <option value="ordenanzas">Ordenanzas</option>
+                            <option value="eventos">Eventos</option>
+                            <option value="comunicados">Comunicados</option>
+                        </select>
+                    </div>
+                    -->
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Grid de noticias -->
+    <section class="noticias-section">
+        <div class="container">
+            {% if page_obj %}
+                <div class="noticias-grid">
+                    {% for noticia in page_obj %}
+                    <article class="noticia-card">
+                        <a href="{% url 'ciudadano:detalle_noticia' noticia.pk %}" class="card-link">
+                            <div class="card-imagen">
+                                {% if noticia.imagen %}
+                                    <img src="{{ noticia.imagen.url }}" alt="{{ noticia.titulo }}" class="noticia-img">
+                                {% else %}
+                                    <img src="{% static 'IMG/noticias/placeholder.jpg' %}" alt="{{ noticia.titulo }}" class="noticia-img">
+                                {% endif %}
+                                <!-- 
+                                <span class="noticia-categoria">
+                                    {% if noticia.categoria %}
+                                        {{ noticia.get_categoria_display }}
+                                    {% else %}
+                                        Noticia
+                                    {% endif %}
+                                </span>
+                                -->
+                            </div>
+                            <div class="card-info">
+                                <div class="noticia-meta">
+                                    <span class="noticia-fecha">
+                                        <i class="far fa-calendar-alt"></i> {{ noticia.fecha_publicacion|date:"d F, Y" }}
+                                    </span>
+                                </div>
+                                <h2 class="noticia-titulo">{{ noticia.titulo }}</h2>
+                                <p class="noticia-resumen">
+                                    {{ noticia.contenido|truncatewords:30 }}
+                                </p>
+                                <div class="noticia-footer">
+                                    <span class="leer-mas">Leer más <i class="fas fa-arrow-right"></i></span>
+                                </div>
+                            </div>
+                        </a>
+                    </article>
+                    {% endfor %}
+                </div>
+
+                <!-- Paginación -->
+                {% if page_obj.has_other_pages %}
+                <div class="paginacion-wrapper">
+                    <ul class="paginacion">
+                        {% if page_obj.has_previous %}
+                            <li class="page-item">
+                                <a class="page-link" href="?page={{ page_obj.previous_page_number }}{% if q %}&q={{ q }}{% endif %}">
+                                    <i class="fas fa-chevron-left"></i>
+                                </a>
+                            </li>
+                        {% else %}
+                            <li class="page-item disabled">
+                                <a class="page-link" href="#"><i class="fas fa-chevron-left"></i></a>
+                            </li>
+                        {% endif %}
+
+                        {% for i in page_obj.paginator.page_range %}
+                            {% if page_obj.number == i %}
+                                <li class="page-item active"><a class="page-link" href="#">{{ i }}</a></li>
+                            {% else %}
+                                <li class="page-item">
+                                    <a class="page-link" href="?page={{ i }}{% if q %}&q={{ q }}{% endif %}">{{ i }}</a>
+                                </li>
+                            {% endif %}
+                        {% endfor %}
+
+                        {% if page_obj.has_next %}
+                            <li class="page-item">
+                                <a class="page-link" href="?page={{ page_obj.next_page_number }}{% if q %}&q={{ q }}{% endif %}">
+                                    <i class="fas fa-chevron-right"></i>
+                                </a>
+                            </li>
+                        {% else %}
+                            <li class="page-item disabled">
+                                <a class="page-link" href="#"><i class="fas fa-chevron-right"></i></a>
+                            </li>
+                        {% endif %}
+                    </ul>
+                </div>
+                {% endif %}
+
+            {% else %}
+                <div class="empty-state">
+                    <div class="empty-icon">📰</div>
+                    <h3>No hay noticias disponibles</h3>
+                    <p>
+                        {% if q %}
+                            No se encontraron noticias que coincidan con "{{ q }}".
+                            <a href="{% url 'ciudadano:noticias' %}">Ver todas las noticias</a>
+                        {% else %}
+                            Pronto publicaremos las últimas novedades del Concejo Deliberante.
+                        {% endif %}
+                    </p>
+                </div>
+            {% endif %}
+        </div>
+    </section>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script src="{% static 'js/ciudadano/noticias.js' %}"></script>
+{% endblock %}

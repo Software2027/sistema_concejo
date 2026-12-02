@@ -1,0 +1,222 @@
+/* ========================================
+   CONCEJALES / LISTA
+   ======================================== */
+
+.page-concejales .hero-section {
+    background: linear-gradient(135deg, rgba(0,0,0,0.7), rgba(0,0,0,0.5)),
+                url('/static/IMG/concejales.jpeg') center/cover no-repeat;
+    background-attachment: fixed;
+    padding: 6rem 2rem;
+    text-align: center;
+    color: white;
+    min-height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.page-concejales .hero-titulo {
+    font-size: 3.5rem;
+    font-weight: 700;
+    font-family: 'Ubuntu', sans-serif;
+    color: white;
+    text-shadow: 0 0 5px white, 0 0 10px #338c33, 0 0 15px rgba(51,140,51,0.5);
+    position: relative;
+    display: inline-block;
+    padding-bottom: 15px;
+    margin-bottom: 1rem;
+}
+ 
+.page-concejales .hero-titulo::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 10%;
+    width: 80%; height: 3px;
+    background: linear-gradient(90deg, transparent, #338c33, white, #338c33, transparent);
+    border-radius: 2px;
+}
+
+.page-concejales .hero-subtitulo {
+    font-size: 1.2rem;
+    opacity: 0.95;
+    font-weight: 300;
+}
+
+/* Intro */
+.page-concejales .intro-section {
+    padding: 3.5rem 0;
+    background: #f9f9f9;
+}
+
+.page-concejales .intro-texto {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: #555;
+    font-family: 'Ubuntu', sans-serif;
+}
+
+/* Sección principal */
+.page-concejales .concejales-section {
+    padding: 4rem 0 6rem;
+}
+
+/* Wrapper: una columna de filas (una por partido) */
+.page-concejales .partidos-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+/* Fila de partido: flex centrado, sin wrap */
+.page-concejales .partido-fila {
+    display: flex;
+    flex-wrap: nowrap;         /* no rompe: todos en una sola línea */
+    justify-content: center;
+    gap: 1.5rem;
+}
+
+/* Card: ancho calculado para que 4 entren siempre en la fila */
+.page-concejales .concejal-card {
+    /* Máximo 4 por fila: (100% - 3 gaps de 1.5rem) / 4 */
+    flex: 0 0 calc((100% - 4.5rem) / 4);
+    max-width: 220px;
+    min-width: 140px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    text-decoration: none;
+    color: inherit;
+    padding: 2rem 1rem 1.5rem;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.07);
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+}
+
+.page-concejales .concejal-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 36px rgba(51,140,51,0.15);
+}
+
+/* Avatar redondo */
+.page-concejales .card-avatar {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin-bottom: 1.25rem;
+    flex-shrink: 0;
+    box-shadow: 0 4px 14px rgba(51,140,51,0.2);
+    transition: box-shadow 0.3s;
+}
+
+.page-concejales .concejal-card:hover .card-avatar {
+    box-shadow: 0 6px 20px rgba(51,140,51,0.35);
+}
+
+.page-concejales .avatar-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s;
+}
+
+.page-concejales .concejal-card:hover .avatar-img {
+    transform: scale(1.06);
+}
+
+/* Texto */
+.page-concejales .card-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.page-concejales .concejal-nombre {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #2c3e50;
+    font-family: 'Ubuntu', sans-serif;
+    margin: 0;
+    line-height: 1.3;
+}
+
+.page-concejales .concejal-cargo {
+    font-size: 0.75rem;
+    color: #338c33;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin: 0;
+}
+
+.page-concejales .concejal-partido {
+    font-size: 0.78rem;
+    color: #999;
+    margin: 0;
+}
+
+.page-concejales .ver-perfil {
+    margin-top: 0.75rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #338c33;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 0.25s, transform 0.25s;
+}
+
+.page-concejales .concejal-card:hover .ver-perfil {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Empty */
+.page-concejales .no-concejales {
+    text-align: center;
+    padding: 4rem;
+    color: #aaa;
+}
+.page-concejales .no-concejales h3 { color: #555; margin: 1rem 0 0.5rem; }
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+
+@media (max-width: 900px) {
+    /* En tablet: permitir wrap y que cada card ocupe ~45% (2 por fila) */
+    .page-concejales .partido-fila {
+        flex-wrap: wrap;
+    }
+    .page-concejales .concejal-card {
+        flex: 0 0 calc((100% - 1.5rem) / 2);
+        max-width: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .page-concejales .hero-titulo { font-size: 2.2rem; }
+    .page-concejales .hero-section { min-height: 250px; padding: 3rem 1rem; background-attachment: scroll; }
+}
+
+@media (max-width: 480px) {
+    /* En mobile: una sola columna */
+    .page-concejales .concejal-card {
+        flex: 0 0 100%;
+        max-width: 300px;
+    }
+}

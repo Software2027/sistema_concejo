@@ -1,0 +1,328 @@
+{% extends "base/base_estilo1.html" %}
+{% load static %}
+
+{% block title %}Inicio | Concejo Deliberante de Malagueño{% endblock %}
+
+{% block nav_inicio %}activo{% endblock %}
+
+{% block css_extra %}
+<link rel="stylesheet" href="{% static 'css/pages/ciudadano/index.css' %}">
+{% endblock %}
+
+{% block contenido %}
+
+<!-- ================================================== -->
+<!-- SECCIÓN 1 - HERO / VIDEO DE FONDO                  --> 
+<!-- ================================================== -->
+<section class="hero" id="hero">
+
+    <!-- Video de fondo -->
+    <video class="hero-video" autoplay muted loop playsinline>
+        <source src="{% static 'video/hero.mp4' %}" type="video/mp4">
+        <source src="{% static 'video/hero.webm' %}" type="video/webm">
+    </video>
+    <div class="hero-video-overlay"></div>
+
+    <!-- Contenido sobre el video -->
+    <div class="hero-content">
+        <div class="hero-content-inner">
+            <div class="hero-badge">
+                <i class="fas fa-landmark"></i>
+                <span>Municipalidad de Malagueño</span>
+            </div>
+            <h2 class="hero-titulo">
+                Honorable Concejo Deliberante<br>
+                <span class="hero-titulo-highlight">de Malagueño</span>
+            </h2>
+            <p class="hero-subtitulo">Transparencia y Participación Ciudadana</p>
+            <div class="hero-cta">
+                <a href="{% url 'ciudadano:ordenes_dia' %}" class="btn-hero-primario">
+                    <i class="fas fa-file-alt"></i>
+                    Órdenes del Día
+                </a>
+                <a href="#bienvenida" class="btn-hero-secundario">
+                    <i class="fas fa-chevron-down"></i>
+                    Conocer más
+                </a>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+<!-- ================================================== -->
+<!-- SECCIÓN 2 - BIENVENIDA                             -->
+<!-- ================================================== -->
+<section class="bienvenida" id="bienvenida">
+    <div class="bienvenida-inner">
+        <div class="bienvenida-texto">
+            <div class="seccion-decorador">
+                <span>Quiénes somos</span>
+            </div>
+            <h2 class="seccion-titulo texto-izquierda">Bienvenidos al Concejo Deliberante</h2>
+            <p>
+                El Concejo Deliberante de Malagueño es el órgano legislativo del municipio, integrado por
+                concejales elegidos democráticamente por la ciudadanía. Su función principal es sancionar
+                ordenanzas, resoluciones y declaraciones que regulan la vida municipal.
+            </p>
+            <p>
+                Trabajamos con transparencia y compromiso para que cada vecino pueda acceder a la
+                información pública de manera clara y oportuna.
+            </p>
+            <a href="{% url 'ciudadano:concejales' %}" class="btn btn-primario mt-sm">
+                <i class="fas fa-users"></i>
+                Conocer a los concejales
+            </a>
+        </div>
+        <div class="bienvenida-imagen">
+            <img src="{% static 'IMG/concejo_bienvenida.jpeg' %}" alt="Sesión del Concejo Deliberante de Malagueño">
+            <div class="bienvenida-imagen-badge">
+                <i class="fas fa-shield-alt"></i>
+                <span>Órgano legislativo municipal</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================================================== -->
+<!-- SECCIÓN 3 - BUSCADOR DE ORDENANZAS                -->
+<!-- ================================================== -->
+<section class="buscador-ordenanzas">
+    <div class="buscador-ordenanzas-inner">
+        <div class="buscador-contenido">
+            <div class="buscador-badge">
+                <i class="fas fa-gavel"></i>
+                <span>Normativas municipales</span>
+            </div>
+            <h2 class="buscador-titulo">Buscador de Ordenanzas</h2>
+            <p class="buscador-descripcion">
+                Consultá todas las ordenanzas, resoluciones y normativas del municipio de Malagueño 
+                de manera rápida y sencilla en nuestro sistema digital.
+            </p>
+            <div class="buscador-caracteristicas">
+                <div class="caracteristica">
+                    <i class="fas fa-search"></i>
+                    <span>Búsqueda avanzada</span>
+                </div>
+                <div class="caracteristica">
+                    <i class="fas fa-file-pdf"></i>
+                    <span>Descarga de documentos</span>
+                </div>
+                <div class="caracteristica">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Actualización permanente</span>
+                </div>
+            </div>
+            <a href="https://digesto.malagueno.gob.ar/" 
+               class="btn-buscador" 
+               target="_blank" 
+               rel="noopener noreferrer">
+                <i class="fas fa-external-link-alt"></i>
+                Ir al Buscador de Ordenanzas
+            </a>
+        </div>
+        <div class="buscador-imagen">
+            <img src="{% static 'IMG/bom.png' %}" 
+                 alt="Vista previa del Buscador de Ordenanzas de Malagueño"
+                 class="buscador-imagen-real">
+            <div class="buscador-imagen-badge">
+                <i class="fas fa-balance-scale"></i>
+                <span>Digesto Municipal</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================================================== -->
+<!-- SECCIÓN 3 - ACCESOS RÁPIDOS                        -->
+<!-- ================================================== -->
+<section class="accesos" id="accesos">
+    <div class="accesos-inner">
+        <div class="seccion-decorador">
+            <span>Navegación rápida</span>
+        </div>
+        <h2 class="seccion-titulo">¿Qué buscás hoy?</h2>
+        <p class="seccion-subtitulo">Accedé a la información más consultada del Concejo Deliberante</p>
+
+        <div class="accesos-grid">
+
+            <a href="{% url 'ciudadano:concejales' %}" class="acceso-card">
+                <div class="acceso-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="acceso-texto">
+                    <h3>Concejales y Personal</h3>
+                    <p>Conocé a tus representantes, su bloque político y datos de contacto.</p>
+                </div>
+                <span class="acceso-link">Ver más <i class="fas fa-arrow-right"></i></span>
+            </a>
+
+            <a href="{% url 'ciudadano:ordenes_dia' %}" class="acceso-card acceso-card-destacado">
+                <div class="acceso-icon">
+                    <i class="fas fa-file-alt"></i>
+                </div>
+                <div class="acceso-texto">
+                    <h3>Órdenes del Día</h3>
+                    <p>Consultá y descargá los documentos oficiales aprobados en sesión.</p>
+                </div>
+                <span class="acceso-link">Ver documentos <i class="fas fa-arrow-right"></i></span>
+            </a>
+
+            <a href="{% url 'ciudadano:noticias' %}" class="acceso-card">
+                <div class="acceso-icon">
+                    <i class="fas fa-newspaper"></i>
+                </div>
+                <div class="acceso-texto">
+                    <h3>Noticias</h3>
+                    <p>Últimas novedades e información institucional del Concejo.</p>
+                </div>
+                <span class="acceso-link">Leer noticias <i class="fas fa-arrow-right"></i></span>
+            </a>
+
+            <a href="{% url 'ciudadano:contacto' %}" class="acceso-card">
+                <div class="acceso-icon">
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <div class="acceso-texto">
+                    <h3>Contacto</h3>
+                    <p>Envianos tu consulta o comentario. Estamos para ayudarte.</p>
+                </div>
+                <span class="acceso-link">Escribinos <i class="fas fa-arrow-right"></i></span>
+            </a>
+
+        </div>
+    </div>
+</section>
+
+<!-- ================================================== -->
+<!-- SECCIÓN 4 - ÚLTIMAS NOTICIAS                       -->
+<!-- ================================================== -->
+<section class="ultimas-noticias" id="noticias">
+    <div class="ultimas-noticias-inner">
+
+        <div class="seccion-decorador">
+            <span>Novedades</span>
+        </div>
+        <h2 class="seccion-titulo">Últimas Noticias</h2>
+        <p class="seccion-subtitulo">Mantente informado sobre las actividades y decisiones del Concejo</p>
+
+        <div class="noticias-grid">
+            {% for noticia in ultimas_noticias %}
+            <article class="noticia-card">
+                <a href="{% url 'ciudadano:detalle_noticia' noticia.pk %}" class="noticia-card-img-link">
+                    {% if noticia.imagen %}
+                        <img src="{{ noticia.imagen.url }}" alt="{{ noticia.titulo }}" class="noticia-card-img">
+                    {% else %}
+                        <div class="noticia-card-img-placeholder">
+                            <i class="fas fa-newspaper"></i>
+                        </div>
+                    {% endif %}
+                </a>
+                <div class="noticia-card-body">
+                    <span class="noticia-fecha">
+                        <i class="far fa-calendar-alt"></i>
+                        {{ noticia.fecha_publicacion|date:"d \d\e F \d\e Y" }}
+                    </span>
+                    <h3 class="noticia-titulo">
+                        <a href="{% url 'ciudadano:detalle_noticia' noticia.pk %}">{{ noticia.titulo }}</a>
+                    </h3>
+                    <p class="noticia-extracto">{{ noticia.contenido|truncatewords:30 }}</p>
+                    <a href="{% url 'ciudadano:detalle_noticia' noticia.pk %}" class="noticia-leer-mas">
+                        Leer más <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </article>
+            {% empty %}
+            <p class="sin-resultados">No hay noticias publicadas aún.</p>
+            {% endfor %}
+        </div>
+
+        <div class="texto-centro mt-lg">
+            <a href="{% url 'ciudadano:noticias' %}" class="btn btn-outline">
+                <i class="fas fa-newspaper"></i>
+                Ver todas las noticias
+            </a>
+        </div>
+
+    </div>
+</section>
+
+<!-- ================================================== -->
+<!-- SECCIÓN 5 - PRÓXIMAS SESIONES                      -->
+<!-- ================================================== -->
+<section class="proximas-sesiones" id="sesiones">
+    <div class="proximas-sesiones-inner">
+
+        <div class="sesiones-encabezado">
+            <div class="seccion-decorador">
+                <span>Agenda</span>
+            </div>
+            <h2 class="seccion-titulo">Próximas Sesiones</h2>
+            <p class="seccion-subtitulo">Seguí el calendario de sesiones del Concejo Deliberante de Malagueño.</p>
+        </div>
+
+        <div class="sesiones-lista">
+            {% for sesion in proximas_sesiones %}
+            <div class="sesion-card">
+
+                <!-- Bloque de fecha -->
+                <div class="sesion-fecha-bloque">
+                    <span class="sesion-dia">{{ sesion.fecha|date:"d" }}</span>
+                    <span class="sesion-mes">{{ sesion.fecha|date:"M" }}</span>
+                    <span class="sesion-anio">{{ sesion.fecha|date:"Y" }}</span>
+                </div>
+
+                <!-- Info principal -->
+                <div class="sesion-body">
+                    <h4 class="sesion-titulo">{{ sesion.titulo }}</h4>
+
+                    <div class="sesion-meta">
+                        <span class="sesion-meta-item">
+                            <i class="far fa-clock"></i>
+                            {{ sesion.fecha|date:"H:i" }} hs
+                        </span>
+                        {% if sesion.lugar %}
+                        <span class="sesion-meta-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            {{ sesion.lugar }}
+                        </span>
+                        {% endif %}
+                    </div>
+
+                    {% if sesion.descripcion %}
+                    <p class="sesion-descripcion">{{ sesion.descripcion }}</p>
+                    {% endif %}
+                </div>
+ 
+                <!-- Acción PDF -->
+                <div class="sesion-acciones">
+                    {% if sesion.sesion_pdf %}
+                        <a href="{{ sesion.sesion_pdf.url }}" target="_blank" class="sesion-btn-pdf">
+                            <i class="fas fa-file-pdf"></i>
+                            Ver PDF
+                        </a>
+                    {% else %}
+                        <span class="sesion-sin-pdf">
+                            <i class="far fa-file-pdf"></i>
+                            Sin PDF
+                        </span>
+                    {% endif %}
+                </div>
+
+            </div>
+            {% empty %}
+            <div class="sesion-vacia">
+                <i class="far fa-calendar-times"></i>
+                <p>No hay sesiones programadas próximamente.</p>
+            </div>
+            {% endfor %}
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}
+
+{% block scripts_footer %}
+<script src="{% static 'js/ciudadano/home.js' %}"></script>
+{% endblock %}

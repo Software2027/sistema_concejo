@@ -1,0 +1,50 @@
+# ==========================================
+# Python y entorno virtual
+# ==========================================
+venv/
+.venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# ==========================================
+# Django
+# ==========================================
+# Ignorar archivos de migraciones pero conservar __init__.py
+*/migrations/*
+!*/migrations/__init__.py
+
+# Archivos estáticos recolectados y media subidos
+staticfiles/
+media/
+
+# Video pesado del hero (colocar manualmente en cada entorno)
+static/video/
+
+# Base de datos local, logs y variables de entorno
+db.sqlite3
+*.sqlite3
+*.log
+local_settings.py
+.env
+.env.*
+
+# ==========================================
+# Documentación local (enlazada a Obsidian)
+# ==========================================
+/docs
+/docs/
+
+# ==========================================
+# IDEs y Sistema Operativo
+# ==========================================
+.vscode/
+.idea/
+*.swp
+*.swo
+Thumbs.db
+Desktop.ini
+.DS_Store

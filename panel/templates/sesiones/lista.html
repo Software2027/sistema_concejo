@@ -1,0 +1,155 @@
+{% extends "base/base_estilo2.html" %}
+{% load static %}
+
+{% block title %}Próxima Sesión - Panel{% endblock %}
+{% block nav_sesiones %}active{% endblock %}
+
+{% block contenido %}
+<div class="container">
+
+    <div class="page-header">
+        <div>
+            <h1>Próxima Sesión</h1>
+            <p class="page-subtitle">Administrá las sesiones del Concejo Deliberante.</p>
+        </div>
+        <a href="{% url 'panel:sesion_crear' %}" class="btn btn-primary">
+            <span class="btn-icon">＋</span> Nueva sesión
+        </a>
+    </div>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="filtros-card">
+        <form method="get" class="filtros-form">
+            <div class="filtros-grid">
+                <div class="filtro-group">
+                    <label for="q">Buscar</label>
+                    <input type="text" id="q" name="q" value="{{ filtro_q }}" placeholder="Título o lugar...">
+                </div>
+                <div class="filtro-group">
+                    <label for="año">Año</label>
+                    <select id="año" name="año">
+                        <option value="">Todos</option>
+                        {% for fecha in años_disponibles %}
+                            <option value="{{ fecha.year }}" {% if filtro_año == fecha.year|stringformat:"s" %}selected{% endif %}>
+                                {{ fecha.year }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+            <div class="filtros-acciones">
+                <button type="submit" class="btn btn-primary btn-sm">Filtrar</button>
+                <a href="." class="btn btn-secondary btn-sm">Limpiar</a>
+            </div>
+        </form>
+    </div>
+
+    {% if sesiones %}
+        <div class="tabla-card">
+            <table class="tabla">
+                <thead>
+                    <tr>
+                        <th class="col-titulo">Título</th>
+                        <th class="col-fecha">Fecha y hora</th>
+                        <th class="col-lugar">Lugar</th>
+                        <th class="col-carga">Cargada</th>
+                        <th class="col-pdf">PDF</th>
+                        <th class="col-estado">Visible</th>
+                        <th class="col-acciones">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for sesion in sesiones %}
+                    <tr>
+                        <td class="col-titulo">
+                            <span class="orden-titulo">{{ sesion.titulo }}</span>
+                            {% if sesion.es_proxima %}
+                                <span class="badge badge-proxima">Próxima</span>
+                            {% endif %}
+                        </td>
+                        <td class="col-fecha">
+                            <span class="fecha-carga">{{ sesion.fecha|date:"d/m/Y" }}</span>
+                            <small class="hora-carga">{{ sesion.fecha|date:"H:i" }}</small>
+                        </td>
+                        <td class="col-lugar">
+                            {% if sesion.lugar %}
+                                {{ sesion.lugar }}
+                            {% else %}
+                                <span class="sin-pdf">—</span>
+                            {% endif %}
+                        </td>
+                        <td class="col-carga">
+                            <span class="fecha-carga">{{ sesion.fecha_carga|date:"d/m/Y" }}</span>
+                            <small class="hora-carga">{{ sesion.fecha_carga|date:"H:i" }}</small>
+                        </td>
+                        <td class="col-pdf">
+                            {% if sesion.sesion_pdf %}
+                                <a href="{{ sesion.sesion_pdf.url }}" target="_blank" class="btn-pdf" title="Ver PDF">📄 Ver</a>
+                            {% else %}
+                                <span class="sin-pdf">Sin PDF</span>
+                            {% endif %}
+                        </td>
+                        <td class="col-estado">
+                            {% if sesion.activa %}
+                                <span class="badge badge-publicada">Sí</span>
+                            {% else %}
+                                <span class="badge badge-borrador">No</span>
+                            {% endif %}
+                        </td>
+                        <td class="col-acciones">
+                            <div class="acciones">
+                                <a href="{% url 'panel:sesion_editar' sesion.pk %}" class="btn-accion btn-editar" title="Editar">✏️</a>
+                                <a href="{% url 'panel:sesion_eliminar' sesion.pk %}" class="btn-accion btn-eliminar" title="Eliminar">🗑️</a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% if sesiones.has_other_pages %}
+        <div class="paginacion">
+            {% if sesiones.has_previous %}
+                <a href="?page={{ sesiones.previous_page_number }}&q={{ filtro_q }}&año={{ filtro_año }}" class="pag-btn">‹ Anterior</a>
+            {% endif %}
+            {% for i in sesiones.paginator.page_range %}
+                {% if sesiones.number == i %}
+                    <span class="pag-btn pag-activo">{{ i }}</span>
+                {% elif i > sesiones.number|add:'-3' and i < sesiones.number|add:'3' %}
+                    <a href="?page={{ i }}&q={{ filtro_q }}&año={{ filtro_año }}" class="pag-btn">{{ i }}</a>
+                {% endif %}
+            {% endfor %}
+            {% if sesiones.has_next %}
+                <a href="?page={{ sesiones.next_page_number }}&q={{ filtro_q }}&año={{ filtro_año }}" class="pag-btn">Siguiente ›</a>
+            {% endif %}
+        </div>
+        {% endif %}
+
+    {% else %}
+        <div class="empty-state">
+            <div class="empty-icon">📅</div>
+            <h3>No hay sesiones cargadas</h3>
+            <p>
+                {% if filtro_q or filtro_año %}
+                    No se encontraron sesiones con los filtros aplicados.
+                    <a href=".">Limpiar filtros</a>
+                {% else %}
+                    Todavía no se cargó ninguna sesión.
+                {% endif %}
+            </p>
+            <a href="{% url 'panel:sesion_crear' %}" class="btn btn-primary">＋ Cargar primera sesión</a>
+        </div>
+    {% endif %}
+
+</div>
+{% endblock %}
+
+{% block css_extra %}
+    <link rel="stylesheet" href="{% static 'css/pages/panel/sesiones/lista.css' %}">
+{% endblock %}

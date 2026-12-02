@@ -1,0 +1,93 @@
+/* ===== MENSAJES DJANGO ===================================================== */
+
+.django-messages-container {
+    position: fixed;
+    top: 1.25rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: .6rem;
+    width: max-content;
+    max-width: min(520px, calc(100vw - 2rem));
+    pointer-events: none;   /* el contenedor no bloquea clics */
+}
+
+.django-message {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    padding: .75rem 1.1rem;
+    border-radius: 10px;
+    font-size: .93rem;
+    font-weight: 500;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, .13);
+    pointer-events: all;    /* los mensajes sí reciben clics */
+    animation: msgEntrar .3s ease;
+    transition: opacity .35s ease, transform .35s ease;
+}
+
+.django-message.saliendo {
+    opacity: 0;
+    transform: translateY(-8px);
+}
+
+/* Variantes por tipo */
+.django-message--success {
+    background: #f0fdf4;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+}
+.django-message--error {
+    background: #fef2f2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+}
+.django-message--warning {
+    background: #fffbeb;
+    color: #92400e;
+    border: 1px solid #fde68a;
+}
+.django-message--info {
+    background: #eff6ff;
+    color: #1e40af;
+    border: 1px solid #bfdbfe;
+}
+
+.django-message__icon {
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
+.django-message__text {
+    flex: 1;
+    line-height: 1.4;
+}
+
+.django-message__close {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.2rem;
+    line-height: 1;
+    padding: 0 .2rem;
+    color: inherit;
+    opacity: .55;
+    flex-shrink: 0;
+    transition: opacity .15s;
+}
+.django-message__close:hover { opacity: 1; }
+
+@keyframes msgEntrar {
+    from { opacity: 0; transform: translateY(-12px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .django-messages-container {
+        top: .75rem;
+        max-width: calc(100vw - 1.5rem);
+    }
+}

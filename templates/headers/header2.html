@@ -1,0 +1,156 @@
+{% load static %}
+
+<!-- ===== TOPBAR ===== -->
+<header class="panel-topbar">
+    <div class="topbar-left">
+        <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+            <i class="fas fa-bars"></i>
+        </button>
+        
+        <div class="topbar-brand">
+            <img src="{% static 'IMG/ISOLOGO_MUNICIPAL.png' %}" alt="Municipalidad de Malagueño" class="topbar-logo">
+            <span class="topbar-titulo">Panel de Administración</span>
+        </div>
+    </div>
+
+    <div class="topbar-right">
+        <!-- Menú de usuario -->
+        <div class="topbar-user" id="userMenuToggle">
+            <span class="user-name">{{ request.session.user_name|default:"Usuario" }}</span>
+            <span class="user-role user-role--{{ request.session.user_role }}">
+                {% if request.session.user_role == 'admin' %}
+                    Admin
+                {% elif request.session.user_role == 'secretaria' %}
+                    Secretaría
+                {% elif request.session.user_role == 'concejal' %}
+                    Concejal
+                {% endif %}
+            </span>
+            <i class="fas fa-chevron-down dropdown-icon"></i>
+        </div>
+
+        <!-- Dropdown de usuario -->
+        <div class="user-dropdown" id="userDropdown">
+            <a href="{% url 'panel:mi_perfil' %}" class="dropdown-item">
+                <i class="fas fa-user"></i>
+                <span>Mi Perfil</span>
+            </a>
+            
+            {% if request.session.user_role == 'admin' %}
+            <a href="{% url 'panel:concejales_lista' %}" class="dropdown-item">
+                <i class="fas fa-users-cog"></i>
+                <span>Gestión Concejales</span>
+            </a>
+            {% endif %}
+            
+            <div class="dropdown-divider"></div>
+            
+            <a href="{% url 'panel:logout' %}" class="dropdown-item dropdown-item--danger">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Cerrar Sesión</span>
+            </a>
+        </div>
+
+        <!-- Link al sitio público -->
+        <a href="{% url 'home' %}" class="topbar-link" target="_blank" title="Ver sitio público">
+            <i class="fas fa-external-link-alt"></i>
+        </a>
+    </div>
+</header>
+
+<!-- ===== SIDEBAR ===== -->
+<aside class="panel-sidebar" id="panelSidebar">
+    <nav class="sidebar-nav">
+        <ul class="sidebar-menu">
+            <!-- Dashboard -->
+            <li class="sidebar-item">
+                <a href="{% url 'panel:dashboard' %}" class="sidebar-link {% block nav_dashboard %}{% endblock %}">
+                    <i class="fas fa-chart-bar sidebar-icon"></i>
+                    <span class="sidebar-text">Dashboard</span>
+                </a>
+            </li>
+
+            <!-- Concejales - solo admin -->
+            {% if request.session.user_role == 'admin' %}
+            <li class="sidebar-item">
+                <a href="{% url 'panel:concejales_lista' %}" class="sidebar-link {% block nav_concejales %}{% endblock %}">
+                    <i class="fas fa-users sidebar-icon"></i>
+                    <span class="sidebar-text">Concejales</span>
+                </a>
+            </li>
+            {% endif %}
+
+            <!-- Mi Perfil - concejal y secretaría -->
+            {% if request.session.user_role == 'concejal' or request.session.user_role == 'secretaria' %}
+            <li class="sidebar-item">
+                <a href="{% url 'panel:mi_perfil' %}" class="sidebar-link {% block nav_mi_perfil %}{% endblock %}">
+                    <i class="fas fa-id-card sidebar-icon"></i>
+                    <span class="sidebar-text">Mi Perfil</span>
+                </a>
+            </li>
+            {% endif %}
+
+            <!-- Noticias - admin y secretaría -->
+            {% if request.session.user_role == 'admin' or request.session.user_role == 'secretaria' %}
+            <li class="sidebar-item">
+                <a href="{% url 'panel:noticias_lista' %}" class="sidebar-link {% block nav_noticias %}{% endblock %}">
+                    <i class="fas fa-newspaper sidebar-icon"></i>
+                    <span class="sidebar-text">Noticias</span>
+                </a>
+            </li>
+            {% endif %}
+
+            <!-- Órdenes del Día -->
+            <li class="sidebar-item">
+                {% if request.session.user_role == 'admin' or request.session.user_role == 'secretaria' %}
+                <a href="{% url 'panel:ordenes_lista' %}" class="sidebar-link {% block nav_ordenes %}{% endblock %}">
+                {% elif request.session.user_role == 'concejal' %}
+                <a href="{% url 'panel:ordenes_concejal' %}" class="sidebar-link {% block nav_ordenes_concejal %}{% endblock %}">
+                {% endif %}
+                    <i class="fas fa-file-alt sidebar-icon"></i>
+                    <span class="sidebar-text">Órdenes del Día</span>
+                </a>
+            </li>
+
+            <!-- Próxima Sesión - admin y secretaría -->
+            {% if request.session.user_role == 'admin' or request.session.user_role == 'secretaria' %}
+            <li class="sidebar-item">
+                <a href="{% url 'panel:sesiones_lista' %}" class="sidebar-link {% block nav_sesiones %}{% endblock %}">
+                    <i class="fas fa-calendar-alt sidebar-icon"></i>
+                    <span class="sidebar-text">Próxima Sesión</span>
+                </a>
+            </li>
+            {% endif %}
+
+            <!-- Contacto/Mensajes - admin y secretaría -->
+            {% if request.session.user_role == 'admin' or request.session.user_role == 'secretaria' %}
+            <li class="sidebar-item">
+                <a href="{% url 'panel:mensajes_lista' %}" class="sidebar-link {% block nav_contacto %}{% endblock %}">
+                    <i class="fas fa-envelope sidebar-icon"></i>
+                    <span class="sidebar-text">Contacto</span>
+                    {% if mensajes_no_leidos %}
+                        <span class="sidebar-badge">{{ mensajes_no_leidos }}</span>
+                    {% endif %}
+                </a>
+            </li>
+            {% endif %}
+
+            {% if request.session.user_role == 'admin' or request.session.user_role == 'secretaria' %}
+            <li class="sidebar-item">
+                <a href="{% url 'panel:audiencias_lista' %}" class="sidebar-link {% block nav_audiencias %}{% endblock %}">
+                    <i class="fas fa-bullhorn sidebar-icon"></i>
+                    <span class="sidebar-text">Audiencias Públicas</span>
+                </a>
+            </li>
+            {% endif %}
+        </ul>
+    </nav>
+
+    <!-- Footer del sidebar -->
+    <div class="sidebar-footer">
+        <span class="sidebar-version">Municipalidad de Malagueño</span>
+    </div>
+</aside>
+
+<!-- Overlay para mobile -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>

@@ -1,0 +1,426 @@
+/* ============================================
+   PANEL DE CONTACTO - LISTADO DE MENSAJES
+   Color institucional: #338c33
+   ============================================ */
+
+:root {
+    --verde:        #338c33;
+    --verde-dark:   #267326;
+    --verde-light:  #4aad4a;
+    --verde-bg:     #f0f8f0;
+    --verde-border: #c8e6c8;
+}
+
+/* ---- Contenedor ---- */
+.mensajes-container {
+    padding: 2rem;
+    background: #f8f9fa;
+    min-height: calc(100vh - 60px);
+}
+
+/* ---- Header ---- */
+.page-header { margin-bottom: 2rem; }
+
+.header-titulo {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.header-titulo h1 {
+    font-size: 2rem;
+    color: #333;
+    margin: 0;
+}
+
+.header-titulo h1 i {
+    color: var(--verde);
+    margin-right: 0.5rem;
+}
+
+.badge {
+    padding: 0.5rem 1rem;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.badge-warning { background: #ffc107; color: #856404; }
+.badge-success { background: #28a745; color: white; }
+
+/* ---- Filtros ---- */
+.filtros-section {
+    background: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.filtros-form {
+    display: flex;
+    gap: 4rem;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.search-box {
+    flex: 2;
+    min-width: 300px;
+    position: relative;
+}
+
+.search-box i {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #aaa;
+    pointer-events: none;
+}
+
+.search-input {
+    width: 100%;
+    padding: 0.8rem 1rem 0.8rem 2.5rem;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: var(--verde);
+    box-shadow: 0 0 0 3px rgba(51,140,51,0.12);
+}
+
+.filtros-select { flex: 1; min-width: 150px; }
+
+.select-estado {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 1rem;
+    background: white;
+    cursor: pointer;
+    transition: border-color 0.2s;
+}
+
+.select-estado:focus {
+    outline: none;
+    border-color: var(--verde);
+}
+
+.btn-filtrar {
+    padding: 0.8rem 1.5rem;
+    background: var(--verde);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: background 0.2s;
+}
+
+.btn-filtrar:hover { background: var(--verde-dark); }
+
+.btn-limpiar {
+    padding: 0.8rem 1.5rem;
+    background: #6c757d;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: background 0.2s;
+}
+
+.btn-limpiar:hover { background: #545b62; color: white; }
+
+/* ---- Tarjetas ---- */
+.mensajes-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.mensaje-card {
+    background: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    position: relative;
+    transition: transform 0.2s, box-shadow 0.2s;
+    border-left: 4px solid transparent;
+}
+
+.mensaje-card.no-leido {
+    border-left-color: var(--verde);
+    background: var(--verde-bg);
+}
+
+.mensaje-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+/* Header tarjeta */
+.mensaje-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+}
+
+.remitente-info {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.avatar {
+    width: 50px;
+    height: 50px;
+    background: var(--verde);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    flex-shrink: 0;
+}
+
+.remitente-detalle h3 {
+    margin: 0 0 0.3rem 0;
+    font-size: 1.1rem;
+    color: #333;
+}
+
+.contacto-info {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.contacto-info span {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.contacto-info i { color: var(--verde); font-size: 0.8rem; }
+
+.mensaje-fecha {
+    text-align: right;
+    color: #666;
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+
+.mensaje-fecha i { margin-right: 0.3rem; color: var(--verde); }
+
+.hora {
+    display: block;
+    font-size: 0.8rem;
+    color: #999;
+    margin-top: 0.2rem;
+}
+
+/* Contenido */
+.mensaje-contenido {
+    margin: 1rem 0;
+    padding-left: 4rem;
+}
+
+.mensaje-asunto {
+    font-size: 1.05rem;
+    color: #333;
+    margin: 0 0 0.4rem 0;
+}
+
+.mensaje-preview {
+    color: #666;
+    line-height: 1.6;
+    margin: 0;
+    font-size: 0.95rem;
+}
+
+/* Footer tarjeta */
+.mensaje-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid #eee;
+}
+
+.mensaje-estado { font-size: 0.9rem; }
+
+.estado-leido {
+    color: #28a745;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.estado-no-leido {
+    color: var(--verde);
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.estado-no-leido i { font-size: 0.6rem; }
+
+/* Botones acción */
+.mensaje-acciones {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.btn-accion {
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    text-decoration: none;
+    color: white;
+}
+
+.btn-accion:hover { transform: translateY(-1px); }
+
+.btn-accion.ver { background: var(--verde-light); }
+.btn-accion.ver:hover { background: var(--verde); }
+
+.btn-accion.marcar-leido { background: #28a745; }
+.btn-accion.marcar-leido:hover { background: #218838; }
+
+.btn-accion.marcar-no-leido { background: #ffc107; color: #856404; }
+.btn-accion.marcar-no-leido:hover { background: #e0a800; }
+
+/* Estado vacío */
+.no-mensajes {
+    text-align: center;
+    padding: 4rem 2rem;
+    background: white;
+    border-radius: 12px;
+}
+
+.no-mensajes-icon { font-size: 5rem; color: #ddd; margin-bottom: 1rem; }
+
+.no-mensajes h3 { font-size: 1.5rem; color: #333; margin-bottom: 0.5rem; }
+.no-mensajes p  { color: #666; margin-bottom: 2rem; }
+
+.btn-limpiar-grande {
+    padding: 1rem 2rem;
+    background: var(--verde);
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: background 0.2s;
+}
+
+.btn-limpiar-grande:hover { background: var(--verde-dark); color: white; }
+
+/* Paginación */
+.pagination-section {
+    margin-top: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.pagination-info { color: #666; font-size: 0.9rem; }
+
+.pagination { display: flex; gap: 0.3rem; }
+
+.page-link {
+    padding: 0.5rem 1rem;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    color: #333;
+    text-decoration: none;
+    transition: background 0.2s, border-color 0.2s;
+    min-width: 40px;
+    text-align: center;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.page-link:hover {
+    background: var(--verde-bg);
+    border-color: var(--verde-border);
+    color: var(--verde-dark);
+}
+
+.page-link.active {
+    background: var(--verde);
+    color: white;
+    border-color: var(--verde);
+    pointer-events: none;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 768px) {
+    .mensajes-container { padding: 1rem; }
+    .filtros-form { flex-direction: column; }
+    .search-box, .filtros-select { min-width: 100%; }
+    .btn-filtrar, .btn-limpiar { width: 100%; justify-content: center; }
+    .mensaje-header { flex-direction: column; gap: 0.5rem; }
+    .mensaje-fecha { text-align: left; width: 100%; padding-left: 4rem; }
+    .hora { display: inline; margin-left: 0.5rem; }
+    .mensaje-contenido { padding-left: 0; }
+    .contacto-info { flex-direction: column; gap: 0.3rem; }
+    .pagination-section { flex-direction: column; align-items: center; }
+}
+
+/* ---- Botón limpiar búsqueda (creado por JS) ---- */
+.search-clear-btn {
+    position: absolute;
+    right: 0.6rem;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    color: #aaa;
+    cursor: pointer;
+    width: 28px;
+    height: 28px;
+    display: none;        /* JS lo pone en flex cuando hay texto */
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 0.8rem;
+    transition: color 0.2s, background 0.2s;
+    padding: 0;
+}
+
+.search-clear-btn:hover {
+    color: #555;
+    background: #f0f0f0;
+}

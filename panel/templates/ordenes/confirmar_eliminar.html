@@ -1,0 +1,61 @@
+{% extends "base/base_estilo2.html" %}
+{% load static %}
+
+{% block title %}Eliminar Orden del Día - Panel{% endblock %}
+{% block nav_ordenes %}active{% endblock %}
+
+{% block contenido %}
+<div class="container">
+
+    <div class="confirmar-card">
+
+        <div class="confirmar-icono">🗑️</div>
+
+        <h1>Confirmar eliminación</h1>
+
+        <p class="confirmar-tipo">Estás a punto de eliminar una <strong>orden del día</strong>.</p>
+
+        <div class="confirmar-objeto">
+            <div class="confirmar-numero">{{ objeto.numero }}</div>
+            <div class="confirmar-detalle">
+                <p class="confirmar-titulo">{{ objeto.titulo }}</p>
+                <p class="confirmar-meta">
+                    Sesión: {{ objeto.fecha|date:"d/m/Y" }}
+                    &nbsp;·&nbsp;
+                    Cargada: {{ objeto.fecha_carga|date:"d/m/Y" }}
+                    &nbsp;·&nbsp;
+                    {% if objeto.publicada %}
+                        <span class="badge badge-publicada">Publicada</span>
+                    {% else %}
+                        <span class="badge badge-borrador">Borrador</span>
+                    {% endif %}
+                </p>
+                {% if objeto.archivo_pdf %}
+                    <p class="confirmar-pdf">
+                        📄 Tiene un archivo PDF adjunto que también será eliminado.
+                    </p>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="confirmar-advertencia">
+            ⚠️ Esta acción <strong>no se puede deshacer</strong>. La orden del día
+            {% if objeto.archivo_pdf %}y su archivo PDF {% endif %}serán eliminados permanentemente.
+        </div>
+
+        <form method="post">
+            {% csrf_token %}
+            <div class="confirmar-acciones">
+                <button type="submit" class="btn btn-danger">Sí, eliminar</button>
+                <a href="{% url 'panel:ordenes_lista' %}" class="btn btn-secondary">Cancelar</a>
+            </div>
+        </form>
+
+    </div>
+
+</div>
+{% endblock %}
+
+{% block css_extra %}
+    <link rel="stylesheet" href="{% static 'css/pages/panel/ordenes/confirmar_eliminar.css' %}">
+{% endblock %}

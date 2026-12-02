@@ -1,0 +1,187 @@
+{% extends "base/base_estilo2.html" %}
+{% load static %}
+
+{% block title %}Mi Perfil - Panel de Administración{% endblock %}
+{% block nav_mi_perfil %}active{% endblock %}
+
+{% block css_extra %}
+<link rel="stylesheet" href="{% static 'css/pages/panel/dashboard.css' %}">
+<link rel="stylesheet" href="{% static 'css/pages/panel/mi_perfil.css' %}">
+{% endblock %}
+
+{% block contenido %}
+<div class="perfil-container">
+
+    <div class="perfil-header">
+        <h1><i class="fas fa-id-card"></i> Mi Perfil</h1>
+    </div>
+
+    {% for message in messages %}
+    <div class="alert alert-{{ message.tags|default:'info' }}">
+        <i class="fas {% if message.tags == 'success' %}fa-check-circle{% elif message.tags == 'error' %}fa-times-circle{% elif message.tags == 'warning' %}fa-exclamation-triangle{% else %}fa-info-circle{% endif %}"></i>
+        {{ message }}
+    </div>
+    {% endfor %}
+
+    {% if not ficha %}
+    <!-- Sin ficha vinculada -->
+    <div class="sin-ficha-banner">
+        <i class="fas fa-exclamation-triangle"></i>
+        <p>Tu usuario todavía no tiene una ficha pública vinculada. El administrador puede asociarte una desde la sección <strong>Concejales</strong>. Por ahora solo podés cambiar tu contraseña de acceso al panel.</p>
+    </div>
+    {% endif %}
+
+    {# ── SECCIÓN 1: Ficha pública (solo si tiene ficha vinculada) ─────────── #}
+    {% if ficha %}
+    <form method="post" enctype="multipart/form-data" novalidate>
+        {% csrf_token %}
+        <input type="hidden" name="guardar_perfil" value="1">
+
+        <!-- Foto -->
+        <div class="perfil-card">
+            <div class="perfil-card-header">
+                <i class="fas fa-user"></i> Datos personales públicos
+            </div>
+            <div class="perfil-card-body">
+
+                <div class="form-group" style="margin-bottom:1.2rem;">
+                    <label>Fotografía</label>
+                    <div class="foto-preview-wrap">
+                        <div class="foto-preview">
+                            {% if ficha.foto %}
+                                <img src="{{ ficha.foto.url }}" alt="Foto">
+                            {% else %}
+                                <i class="fas fa-user-circle"></i>
+                            {% endif %}
+                        </div>
+                        <div style="flex:1;">
+                            {{ form_perfil.foto }}
+                            {% if form_perfil.foto.help_text %}
+                                <p class="helptext">{{ form_perfil.foto.help_text }}</p>
+                            {% endif %}
+                            {% if form_perfil.foto.errors %}
+                                <ul class="errorlist">{% for e in form_perfil.foto.errors %}<li>{{ e }}</li>{% endfor %}</ul>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="{{ form_perfil.nombre.id_for_label }}">{{ form_perfil.nombre.label }}</label>
+                        {{ form_perfil.nombre }}
+                        {% if form_perfil.nombre.errors %}<ul class="errorlist">{% for e in form_perfil.nombre.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+                    </div>
+                    <div class="form-group">
+                        <label for="{{ form_perfil.apellido.id_for_label }}">{{ form_perfil.apellido.label }}</label>
+                        {{ form_perfil.apellido }}
+                        {% if form_perfil.apellido.errors %}<ul class="errorlist">{% for e in form_perfil.apellido.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+                    </div>
+                </div>
+
+                <div class="form-row" style="margin-top:1rem;">
+                    <div class="form-group">
+                        <label for="{{ form_perfil.email.id_for_label }}">{{ form_perfil.email.label }}</label>
+                        {{ form_perfil.email }}
+                        {% if form_perfil.email.help_text %}<p class="helptext">{{ form_perfil.email.help_text }}</p>{% endif %}
+                        {% if form_perfil.email.errors %}<ul class="errorlist">{% for e in form_perfil.email.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+                    </div>
+                    <div class="form-group">
+                        <label for="{{ form_perfil.telefono.id_for_label }}">{{ form_perfil.telefono.label }}</label>
+                        {{ form_perfil.telefono }}
+                        {% if form_perfil.telefono.errors %}<ul class="errorlist">{% for e in form_perfil.telefono.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+                    </div>
+                </div>
+
+                <div class="form-row" style="margin-top:1rem;">
+                    <div class="form-group">
+                        <label for="{{ form_perfil.fecha_nacimiento.id_for_label }}">{{ form_perfil.fecha_nacimiento.label }}</label>
+                        {{ form_perfil.fecha_nacimiento }}
+                        {% if form_perfil.fecha_nacimiento.errors %}<ul class="errorlist">{% for e in form_perfil.fecha_nacimiento.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+                    </div>
+                    <div class="form-group">
+                        <label for="{{ form_perfil.lugar_nacimiento.id_for_label }}">{{ form_perfil.lugar_nacimiento.label }}</label>
+                        {{ form_perfil.lugar_nacimiento }}
+                        {% if form_perfil.lugar_nacimiento.errors %}<ul class="errorlist">{% for e in form_perfil.lugar_nacimiento.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+                    </div>
+                </div>
+
+                <div class="form-row single" style="margin-top:1rem;">
+                    <div class="form-group">
+                        <label for="{{ form_perfil.formacion_academica.id_for_label }}">{{ form_perfil.formacion_academica.label }}</label>
+                        {{ form_perfil.formacion_academica }}
+                        {% if form_perfil.formacion_academica.errors %}<ul class="errorlist">{% for e in form_perfil.formacion_academica.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+                    </div>
+                </div>
+
+                <div class="form-row single" style="margin-top:1rem;">
+                    <div class="form-group">
+                        <label for="{{ form_perfil.funcion_publica.id_for_label }}">{{ form_perfil.funcion_publica.label }}</label>
+                        {{ form_perfil.funcion_publica }}
+                        {% if form_perfil.funcion_publica.errors %}<ul class="errorlist">{% for e in form_perfil.funcion_publica.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+                    </div>
+                </div>
+
+                <div class="form-row single" style="margin-top:1rem;">
+                    <div class="form-group">
+                        <label for="{{ form_perfil.funcion_privada.id_for_label }}">{{ form_perfil.funcion_privada.label }}</label>
+                        {{ form_perfil.funcion_privada }}
+                        {% if form_perfil.funcion_privada.errors %}<ul class="errorlist">{% for e in form_perfil.funcion_privada.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+                    </div>
+                </div>
+
+                <div class="form-row single" style="margin-top:1rem;">
+                    <div class="form-group">
+                        <label for="{{ form_perfil.otras.id_for_label }}">{{ form_perfil.otras.label }}</label>
+                        {{ form_perfil.otras }}
+                        {% if form_perfil.otras.errors %}<ul class="errorlist">{% for e in form_perfil.otras.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Datos institucionales (solo lectura) -->
+        <div class="perfil-card">
+            <div class="perfil-card-header">
+                <i class="fas fa-landmark"></i> Datos institucionales
+            </div>
+            <div class="perfil-card-body">
+                <div class="readonly-grid">
+                    <div class="readonly-item">
+                        <span class="readonly-label">Partido / Bloque</span>
+                        <span class="readonly-value">{{ ficha.partido|default:"—" }}</span>
+                    </div>
+                    <div class="readonly-item">
+                        <span class="readonly-label">Cargo</span>
+                        <span class="readonly-value">{{ ficha.get_cargo_display|default:"—" }}</span>
+                    </div>
+                    <div class="readonly-item">
+                        <span class="readonly-label">Período de gestión</span>
+                        <span class="readonly-value">{{ ficha.get_periodo_gestion|default:"—" }}</span>
+                    </div>
+                    <div class="readonly-item">
+                        <span class="readonly-label">Estado</span>
+                        <span class="readonly-value">{% if ficha.activo %}Activo{% else %}Inactivo{% endif %}</span>
+                    </div>
+                </div>
+                <p class="lock-note">
+                    <i class="fas fa-lock"></i>
+                    Estos datos solo pueden ser modificados por el administrador.
+                </p>
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn-guardar">
+                <i class="fas fa-save"></i> Guardar cambios
+            </button>
+            <a href="{% url 'panel:dashboard' %}" class="btn-cancelar">
+                <i class="fas fa-arrow-left"></i> Volver
+            </a>
+        </div>
+    </form>
+    {% endif %}
+
+</div>
+{% endblock %}

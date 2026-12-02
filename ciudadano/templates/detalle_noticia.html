@@ -1,0 +1,108 @@
+{% extends "base/base_estilo1.html" %}
+{% load static %}
+
+{% block title %}{{ noticia.titulo }} - Concejo Deliberante de Malagueño{% endblock %}
+
+{% block css_extra %}
+<link rel="stylesheet" href="{% static 'css/pages/ciudadano/detalle_noticia.css' %}">
+{% endblock %}
+
+{% block contenido %}
+<div class="page-detalle-noticia">
+
+    <!-- Hero con imagen de la noticia -->
+    <section class="hero-noticia" style="background-image: url('{% if noticia.imagen %}{{ noticia.imagen.url }}{% else %}{% static 'IMG/noticias/placeholder-hero.jpg' %}{% endif %}')">
+        <div class="hero-overlay"></div>
+        <div class="hero-contenido">
+            <div class="container">
+                <h1 class="hero-titulo">{{ noticia.titulo }}</h1>
+                <div class="hero-meta">
+                    <span class="meta-fecha">
+                        <i class="far fa-calendar-alt"></i>
+                        {{ noticia.fecha_publicacion|date:"d \d\e F \d\e Y" }}
+                    </span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contenido -->
+    <section class="contenido-section">
+        <div class="container">
+            <div class="contenido-grid">
+
+                <!-- Artículo principal -->
+                <article class="noticia-articulo">
+                    <div class="noticia-contenido">
+                        {{ noticia.contenido|linebreaks }}
+                    </div>
+
+                    <!-- Botón volver -->
+                    <div class="volver-section">
+                        <a href="{% url 'ciudadano:noticias' %}" class="btn-volver">
+                            <i class="fas fa-arrow-left"></i> Volver a noticias
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Sidebar -->
+                <aside class="noticia-sidebar">
+
+                    <!-- Noticias recientes -->
+                    <div class="sidebar-widget recientes-widget">
+                        <h3 class="widget-titulo">Noticias recientes</h3>
+                        {% if recientes %}
+                        <ul class="recientes-lista">
+                            {% for reciente in recientes %}
+                            <li class="reciente-item">
+                                <a href="{% url 'ciudadano:detalle_noticia' reciente.pk %}" class="reciente-link">
+                                    <span class="reciente-titulo">{{ reciente.titulo|truncatechars:60 }}</span>
+                                    <span class="reciente-fecha">{{ reciente.fecha_publicacion|date:"d M, Y" }}</span>
+                                </a>
+                            </li>
+                            {% endfor %}
+                        </ul>
+                        {% else %}
+                        <p class="sin-resultados">No hay otras noticias disponibles.</p>
+                        {% endif %}
+                    </div>
+
+                </aside>
+            </div>
+        </div>
+    </section>
+
+    <!-- Noticias relacionadas -->
+    {% if relacionadas %}
+    <section class="relacionadas-section">
+        <div class="container">
+            <h2 class="relacionadas-titulo">Noticias relacionadas</h2>
+            <div class="relacionadas-grid">
+                {% for rel in relacionadas %}
+                <article class="relacionada-card">
+                    <a href="{% url 'ciudadano:detalle_noticia' rel.pk %}" class="card-link">
+                        <div class="card-imagen">
+                            {% if rel.imagen %}
+                                <img src="{{ rel.imagen.url }}" alt="{{ rel.titulo }}">
+                            {% else %}
+                                <img src="{% static 'IMG/noticias/placeholder-small.jpg' %}" alt="{{ rel.titulo }}">
+                            {% endif %}
+                        </div>
+                        <div class="card-info">
+                            <h3 class="card-titulo">{{ rel.titulo|truncatechars:70 }}</h3>
+                            <span class="card-fecha">{{ rel.fecha_publicacion|date:"d M, Y" }}</span>
+                        </div>
+                    </a>
+                </article>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+    {% endif %}
+
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/ciudadano/detalle_noticia.js' %}"></script>
+{% endblock %}

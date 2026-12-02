@@ -1,0 +1,104 @@
+{% extends "base/base_estilo2.html" %}
+{% load static %}
+
+{% block title %}Detalle del Mensaje - Panel{% endblock %}
+{% block nav_contacto %}active{% endblock %}
+
+{% block css_extra %}
+<link rel="stylesheet" href="{% static 'css/pages/panel/contacto/detalle.css' %}">
+{% endblock %}
+
+{% block contenido %}
+<div class="detalle-container">
+    <!-- Header con navegación -->
+    <div class="detalle-header">
+        <div class="nav-actions">
+            <a href="{% url 'panel:mensajes_lista' %}" class="btn-volver">
+                <i class="fas fa-arrow-left"></i> Volver al listado
+            </a>
+        </div>
+        
+        <div class="acciones-header">
+            <form method="post" action="{% url 'panel:mensaje_marcar_leido' mensaje.id %}" class="form-marcar-header" style="display: inline;">
+                {% csrf_token %}
+                <button type="submit" class="btn-marcar {% if mensaje.leido %}marcado{% endif %}">
+                    <i class="fas {% if mensaje.leido %}fa-envelope{% else %}fa-envelope-open{% endif %}"></i>
+                    {% if mensaje.leido %}Marcar como no leído{% else %}Marcar como leído{% endif %}
+                </button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Contenido del mensaje -->
+    <div class="mensaje-detalle-card">
+        <div class="mensaje-metadata">
+            <div class="remitente-principal">
+                <div class="avatar-grande">
+                    {{ mensaje.nombre|make_list|first|upper }}
+                </div>
+                <div class="info-principal">
+                    <h1>{{ mensaje.nombre }}</h1>
+                    <div class="contacto-detalle">
+                        <span><i class="fas fa-envelope"></i> {{ mensaje.email }}</span>
+                        {% if mensaje.telefono %}
+                        <span><i class="fas fa-phone"></i> {{ mensaje.telefono }}</span>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            
+            <div class="fecha-detalle">
+                <i class="far fa-calendar-alt"></i>
+                <div>
+                    <span class="fecha">{{ mensaje.fecha|date:"l, d \d\e F \d\e Y" }}</span>
+                    <span class="hora">{{ mensaje.fecha|date:"H:i" }} hs</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="asunto-detalle">
+            <h2>{{ mensaje.asunto }}</h2>
+            <div class="estado-detalle">
+                {% if mensaje.leido %}
+                <span class="badge-leido"><i class="fas fa-check-circle"></i> Leído</span>
+                {% else %}
+                <span class="badge-no-leido"><i class="fas fa-circle"></i> No leído</span>
+                {% endif %}
+            </div>
+        </div>
+        
+        <div class="contenido-detalle">
+            {{ mensaje.mensaje|linebreaks }}
+        </div>
+    </div>
+    
+    <!-- Información adicional -->
+    <div class="info-adicional">
+        <div class="info-card">
+            <h3><i class="fas fa-info-circle"></i> Información del mensaje</h3>
+            <div class="info-grid">
+                <div class="info-item">
+                    <span class="info-label">ID del mensaje:</span>
+                    <span class="info-value">#{{ mensaje.id }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Recibido:</span>
+                    <span class="info-value">{{ mensaje.fecha|date:"d/m/Y H:i:s" }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Estado:</span>
+                    <span class="info-value">
+                        {% if mensaje.leido %}Leído{% else %}No leído{% endif %}
+                    </span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Teléfono:</span>
+                    <span class="info-value">
+                        {% if mensaje.telefono %}{{ mensaje.telefono }}{% else %}No proporcionado{% endif %}
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

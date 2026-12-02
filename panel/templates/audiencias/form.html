@@ -1,0 +1,380 @@
+{% extends "base/base_estilo2.html" %}
+{% load static %}
+
+{% block title %}{{ accion }} Audiencia Pública - Panel{% endblock %}
+{% block nav_audiencias %}active{% endblock %}
+
+{% block contenido %}
+<div class="container">
+
+    <div class="page-header">
+        <div>
+            <h1>{{ accion }} Audiencia Pública</h1>
+            <p class="page-subtitle">
+                {% if accion == 'Crear' %}
+                    Completá los datos para crear una nueva audiencia pública.
+                {% else %}
+                    Editá los datos de la audiencia pública.
+                {% endif %}
+            </p>
+        </div>
+        <a href="{% url 'panel:audiencias_lista' %}" class="btn btn-secondary">
+            <span class="btn-icon">←</span> Volver
+        </a>
+    </div>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    {% if not usuario.role == 'admin' %}
+    <div class="alert-info-box">
+        <span class="icono">ℹ️</span>
+        <div>
+            <strong>Nota:</strong> Como secretaría, las audiencias se guardarán como <strong>borrador</strong>.
+            El administrador deberá publicarlas o cancelarlas.
+        </div>
+    </div>
+    {% endif %}
+
+    <div class="form-card">
+        <form method="post" enctype="multipart/form-data" novalidate>
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                {% for error in form.non_field_errors %}
+                    <div class="alert alert-error">{{ error }}</div>
+                {% endfor %}
+            {% endif %}
+
+            <div class="form-row">
+
+                <!-- Título -->
+                <div class="form-group form-group--full">
+                    <label for="{{ form.titulo.id_for_label }}">
+                        Título <span class="required">*</span>
+                    </label>
+                    {{ form.titulo }}
+                    {% if form.titulo.errors %}
+                        {% for error in form.titulo.errors %}
+                            <div class="error-message">{{ error }}</div>
+                        {% endfor %}
+                    {% endif %}
+                    <small class="help-text">{{ form.titulo.help_text }}</small>
+                </div>
+
+                <!-- Descripción -->
+                <div class="form-group form-group--full">
+                    <label for="{{ form.descripcion.id_for_label }}">
+                        Descripción <span class="required">*</span>
+                    </label>
+                    {{ form.descripcion }}
+                    {% if form.descripcion.errors %}
+                        {% for error in form.descripcion.errors %}
+                            <div class="error-message">{{ error }}</div>
+                        {% endfor %}
+                    {% endif %}
+                    <small class="help-text">{{ form.descripcion.help_text }}</small>
+                </div>
+
+                <!-- Fecha -->
+                <div class="form-group">
+                    <label for="{{ form.fecha.id_for_label }}">
+                        Fecha <span class="required">*</span>
+                    </label>
+                    {{ form.fecha }}
+                    {% if form.fecha.errors %}
+                        {% for error in form.fecha.errors %}
+                            <div class="error-message">{{ error }}</div>
+                        {% endfor %}
+                    {% endif %}
+                    <small class="help-text">{{ form.fecha.help_text }}</small>
+                </div>
+
+                <!-- Hora -->
+                <div class="form-group">
+                    <label for="{{ form.hora.id_for_label }}">
+                        Hora <span class="required">*</span>
+                    </label>
+                    {{ form.hora }}
+                    {% if form.hora.errors %}
+                        {% for error in form.hora.errors %}
+                            <div class="error-message">{{ error }}</div>
+                        {% endfor %}
+                    {% endif %}
+                    <small class="help-text">{{ form.hora.help_text }}</small>
+                </div>
+
+                <!-- Lugar -->
+                <div class="form-group form-group--full">
+                    <label for="{{ form.lugar.id_for_label }}">
+                        Lugar <span class="required">*</span>
+                    </label>
+                    {{ form.lugar }}
+                    {% if form.lugar.errors %}
+                        {% for error in form.lugar.errors %}
+                            <div class="error-message">{{ error }}</div>
+                        {% endfor %}
+                    {% endif %}
+                    <small class="help-text">{{ form.lugar.help_text }}</small>
+                </div>
+
+                <!-- Normativa y antecedentes -->
+                <div class="form-group form-group--full">
+                    <label for="{{ form.normativa_antecedentes.id_for_label }}">
+                        Normativa y antecedentes
+                    </label>
+                    {{ form.normativa_antecedentes }}
+                    {% if form.normativa_antecedentes.errors %}
+                        {% for error in form.normativa_antecedentes.errors %}
+                            <div class="error-message">{{ error }}</div>
+                        {% endfor %}
+                    {% endif %}
+                    <small class="help-text">{{ form.normativa_antecedentes.help_text }}</small>
+                </div>
+
+                <!-- Formulario de inscripción -->
+                <div class="form-group form-group--full">
+                    <label for="{{ form.formulario_inscripcion.id_for_label }}">
+                        Formulario de inscripción
+                    </label>
+                    {{ form.formulario_inscripcion }}
+                    {% if form.formulario_inscripcion.errors %}
+                        {% for error in form.formulario_inscripcion.errors %}
+                            <div class="error-message">{{ error }}</div>
+                        {% endfor %}
+                    {% endif %}
+                    <small class="help-text">{{ form.formulario_inscripcion.help_text }}</small>
+                </div>
+
+                <!-- Link del formulario de inscripción -->
+                <div class="form-group form-group--full">
+                    <label for="{{ form.link_formulario.id_for_label }}">
+                        Link del formulario de inscripción
+                    </label>
+                    {{ form.link_formulario }}
+                    {% if form.link_formulario.errors %}
+                        {% for error in form.link_formulario.errors %}
+                            <div class="error-message">{{ error }}</div>
+                        {% endfor %}
+                    {% endif %}
+                    <small class="help-text">{{ form.link_formulario.help_text }}</small>
+                </div>
+
+                <!-- Archivo 1 -->
+                <div class="form-group">
+                    <label for="{{ form.archivo_1.id_for_label }}">
+                        Archivo 1
+                    </label>
+                    {{ form.archivo_1 }}
+                    {% if form.archivo_1.errors %}
+                        {% for error in form.archivo_1.errors %}
+                            <div class="error-message">{{ error }}</div>
+                        {% endfor %}
+                    {% endif %}
+                    
+                    {% if audiencia and audiencia.archivo_1 %}
+                        <div class="archivo-actual">
+                            <span class="icono">📄</span>
+                            <span class="nombre">
+                                <a href="{{ audiencia.archivo_1.url }}" target="_blank">
+                                    {{ audiencia.archivo_1.name|cut:'audiencias/' }}
+                                </a>
+                            </span>
+                            <span class="tamano">
+                                {{ audiencia.archivo_1.size|filesizeformat }}
+                            </span>
+                        </div>
+                    {% endif %}
+                    
+                    <small class="help-text">{{ form.archivo_1.help_text|safe }}</small>
+                </div>
+
+                <!-- Archivo 2 -->
+                <div class="form-group">
+                    <label for="{{ form.archivo_2.id_for_label }}">
+                        Archivo 2
+                    </label>
+                    {{ form.archivo_2 }}
+                    {% if form.archivo_2.errors %}
+                        {% for error in form.archivo_2.errors %}
+                            <div class="error-message">{{ error }}</div>
+                        {% endfor %}
+                    {% endif %}
+                    
+                    {% if audiencia and audiencia.archivo_2 %}
+                        <div class="archivo-actual">
+                            <span class="icono">📄</span>
+                            <span class="nombre">
+                                <a href="{{ audiencia.archivo_2.url }}" target="_blank">
+                                    {{ audiencia.archivo_2.name|cut:'audiencias/' }}
+                                </a>
+                            </span>
+                            <span class="tamano">
+                                {{ audiencia.archivo_2.size|filesizeformat }}
+                            </span>
+                        </div>
+                    {% endif %}
+                    
+                    <small class="help-text">{{ form.archivo_2.help_text|safe }}</small>
+                </div>
+
+                <!-- Imagen -->
+                <div class="form-group">
+                    <label for="{{ form.imagen.id_for_label }}">
+                        Imagen
+                    </label>
+                    {{ form.imagen }}
+                    {% if form.imagen.errors %}
+                        {% for error in form.imagen.errors %}
+                            <div class="error-message">{{ error }}</div>
+                        {% endfor %}
+                    {% endif %}
+                    
+                    {% if audiencia and audiencia.imagen %}
+                        <div class="imagen-preview">
+                            <span class="label">Vista previa:</span>
+                            <img src="{{ audiencia.imagen.url }}" alt="{{ audiencia.titulo }}">
+                        </div>
+                    {% endif %}
+                    
+                    <small class="help-text">{{ form.imagen.help_text|safe }}</small>
+                </div>
+
+                <!-- Estado (solo admin) -->
+                {% if usuario.role == 'admin' %}
+                    <div class="form-group">
+                        <label for="{{ form.estado.id_for_label }}">
+                            Estado
+                        </label>
+                        {{ form.estado }}
+                        {% if form.estado.errors %}
+                            {% for error in form.estado.errors %}
+                                <div class="error-message">{{ error }}</div>
+                            {% endfor %}
+                        {% endif %}
+                    </div>
+                {% else %}
+                    {{ form.estado }}
+                {% endif %}
+
+            </div>
+
+            <!-- Acciones del formulario -->
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">
+                    <span class="btn-icon">💾</span> Guardar
+                </button>
+                <a href="{% url 'panel:audiencias_lista' %}" class="btn btn-secondary">
+                    <span class="btn-icon">✕</span> Cancelar
+                </a>
+                
+                {% if audiencia and audiencia.pk and usuario.role == 'admin' %}
+                    <a href="{% url 'panel:audiencia_eliminar' audiencia.pk %}" class="btn btn-outline-danger" style="margin-left: auto;">
+                        <span class="btn-icon">🗑️</span> Eliminar
+                    </a>
+                {% endif %}
+            </div>
+
+        </form>
+    </div>
+
+</div>
+{% endblock %}
+
+{% block css_extra %}
+    <link rel="stylesheet" href="{% static 'css/pages/panel/audiencias/form.css' %}">
+{% endblock %}
+
+{% block js_extra %}
+<script>
+    (function() {
+        'use strict';
+
+        // ── Previsualización de imagen ──
+        const imagenInput = document.getElementById('{{ form.imagen.id_for_label }}');
+        const previewContainer = document.querySelector('.imagen-preview');
+
+        if (imagenInput && !previewContainer) {
+            // Si no hay preview existente, creamos uno para la previsualización
+            imagenInput.addEventListener('change', function(e) {
+                const file = this.files[0];
+                if (file && file.type.startsWith('image/')) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        // Buscar o crear el contenedor de preview
+                        let container = document.querySelector('.imagen-preview');
+                        if (!container) {
+                            container = document.createElement('div');
+                            container.className = 'imagen-preview';
+                            this.parentNode.appendChild(container);
+                        }
+                        container.innerHTML = `
+                            <span class="label">Vista previa:</span>
+                            <img src="${e.target.result}" alt="Vista previa">
+                        `;
+                    }.bind(this);
+                    reader.readAsDataURL(file);
+                }
+            });
+        }
+
+        // ── Mostrar nombre del archivo seleccionado ──
+        const fileInputs = document.querySelectorAll('.form-control-file');
+        fileInputs.forEach(function(input) {
+            input.addEventListener('change', function(e) {
+                const file = this.files[0];
+                if (file) {
+                    // Buscar el help-text para mostrar el nombre
+                    const helpText = this.parentElement.querySelector('.help-text');
+                    if (helpText) {
+                        const nombreOriginal = helpText.innerHTML;
+                        // Guardar el texto original si no está guardado
+                        if (!helpText.dataset.original) {
+                            helpText.dataset.original = nombreOriginal;
+                        }
+                        helpText.innerHTML = `
+                            <strong>Archivo seleccionado:</strong> ${file.name} 
+                            (${(file.size / 1024).toFixed(1)} KB)
+                            <br>
+                            <span style="color: #8a9ba8;">${helpText.dataset.original}</span>
+                        `;
+                    }
+                }
+            });
+        });
+
+        // ── Validación de fecha en cliente ──
+        const fechaInput = document.getElementById('{{ form.fecha.id_for_label }}');
+        if (fechaInput) {
+            fechaInput.addEventListener('change', function() {
+                const selectedDate = new Date(this.value + 'T00:00:00');
+                const today = new Date();
+                today.setHours(0, 0, 0, 0);
+                
+                if (selectedDate < today) {
+                    // Buscar o crear mensaje de error
+                    let errorMsg = this.parentElement.querySelector('.error-message');
+                    if (!errorMsg) {
+                        errorMsg = document.createElement('div');
+                        errorMsg.className = 'error-message';
+                        this.parentElement.appendChild(errorMsg);
+                    }
+                    errorMsg.textContent = 'La fecha no puede ser anterior a hoy.';
+                    this.classList.add('form-control--error');
+                } else {
+                    // Limpiar error
+                    const errorMsg = this.parentElement.querySelector('.error-message');
+                    if (errorMsg && errorMsg.textContent.includes('anterior a hoy')) {
+                        errorMsg.remove();
+                    }
+                    this.classList.remove('form-control--error');
+                }
+            });
+        }
+
+    })();
+</script>
+{% endblock %}

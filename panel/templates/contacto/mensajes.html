@@ -1,0 +1,182 @@
+{% extends "base/base_estilo2.html" %}
+{% load static %}
+
+{% block title %}Mensajes de Contacto - Panel{% endblock %}
+{% block nav_contacto %}active{% endblock %}
+
+{% block css_extra %}
+<link rel="stylesheet" href="{% static 'css/pages/panel/contacto/mensajes.css' %}">
+{% endblock %}
+
+{% block contenido %}
+<div class="mensajes-container">
+    <!-- Header -->
+    <div class="page-header">
+        <div class="header-titulo">
+            <h1><i class="fas fa-envelope"></i> Mensajes de Contacto</h1>
+            <span class="badge {% if total_no_leidos > 0 %}badge-warning{% else %}badge-success{% endif %}">
+                {{ total_no_leidos }} no leídos
+            </span>
+        </div>
+    </div>
+
+    <!-- Filtros y búsqueda -->
+    <div class="filtros-section">
+        <form method="get" class="filtros-form">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" 
+                       name="q" 
+                       placeholder="Buscar por nombre, email, asunto..." 
+                       value="{{ filtro_q }}"
+                       class="search-input">
+            </div>
+            
+            <div class="filtros-select">
+                <select name="estado" class="select-estado">
+                    <option value="">Todos los mensajes</option>
+                    <option value="no_leidos" {% if filtro_estado == 'no_leidos' %}selected{% endif %}>No leídos</option>
+                    <option value="leidos" {% if filtro_estado == 'leidos' %}selected{% endif %}>Leídos</option>
+                </select>
+            </div>
+            
+            <button type="submit" class="btn-filtrar">
+                <i class="fas fa-filter"></i> Filtrar
+            </button>
+            
+            {% if filtro_q or filtro_estado %}
+            <a href="{% url 'panel:mensajes_lista' %}" class="btn-limpiar">
+                <i class="fas fa-times"></i> Limpiar filtros
+            </a>
+            {% endif %}
+        </form>
+    </div>
+
+    <!-- Listado de mensajes -->
+    <div class="mensajes-list">
+        {% if mensajes %}
+            {% for msg in mensajes %}
+            <div class="mensaje-card {% if not msg.leido %}no-leido{% endif %}" data-mensaje-id="{{ msg.id }}">
+                <div class="mensaje-indicador {% if not msg.leido %}no-leido{% endif %}"></div>
+                
+                <div class="mensaje-header">
+                    <div class="remitente-info">
+                        <div class="avatar">
+                            {% if msg.nombre %}
+                                {{ msg.nombre|make_list|first|upper }}
+                            {% else %}
+                                ?
+                            {% endif %}
+                        </div>
+                        <div class="remitente-detalle">
+                            <h3>{{ msg.nombre }}</h3>
+                            <div class="contacto-info">
+                                <span><i class="fas fa-envelope"></i> {{ msg.email }}</span>
+                                {% if msg.telefono %}
+                                <span><i class="fas fa-phone"></i> {{ msg.telefono }}</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mensaje-fecha">
+                        <i class="far fa-calendar"></i>
+                        {{ msg.fecha|date:"d/m/Y" }}
+                        <span class="hora">{{ msg.fecha|date:"H:i" }}</span>
+                    </div>
+                </div>
+                
+                <div class="mensaje-contenido">
+                    <h4 class="mensaje-asunto">{{ msg.asunto }}</h4>
+                    <p class="mensaje-preview">{{ msg.mensaje|truncatechars:150 }}</p>
+                </div>
+                
+                <div class="mensaje-footer">
+                    <div class="mensaje-estado">
+                        {% if msg.leido %}
+                        <span class="estado-leido"><i class="fas fa-check-circle"></i> Leído</span>
+                        {% else %}
+                        <span class="estado-no-leido"><i class="fas fa-circle"></i> No leído</span>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="mensaje-acciones">
+                        <!-- Solo Ver detalle y Marcar leído -->
+                        <a href="{% url 'panel:mensaje_detalle' msg.id %}" class="btn-accion ver" title="Ver detalle">
+                            <i class="fas fa-eye"></i>
+                        </a>
+                        
+                        <form method="post" action="{% url 'panel:mensaje_marcar_leido' msg.id %}" class="form-marcar" style="display: inline;">
+                            {% csrf_token %}
+                            <button type="submit" class="btn-accion {% if msg.leido %}marcar-no-leido{% else %}marcar-leido{% endif %}" 
+                                    title="{% if msg.leido %}Marcar como no leído{% else %}Marcar como leído{% endif %}">
+                                {% if msg.leido %}
+                                <i class="fas fa-envelope"></i>
+                                {% else %}
+                                <i class="fas fa-envelope-open"></i>
+                                {% endif %}
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+            
+            <!-- Paginación -->
+            {% if mensajes.has_other_pages %}
+            <div class="pagination-section">
+                <div class="pagination-info">
+                    Mostrando {{ mensajes.start_index }} - {{ mensajes.end_index }} de {{ mensajes.paginator.count }} mensajes
+                </div>
+                
+                <div class="pagination">
+                    {% if mensajes.has_previous %}
+                    <a href="?page=1{% if filtro_q %}&q={{ filtro_q }}{% endif %}{% if filtro_estado %}&estado={{ filtro_estado }}{% endif %}" class="page-link first">
+                        <i class="fas fa-angle-double-left"></i>
+                    </a>
+                    <a href="?page={{ mensajes.previous_page_number }}{% if filtro_q %}&q={{ filtro_q }}{% endif %}{% if filtro_estado %}&estado={{ filtro_estado }}{% endif %}" class="page-link prev">
+                        <i class="fas fa-angle-left"></i>
+                    </a>
+                    {% endif %}
+                    
+                    {% for num in mensajes.paginator.page_range %}
+                        {% if mensajes.number == num %}
+                        <span class="page-link active">{{ num }}</span>
+                        {% elif num > mensajes.number|add:'-3' and num < mensajes.number|add:'3' %}
+                        <a href="?page={{ num }}{% if filtro_q %}&q={{ filtro_q }}{% endif %}{% if filtro_estado %}&estado={{ filtro_estado }}{% endif %}" class="page-link">{{ num }}</a>
+                        {% endif %}
+                    {% endfor %}
+                    
+                    {% if mensajes.has_next %}
+                    <a href="?page={{ mensajes.next_page_number }}{% if filtro_q %}&q={{ filtro_q }}{% endif %}{% if filtro_estado %}&estado={{ filtro_estado }}{% endif %}" class="page-link next">
+                        <i class="fas fa-angle-right"></i>
+                    </a>
+                    <a href="?page={{ mensajes.paginator.num_pages }}{% if filtro_q %}&q={{ filtro_q }}{% endif %}{% if filtro_estado %}&estado={{ filtro_estado }}{% endif %}" class="page-link last">
+                        <i class="fas fa-angle-double-right"></i>
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+            {% endif %}
+            
+        {% else %}
+            <div class="no-mensajes">
+                <div class="no-mensajes-icon">
+                    <i class="fas fa-inbox"></i>
+                </div>
+                <h3>No hay mensajes</h3>
+                <p>{% if filtro_q or filtro_estado %}No se encontraron mensajes con los filtros aplicados.{% else %}Aún no has recibido ningún mensaje de contacto.{% endif %}</p>
+                {% if filtro_q or filtro_estado %}
+                <a href="{% url 'panel:mensajes_lista' %}" class="btn-limpiar-grande">
+                    <i class="fas fa-times"></i> Limpiar filtros
+                </a>
+                {% endif %}
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/pages/panel/mensajes.js' %}"></script>
+{% endblock %}

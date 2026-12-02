@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Panel — Concejo Deliberante{% endblock %}</title>
+    <link rel="icon" type="image/png" href="{% static 'IMG/logo_iso_municipalidad.png' %}">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- Panel base CSS -->
+    <link rel="stylesheet" href="{% static 'css/headers/header2.css' %}">
+    <link rel="stylesheet" href="{% static 'css/mensajes.css' %}">
+    <link rel="stylesheet" href="{% static 'css/footers/footer2.css' %}">
+
+
+
+    {% block css_extra %}{% endblock %}
+
+    <!-- Archivos JS -->
+    {% block scripts_extra %}{% endblock %}
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- PRIMERO: El script del header desplegable -->
+    <script src="{% static 'js/panel/header_desplegable.js' %}"></script>
+    <script src="{% static 'js/mensajes.js' %}"></script>
+</head>
+<body class="panel-body">
+
+    {% include "headers/header2.html" %}
+
+    <!-- ===== MENSAJES DJANGO ===== -->
+    {% include "mensajes.html" %}
+
+    <!-- ===== LAYOUT PRINCIPAL ===== -->
+    <div class="panel-layout">
+
+        <!-- Contenido -->
+        <main class="panel-main" id="panelMain">
+
+
+            {% block contenido %}{% endblock %}
+
+        </main>
+    </div>
+
+    {% include "footers/footer2.html" %}
+
+</body>
+</html>

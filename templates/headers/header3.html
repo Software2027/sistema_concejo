@@ -1,0 +1,25 @@
+{% load static %}
+
+<header class="header-simple">
+    <div class="header-container">
+        <div class="header-logo">
+            <a href="{% url 'home' %}">
+                <img src="{% static 'IMG/escudo_muni.png' %}" alt="Logo Municipal" class="logo-img">
+                <span class="logo-texto">Concejo Deliberante<br><small>Malagueño</small></span>
+            </a>
+        </div>
+
+        <div class="header-acciones">
+            <a href="{% url 'panel:login' %}" class="btn-panel">
+                <i class="fas fa-user-shield"></i>
+                <span>Acceso Panel</span>
+            </a>
+        </div>
+
+        <button class="menu-movil" id="menuMovil">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </div>
+</header>

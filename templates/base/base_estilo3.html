@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Concejo Deliberante de Malagueño{% endblock %}</title>
+    <link rel="icon" type="image/png" href="{% static 'IMG/logo_iso_municipalidad.png' %}">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- CSS Base -->
+    
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <link rel="stylesheet" href="{% static 'css/headers/header3.css' %}">
+    <link rel="stylesheet" href="{% static 'css/footers/footer3.css' %}">
+    <link rel="stylesheet" href="{% static 'css/mensajes.css' %}">
+
+    {% block css_extra %}{% endblock %}
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="{% static 'js/mensajes.js' %}"></script>
+</head>
+<body class="pagina-simple">
+
+    {% include "headers/header3.html" %}
+
+    <!-- ===== MENSAJES DJANGO ===== -->
+    {% include "mensajes.html" %}
+
+    <main class="contenido-principal">
+
+        {% block contenido %}{% endblock %}
+    </main>
+
+    {% include "footers/footer3.html" %}
+
+    {% block scripts_extra %}{% endblock %}
+</body>
+</html>

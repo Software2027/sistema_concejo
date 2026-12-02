@@ -1,0 +1,99 @@
+{% load static %}
+<footer class="footer-cd">
+
+    <div class="footer-main">
+        <div class="footer-inner">
+
+            <!-- Columna 1: Identidad -->
+            <div class="footer-col footer-col-brand">
+                <img
+                    src="{% static 'IMG/logo_concejo.png' %}"
+                    alt="Concejo Deliberante de Malagueño"
+                    class="footer-logo"
+                >
+                <p class="footer-descripcion">
+                    El Concejo Deliberante de Malagueño es el órgano legislativo municipal,
+                    comprometido con la transparencia y la participación ciudadana.
+                </p>
+                <!-- Redes sociales -->
+                <div class="footer-redes">
+                    <a href="https://www.facebook.com/people/Municipalidad-de-Malague%C3%B1o/100064558574689/" class="footer-red" aria-label="Facebook" target="_blank" rel="noopener">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="https://www.instagram.com/munimalagueno/?hl=es" class="footer-red" aria-label="Instagram" target="_blank" rel="noopener">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://www.youtube.com/@munimalagueno" class="footer-red" aria-label="YouTube" target="_blank" rel="noopener">
+                        <i class="fab fa-youtube"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Columna 2: Navegación rápida -->
+            <div class="footer-col footer-col-nav">
+                <h3 class="footer-col-titulo">Navegación</h3>
+                <ul class="footer-nav-lista">
+                    <li><a href="{% url 'home' %}"><i class="fas fa-chevron-right"></i> Inicio</a></li>
+                    <li><a href="{% url 'ciudadano:concejales' %}"><i class="fas fa-chevron-right"></i> Concejales y Personal</a></li>
+                    <li><a href="{% url 'ciudadano:noticias' %}"><i class="fas fa-chevron-right"></i> Noticias</a></li>
+                    <li><a href="{% url 'ciudadano:ordenes_dia' %}"><i class="fas fa-chevron-right"></i> Órdenes del Día</a></li>
+                    <li><a href="{% url 'ciudadano:contacto' %}"><i class="fas fa-chevron-right"></i> Contacto</a></li>
+                </ul>
+            </div>
+
+            <!-- Columna 3: Contacto -->
+            <div class="footer-col footer-col-contacto">
+                <h3 class="footer-col-titulo">Contacto</h3>
+                <ul class="footer-contacto-lista">
+                    <li>
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>De los Mineros S/N, Malagueño, Córdoba </span>
+                    </li>
+                    <li>
+                        <i class="fas fa-phone"></i>
+                        <span>351 235-0262</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-envelope"></i>
+                        <a href="mailto:concejo@malagueno.gob.ar">muni.secretariaparlamentaria@gmail.com</a>
+                    </li>
+                    <li>
+                        <i class="far fa-clock"></i>
+                        <span>Lun. a Vie. de 7:30 a 14:00 hs</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Columna 4: Mapa -->
+            <div class="footer-col footer-col-mapa">
+                <h3 class="footer-col-titulo">Ubicación</h3>
+                <div class="footer-mapa-wrapper">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3404.0!2d-64.36!3d-31.46!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzHCsDI3JzM2LjAiUyA2NMKwMjEnMzYuMCJX!5e0!3m2!1ses!2sar!4v1000000000000"
+                        width="100%"
+                        height="140"
+                        style="border:0;"
+                        allowfullscreen=""
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"
+                        title="Ubicación del Concejo Deliberante"
+                    ></iframe>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Franja inferior de copyright -->
+    <div class="footer-bottom">
+        <div class="footer-bottom-inner">
+            <span class="footer-copy">
+                &copy; {% now "Y" %} Concejo Deliberante de Malagueño. Todos los derechos reservados.
+            </span>
+            <span class="footer-municipio">
+                <img src="{% static 'IMG/logo_muni_blanco.png' %}" alt="Municipalidad de Malagueño" class="footer-logo-muni">
+            </span>
+        </div>
+    </div>
+
+</footer>

@@ -1,0 +1,218 @@
+{% extends "base/base_estilo2.html" %}
+{% load static %}
+
+{% block title %}Audiencias Públicas - Panel{% endblock %}
+{% block nav_audiencias %}active{% endblock %}
+
+{% block contenido %}
+<div class="container">
+
+    <div class="page-header">
+        <div>
+            <h1>Audiencias Públicas</h1>
+            <p class="page-subtitle">
+                {% if usuario.role == 'secretaria' %}
+                    Tus audiencias cargadas. El administrador las publicará.
+                {% else %}
+                    Administrá las audiencias públicas del sitio.
+                {% endif %}
+            </p>
+        </div>
+        <a href="{% url 'panel:audiencia_crear' %}" class="btn btn-primary">
+            <span class="btn-icon">＋</span>
+            {% if usuario.role == 'secretaria' %}Nueva audiencia (borrador){% else %}Nueva audiencia{% endif %}
+        </a>
+    </div>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="filtros-card">
+        <form method="get" class="filtros-form">
+            <div class="filtros-grid">
+                <div class="filtro-group">
+                    <label for="q">Buscar</label>
+                    <input type="text" id="q" name="q" value="{{ filtro_q }}" placeholder="Buscar por título o lugar...">
+                </div>
+                <div class="filtro-group">
+                    <label for="estado">Estado</label>
+                    <select id="estado" name="estado">
+                        <option value="">Todos</option>
+                        <option value="publicada" {% if filtro_estado == 'publicada' %}selected{% endif %}>Publicada</option>
+                        <option value="borrador"  {% if filtro_estado == 'borrador'  %}selected{% endif %}>Borrador</option>
+                        <option value="cancelada" {% if filtro_estado == 'cancelada' %}selected{% endif %}>Cancelada</option>
+                    </select>
+                </div>
+                <div class="filtro-group">
+                    <label for="año">Año</label>
+                    <select id="año" name="año">
+                        <option value="">Todos</option>
+                        {% for fecha in años_disponibles %}
+                            <option value="{{ fecha.year }}" {% if filtro_año == fecha.year|stringformat:"s" %}selected{% endif %}>
+                                {{ fecha.year }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="filtro-group">
+                    <label for="mes">Mes</label>
+                    <select id="mes" name="mes">
+                        <option value="">Todos</option>
+                        {% for num, nombre in meses %}
+                            <option value="{{ num }}" {% if filtro_mes == num|stringformat:"s" %}selected{% endif %}>
+                                {{ nombre }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+            <div class="filtros-acciones">
+                <button type="submit" class="btn btn-primary btn-sm">Filtrar</button>
+                <a href="{% url 'panel:audiencias_lista' %}" class="btn btn-secondary btn-sm">Limpiar</a>
+            </div>
+        </form>
+    </div>
+
+    {% if audiencias %}
+        <div class="tabla-card">
+            <table class="tabla">
+                <thead>
+                    <tr>
+                        <th class="col-titulo">Título</th>
+                        <th class="col-fecha">Fecha</th>
+                        <th class="col-hora">Hora</th>
+                        <th class="col-lugar">Lugar</th>
+                        <th class="col-estado">Estado</th>
+                        <th class="col-archivos">Archivos</th>
+                        <th class="col-acciones">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for audiencia in audiencias %}
+                    <tr>
+                        <td class="col-titulo">
+                            <span class="audiencia-titulo">
+                                {{ audiencia.titulo|truncatechars:50 }}
+                                {% if audiencia.imagen %}
+                                    <span class="icono-imagen" title="Tiene imagen">🖼️</span>
+                                {% endif %}
+                            </span>
+                        </td>
+                        <td class="col-fecha">
+                            <span class="fecha-display">{{ audiencia.fecha|date:"d/m/Y" }}</span>
+                        </td>
+                        <td class="col-hora">
+                            <span class="hora-display">{{ audiencia.hora|time:"H:i" }}</span>
+                        </td>
+                        <td class="col-lugar">
+                            <span class="lugar-display">{{ audiencia.lugar|truncatechars:30 }}</span>
+                        </td>
+                        <td class="col-estado">
+                            {% if audiencia.estado == 'publicada' %}
+                                <span class="badge badge-publicada">Publicada</span>
+                            {% elif audiencia.estado == 'borrador' %}
+                                <span class="badge badge-borrador">Borrador</span>
+                            {% else %}
+                                <span class="badge badge-cancelada">Cancelada</span>
+                            {% endif %}
+                        </td>
+                        <td class="col-archivos">
+                            <div class="archivos-icons">
+                                {% if audiencia.archivo_1 %}
+                                    <a href="{{ audiencia.archivo_1.url }}" target="_blank" class="archivo-icon" title="Archivo 1">📄1</a>
+                                {% endif %}
+                                {% if audiencia.archivo_2 %}
+                                    <a href="{{ audiencia.archivo_2.url }}" target="_blank" class="archivo-icon" title="Archivo 2">📄2</a>
+                                {% endif %}
+                                {% if audiencia.imagen %}
+                                    <a href="{{ audiencia.imagen.url }}" target="_blank" class="archivo-icon archivo-icon--imagen" title="Imagen">🖼️</a>
+                                {% endif %}
+                                {% if not audiencia.archivo_1 and not audiencia.archivo_2 and not audiencia.imagen %}
+                                    <span class="archivo-icon" style="background:transparent;border:none;color:#aaa;cursor:default;">—</span>
+                                {% endif %}
+                            </div>
+                        </td>
+                        <td class="col-acciones">
+                            <div class="acciones">
+                                <a href="{% url 'panel:audiencia_editar' audiencia.pk %}" class="btn-accion btn-editar" title="Editar">✏️</a>
+                                
+                                {# Acciones solo para admin #}
+                                {% if usuario.role == 'admin' %}
+                                    {% if audiencia.estado == 'borrador' %}
+                                        <form method="post" action="{% url 'panel:audiencia_publicar' audiencia.pk %}" style="display:inline;">
+                                            {% csrf_token %}
+                                            <input type="hidden" name="accion" value="publicar">
+                                            <button type="submit" class="btn-accion btn-publicar" title="Publicar">✅</button>
+                                        </form>
+                                    {% elif audiencia.estado == 'publicada' %}
+                                        <form method="post" action="{% url 'panel:audiencia_publicar' audiencia.pk %}" style="display:inline;">
+                                            {% csrf_token %}
+                                            <input type="hidden" name="accion" value="cancelar">
+                                            <button type="submit" class="btn-accion btn-cancelar" title="Cancelar">❌</button>
+                                        </form>
+                                        <form method="post" action="{% url 'panel:audiencia_publicar' audiencia.pk %}" style="display:inline;">
+                                            {% csrf_token %}
+                                            <input type="hidden" name="accion" value="borrador">
+                                            <button type="submit" class="btn-accion btn-borrador" title="Volver a borrador">↩️</button>
+                                        </form>
+                                    {% elif audiencia.estado == 'cancelada' %}
+                                        <form method="post" action="{% url 'panel:audiencia_publicar' audiencia.pk %}" style="display:inline;">
+                                            {% csrf_token %}
+                                            <input type="hidden" name="accion" value="publicar">
+                                            <button type="submit" class="btn-accion btn-publicar" title="Publicar">✅</button>
+                                        </form>
+                                    {% endif %}
+                                    
+                                    <a href="{% url 'panel:audiencia_eliminar' audiencia.pk %}" class="btn-accion btn-eliminar" title="Eliminar">🗑️</a>
+                                {% endif %}
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% if audiencias.has_other_pages %}
+        <div class="paginacion">
+            {% if audiencias.has_previous %}
+                <a href="?page={{ audiencias.previous_page_number }}&q={{ filtro_q }}&año={{ filtro_año }}&mes={{ filtro_mes }}&estado={{ filtro_estado }}" class="pag-btn">‹ Anterior</a>
+            {% endif %}
+            {% for i in audiencias.paginator.page_range %}
+                {% if audiencias.number == i %}
+                    <span class="pag-btn pag-activo">{{ i }}</span>
+                {% elif i > audiencias.number|add:'-3' and i < audiencias.number|add:'3' %}
+                    <a href="?page={{ i }}&q={{ filtro_q }}&año={{ filtro_año }}&mes={{ filtro_mes }}&estado={{ filtro_estado }}" class="pag-btn">{{ i }}</a>
+                {% endif %}
+            {% endfor %}
+            {% if audiencias.has_next %}
+                <a href="?page={{ audiencias.next_page_number }}&q={{ filtro_q }}&año={{ filtro_año }}&mes={{ filtro_mes }}&estado={{ filtro_estado }}" class="pag-btn">Siguiente ›</a>
+            {% endif %}
+        </div>
+        {% endif %}
+
+    {% else %}
+        <div class="empty-state">
+            <div class="empty-icon">📢</div>
+            <h3>No hay audiencias públicas</h3>
+            <p>
+                {% if filtro_q or filtro_año or filtro_mes or filtro_estado %}
+                    No se encontraron audiencias con los filtros aplicados.
+                    <a href="{% url 'panel:audiencias_lista' %}">Limpiar filtros</a>
+                {% else %}
+                    Todavía no se cargó ninguna audiencia pública.
+                {% endif %}
+            </p>
+            <a href="{% url 'panel:audiencia_crear' %}" class="btn btn-primary">＋ Crear primera audiencia</a>
+        </div>
+    {% endif %}
+
+</div>
+{% endblock %}
+
+{% block css_extra %}
+    <link rel="stylesheet" href="{% static 'css/pages/panel/audiencias/lista.css' %}">
+{% endblock %}

@@ -1,0 +1,176 @@
+{% extends "base/base_estilo1.html" %}
+{% load static %}
+
+{% block title %}Audiencias Públicas - Concejo Deliberante de Malagueño{% endblock %}
+
+{% block css_extra %}
+<link rel="stylesheet" href="{% static 'css/pages/ciudadano/audiencias.css' %}">
+{% endblock %}
+
+{% block nav_audiencias %}active{% endblock %}
+
+{% block contenido %}
+<div class="page-audiencias">
+    <!-- Hero section -->
+    <section class="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="hero-contenido">
+            <h1 class="hero-titulo">Audiencias Públicas</h1>
+            <p class="hero-subtitulo">Participá y conocé los temas de interés ciudadano</p>
+        </div>
+    </section>
+
+    <!-- Filtros -->
+    <section class="filtros-section">
+        <div class="container">
+            <div class="filtros-wrapper">
+                <form method="get" action="{% url 'ciudadano:audiencias' %}" class="filtros-form">
+                    <div class="busqueda-wrapper">
+                        <input type="text" name="q" class="busqueda-input" placeholder="Buscar audiencias por título, lugar..." value="{{ q }}">
+                        <button type="submit" class="busqueda-btn">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                    <div class="filtros-extra">
+                        <select name="anio" class="filtro-select">
+                            <option value="">Todos los años</option>
+                            {% for fecha in anios_disponibles %}
+                                <option value="{{ fecha.year }}" {% if anio == fecha.year|stringformat:"s" %}selected{% endif %}>
+                                    {{ fecha.year }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                        <select name="mes" class="filtro-select">
+                            <option value="">Todos los meses</option>
+                            <option value="1" {% if mes == '1' %}selected{% endif %}>Enero</option>
+                            <option value="2" {% if mes == '2' %}selected{% endif %}>Febrero</option>
+                            <option value="3" {% if mes == '3' %}selected{% endif %}>Marzo</option>
+                            <option value="4" {% if mes == '4' %}selected{% endif %}>Abril</option>
+                            <option value="5" {% if mes == '5' %}selected{% endif %}>Mayo</option>
+                            <option value="6" {% if mes == '6' %}selected{% endif %}>Junio</option>
+                            <option value="7" {% if mes == '7' %}selected{% endif %}>Julio</option>
+                            <option value="8" {% if mes == '8' %}selected{% endif %}>Agosto</option>
+                            <option value="9" {% if mes == '9' %}selected{% endif %}>Septiembre</option>
+                            <option value="10" {% if mes == '10' %}selected{% endif %}>Octubre</option>
+                            <option value="11" {% if mes == '11' %}selected{% endif %}>Noviembre</option>
+                            <option value="12" {% if mes == '12' %}selected{% endif %}>Diciembre</option>
+                        </select>
+                        <button type="submit" class="btn-filtrar">Filtrar</button>
+                        {% if q or anio or mes %}
+                            <a href="{% url 'ciudadano:audiencias' %}" class="btn-limpiar">Limpiar</a>
+                        {% endif %}
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Grid de audiencias -->
+    <section class="audiencias-section">
+        <div class="container">
+            {% if page_obj %}
+                <div class="audiencias-grid">
+                    {% for audiencia in page_obj %}
+                    <article class="audiencia-card">
+                        <a href="{% url 'ciudadano:detalle_audiencia' audiencia.pk %}" class="card-link">
+                            <div class="card-imagen">
+                                {% if audiencia.imagen %}
+                                    <img src="{{ audiencia.imagen.url }}" alt="{{ audiencia.titulo }}" class="audiencia-img">
+                                {% else %}
+                                    <img src="{% static 'IMG/audiencias/placeholder.jpg' %}" alt="{{ audiencia.titulo }}" class="audiencia-img">
+                                {% endif %}
+                                <span class="audiencia-fecha-badge">
+                                    <i class="far fa-calendar-alt"></i>
+                                    {{ audiencia.fecha|date:"d/m/Y" }}
+                                </span>
+                            </div>
+                            <div class="card-info">
+                                <div class="audiencia-meta">
+                                    <span class="audiencia-hora">
+                                        <i class="far fa-clock"></i> {{ audiencia.hora|time:"H:i" }}
+                                    </span>
+                                    <span class="audiencia-lugar">
+                                        <i class="fas fa-map-marker-alt"></i> {{ audiencia.lugar|truncatechars:30 }}
+                                    </span>
+                                </div>
+                                <h2 class="audiencia-titulo">{{ audiencia.titulo }}</h2>
+                                <p class="audiencia-resumen">
+                                    {{ audiencia.descripcion|truncatewords:25 }}
+                                </p>
+                                <div class="audiencia-footer">
+                                    <span class="ver-mas">Ver más <i class="fas fa-arrow-right"></i></span>
+                                    {% if audiencia.archivo_1 or audiencia.archivo_2 %}
+                                        <span class="audiencia-archivos" title="Documentos adjuntos">
+                                            <i class="fas fa-paperclip"></i>
+                                        </span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </a>
+                    </article>
+                    {% endfor %}
+                </div>
+
+                <!-- Paginación -->
+                {% if page_obj.has_other_pages %}
+                <div class="paginacion-wrapper">
+                    <ul class="paginacion">
+                        {% if page_obj.has_previous %}
+                            <li class="page-item">
+                                <a class="page-link" href="?page={{ page_obj.previous_page_number }}{% if q %}&q={{ q }}{% endif %}{% if anio %}&anio={{ anio }}{% endif %}{% if mes %}&mes={{ mes }}{% endif %}">
+                                    <i class="fas fa-chevron-left"></i>
+                                </a>
+                            </li>
+                        {% else %}
+                            <li class="page-item disabled">
+                                <a class="page-link" href="#"><i class="fas fa-chevron-left"></i></a>
+                            </li>
+                        {% endif %}
+
+                        {% for i in page_obj.paginator.page_range %}
+                            {% if page_obj.number == i %}
+                                <li class="page-item active"><a class="page-link" href="#">{{ i }}</a></li>
+                            {% else %}
+                                <li class="page-item">
+                                    <a class="page-link" href="?page={{ i }}{% if q %}&q={{ q }}{% endif %}{% if anio %}&anio={{ anio }}{% endif %}{% if mes %}&mes={{ mes }}{% endif %}">{{ i }}</a>
+                                </li>
+                            {% endif %}
+                        {% endfor %}
+
+                        {% if page_obj.has_next %}
+                            <li class="page-item">
+                                <a class="page-link" href="?page={{ page_obj.next_page_number }}{% if q %}&q={{ q }}{% endif %}{% if anio %}&anio={{ anio }}{% endif %}{% if mes %}&mes={{ mes }}{% endif %}">
+                                    <i class="fas fa-chevron-right"></i>
+                                </a>
+                            </li>
+                        {% else %}
+                            <li class="page-item disabled">
+                                <a class="page-link" href="#"><i class="fas fa-chevron-right"></i></a>
+                            </li>
+                        {% endif %}
+                    </ul>
+                </div>
+                {% endif %}
+
+            {% else %}
+                <div class="empty-state">
+                    <div class="empty-icon">📢</div>
+                    <h3>No hay audiencias públicas disponibles</h3>
+                    <p>
+                        {% if q or anio or mes %}
+                            No se encontraron audiencias que coincidan con los filtros aplicados.
+                            <a href="{% url 'ciudadano:audiencias' %}">Ver todas las audiencias</a>
+                        {% else %}
+                            Pronto publicaremos las próximas audiencias públicas del Concejo Deliberante.
+                        {% endif %}
+                    </p>
+                </div>
+            {% endif %}
+        </div>
+    </section>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/ciudadano/audiencias.js' %}"></script>
+{% endblock %}

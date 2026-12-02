@@ -1,0 +1,233 @@
+{% extends "base/base_estilo2.html" %}
+{% load static %}
+
+{% block title %}{{ accion }} Concejal - Panel{% endblock %}
+{% block nav_concejales %}active{% endblock %}
+
+{% block contenido %}
+<div class="container">
+    <h1>{{ accion }} Concejal</h1>
+
+    {% if form.non_field_errors %}
+        <div class="alert alert-danger">
+            {% for error in form.non_field_errors %}{{ error }}{% endfor %}
+        </div>
+    {% endif %}
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        {# ── 1. DATOS PERSONALES ── #}
+        <div class="form-section">
+            <h2>Datos personales</h2>
+            <div class="grid-2">
+                <div class="form-group">
+                    {{ form.nombre.label_tag }}
+                    {{ form.nombre }}
+                    {% if form.nombre.errors %}<div class="error">{{ form.nombre.errors }}</div>{% endif %}
+                </div>
+                <div class="form-group">
+                    {{ form.apellido.label_tag }}
+                    {{ form.apellido }}
+                    {% if form.apellido.errors %}<div class="error">{{ form.apellido.errors }}</div>{% endif %}
+                </div>
+            </div>
+            <div class="grid-2" style="margin-top:1.5rem;">
+                <div class="form-group date-field">
+                    {{ form.fecha_nacimiento.label_tag }}
+                    {{ form.fecha_nacimiento }}
+                    {% if form.fecha_nacimiento.errors %}<div class="error">{{ form.fecha_nacimiento.errors }}</div>{% endif %}
+                    {% if form.fecha_nacimiento.help_text %}<small class="help-text">{{ form.fecha_nacimiento.help_text }}</small>{% endif %}
+                </div>
+                <div class="form-group">
+                    {{ form.lugar_nacimiento.label_tag }}
+                    {{ form.lugar_nacimiento }}
+                    {% if form.lugar_nacimiento.errors %}<div class="error">{{ form.lugar_nacimiento.errors }}</div>{% endif %}
+                    {% if form.lugar_nacimiento.help_text %}<small class="help-text">{{ form.lugar_nacimiento.help_text }}</small>{% endif %}
+                </div>
+            </div>
+        </div>
+
+        {# ── 2. FOTOGRAFÍA ── #}
+        <div class="form-section foto-section">
+            <h2>Fotografía</h2>
+            <div class="grid-foto">
+                <div class="foto-upload-col">
+                    <div class="form-group">
+                        {{ form.foto.label_tag }}
+                        {{ form.foto }}
+                        {% if form.foto.errors %}<div class="error">{{ form.foto.errors }}</div>{% endif %}
+                        {% if form.foto.help_text %}<small class="help-text">{{ form.foto.help_text }}</small>{% endif %}
+                    </div>
+                    <p class="foto-hint">Formatos: JPG, PNG, WEBP. Máximo recomendado: 2 MB.</p>
+                </div>
+                <div class="foto-preview-col">
+                    <div class="foto-preview-card" id="fotoPreviewCard">
+                        <div class="foto-preview-inner">
+                            {% if form.instance.foto and form.instance.foto.url %}
+                                <img id="fotoPreviewImg" src="{{ form.instance.foto.url }}" alt="Foto del concejal">
+                                <div class="foto-preview-badge foto-preview-badge--actual">Foto actual</div>
+                            {% else %}
+                                <div class="foto-placeholder" id="fotoPlaceholder">
+                                    <span class="foto-placeholder-icon">👤</span>
+                                    <span class="foto-placeholder-text">Sin foto</span>
+                                </div>
+                                <img id="fotoPreviewImg" src="" alt="Vista previa" style="display:none;">
+                                <div class="foto-preview-badge foto-preview-badge--nueva" id="fotoPreviewBadge" style="display:none;">Nueva foto</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {# ── 3. DATOS POLÍTICOS ── #}
+        <div class="form-section">
+            <h2>Datos políticos</h2>
+            <div class="grid-2">
+                <div class="form-group">
+                    {{ form.partido.label_tag }}
+                    {{ form.partido }}
+                    {% if form.partido.errors %}<div class="error">{{ form.partido.errors }}</div>{% endif %}
+                </div>
+                <div class="form-group">
+                    {{ form.cargo.label_tag }}
+                    {{ form.cargo }}
+                    {% if form.cargo.errors %}<div class="error">{{ form.cargo.errors }}</div>{% endif %}
+                </div>
+            </div>
+            <div class="grid-2" style="margin-top:1.5rem;">
+                <div class="form-group">
+                    {{ form.año_inicio_gestion.label_tag }}
+                    {{ form.año_inicio_gestion }}
+                    {% if form.año_inicio_gestion.errors %}<div class="error">{{ form.año_inicio_gestion.errors }}</div>{% endif %}
+                    {% if form.año_inicio_gestion.help_text %}<small class="help-text">{{ form.año_inicio_gestion.help_text }}</small>{% endif %}
+                </div>
+                <div class="form-group">
+                    {{ form.año_fin_gestion.label_tag }}
+                    {{ form.año_fin_gestion }}
+                    {% if form.año_fin_gestion.errors %}<div class="error">{{ form.año_fin_gestion.errors }}</div>{% endif %}
+                    {% if form.año_fin_gestion.help_text %}<small class="help-text">{{ form.año_fin_gestion.help_text }}</small>{% endif %}
+                </div>
+            </div>
+        </div>
+
+        {# ── 4. CONTACTO ── #}
+        <div class="form-section">
+            <h2>Contacto</h2>
+            <div class="grid-2">
+                <div class="form-group">
+                    {{ form.email.label_tag }}
+                    {{ form.email }}
+                    {% if form.email.errors %}<div class="error">{{ form.email.errors }}</div>{% endif %}
+                </div>
+                <div class="form-group">
+                    {{ form.telefono.label_tag }}
+                    {{ form.telefono }}
+                    {% if form.telefono.errors %}<div class="error">{{ form.telefono.errors }}</div>{% endif %}
+                </div>
+            </div>
+        </div>
+
+        {# ── 5. TRAYECTORIA ── #}
+        <div class="form-section">
+            <h2>Trayectoria</h2>
+            <div class="grid-2">
+                <div class="form-group">
+                    {{ form.formacion_academica.label_tag }}
+                    {{ form.formacion_academica }}
+                    {% if form.formacion_academica.errors %}<div class="error">{{ form.formacion_academica.errors }}</div>{% endif %}
+                </div>
+                <div class="form-group">
+                    {{ form.funcion_publica.label_tag }}
+                    {{ form.funcion_publica }}
+                    {% if form.funcion_publica.errors %}<div class="error">{{ form.funcion_publica.errors }}</div>{% endif %}
+                </div>
+                <div class="form-group">
+                    {{ form.funcion_privada.label_tag }}
+                    {{ form.funcion_privada }}
+                    {% if form.funcion_privada.errors %}<div class="error">{{ form.funcion_privada.errors }}</div>{% endif %}
+                </div>
+                <div class="form-group">
+                    {{ form.otras.label_tag }}
+                    {{ form.otras }}
+                    {% if form.otras.errors %}<div class="error">{{ form.otras.errors }}</div>{% endif %}
+                </div>
+            </div>
+        </div>
+
+        {# ── 6. VISIBILIDAD ── #}
+        <div class="form-section">
+            <h2>Visibilidad</h2>
+            <div class="grid-2"> 
+                <div class="form-group">
+                    <div class="estado-toggle">
+                        {{ form.activo }}
+                        {{ form.activo.label_tag }}
+                    </div>
+                    {% if form.activo.errors %}<div class="error">{{ form.activo.errors }}</div>{% endif %}
+                </div>
+                <div class="form-group">
+                    {{ form.orden.label_tag }}
+                    {{ form.orden }}
+                    {% if form.orden.errors %}<div class="error">{{ form.orden.errors }}</div>{% endif %}
+                    {% if form.orden.help_text %}<small class="help-text">{{ form.orden.help_text }}</small>{% endif %}
+                </div>
+            </div>
+        </div>
+
+        {# ── 7. USUARIO DEL PANEL ── #}
+        <div class="form-section">
+            <h2>Usuario del panel</h2>
+            <div class="form-group">
+                {{ form.usuario_vinculado.label_tag }}
+                {{ form.usuario_vinculado }}
+                {% if form.usuario_vinculado.errors %}<div class="error">{{ form.usuario_vinculado.errors }}</div>{% endif %}
+                {% if form.usuario_vinculado.help_text %}<small class="help-text">{{ form.usuario_vinculado.help_text }}</small>{% endif %}
+            </div>
+            <div class="alert alert-info">
+                <small>💡 El usuario vinculado podrá editar esta ficha desde "Mi Perfil". Solo aparecen usuarios con rol <strong>Concejal</strong> o <strong>Secretaría</strong> sin ficha asignada.</small>
+            </div>
+        </div>
+
+        {# ── ACCIONES ── #}
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Guardar</button>
+            <a href="{% url 'panel:concejales_lista' %}" class="btn btn-secondary">Cancelar</a>
+        </div>
+
+    </form>
+
+    <a href="{% url 'panel:concejales_lista' %}" class="btn btn-link">← Volver al listado</a>
+</div>
+
+<script>
+(function () {
+    const input       = document.querySelector('input[type="file"]');
+    const previewImg  = document.getElementById('fotoPreviewImg');
+    const placeholder = document.getElementById('fotoPlaceholder');
+    const badge       = document.getElementById('fotoPreviewBadge');
+    if (!input || !previewImg) return;
+    input.addEventListener('change', function () {
+        const file = this.files[0];
+        if (!file || !file.type.startsWith('image/')) return;
+        const reader = new FileReader();
+        reader.onload = function (e) {
+            previewImg.src = e.target.result;
+            previewImg.style.display = 'block';
+            if (placeholder) placeholder.style.display = 'none';
+            if (badge)       badge.style.display = 'block';
+        };
+        reader.readAsDataURL(file);
+    });
+})();
+</script>
+{% endblock %}
+
+{% block css_extra %}
+    <link rel="stylesheet" href="{% static 'css/pages/panel/concejales/form.css' %}">
+{% endblock %}
+
+{% block scripts_extra %}
+    <script src="{% static 'js/panel/form-submit.js' %}"></script>
+{% endblock %}

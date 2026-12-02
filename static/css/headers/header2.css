@@ -1,0 +1,416 @@
+/* ============================================================
+   HEADER2 + SIDEBAR — VERSIÓN COMPLETA Y CORREGIDA
+   COLOR PRINCIPAL: #338c33
+   ============================================================ */
+
+:root {
+    --panel-sidebar-w: 250px;
+    --panel-topbar-h: 60px;
+    --panel-bg: #f5f7fa;
+    --panel-sidebar-bg: #338c33;
+    --panel-sidebar-hover: #3da03d;
+    --panel-sidebar-active: #2a752a;
+    --panel-topbar-bg: #ffffff;
+    --panel-accent: #338c33;
+    --panel-danger: #dc3545;
+    --panel-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    --transition: all 0.3s ease;
+}
+
+/* ===== TOPBAR ===== */
+.panel-topbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--panel-topbar-h);
+    background: var(--panel-topbar-bg);
+    border-bottom: 1px solid #e9ecef;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 1.5rem;
+    z-index: 1000;
+    box-shadow: var(--panel-shadow);
+}
+
+.topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+/* Botón toggle */
+.sidebar-toggle {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    width: 36px;
+    height: 36px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #4a5568;
+    font-size: 1.2rem;
+    transition: var(--transition);
+}
+
+.sidebar-toggle:hover {
+    background: #f0f2f5;
+    color: var(--panel-accent);
+}
+
+/* Brand */
+.topbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.topbar-logo {
+    height: 35px;
+    width: auto;
+}
+
+.topbar-titulo {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #2d3748;
+}
+
+/* Lado derecho */
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    position: relative;
+}
+
+/* Usuario */
+.topbar-user {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0.8rem;
+    background: #f8f9fa;
+    border-radius: 6px;
+    cursor: pointer;
+    border: 1px solid #e9ecef;
+    transition: var(--transition);
+}
+
+.topbar-user:hover {
+    background: #f0f2f5;
+    border-color: var(--panel-accent);
+}
+
+.user-name {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #2d3748;
+}
+
+.user-role {
+    font-size: 0.7rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    font-weight: 500;
+}
+
+.user-role--admin {
+    background: #fee2e2;
+    color: #dc3545;
+}
+
+.user-role--secretaria {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.user-role--concejal {
+    background: #d4edda;
+    color: var(--panel-accent);
+}
+
+.dropdown-icon {
+    font-size: 0.7rem;
+    color: #6c757d;
+    transition: var(--transition);
+}
+
+.topbar-user:hover .dropdown-icon {
+    color: var(--panel-accent);
+}
+
+/* ===== DROPDOWN DE USUARIO ===== */
+.user-dropdown {
+    position: absolute;
+    top: 50px;
+    right: 70px;
+    width: 220px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+    z-index: 1100;
+    display: none;
+    border: 1px solid #e9ecef;
+    overflow: hidden;
+}
+
+.user-dropdown.show {
+    display: block;
+}
+
+.user-dropdown .dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    color: #333;
+    text-decoration: none;
+    transition: background 0.2s;
+    font-size: 14px;
+}
+
+.user-dropdown .dropdown-item:hover {
+    background: #f8f9fa;
+}
+
+.user-dropdown .dropdown-item i {
+    width: 18px;
+    color: var(--panel-accent);
+}
+
+.user-dropdown .dropdown-item--danger {
+    color: var(--panel-danger);
+}
+
+.user-dropdown .dropdown-item--danger i {
+    color: var(--panel-danger);
+}
+
+.user-dropdown .dropdown-divider {
+    height: 1px;
+    background: #e9ecef;
+    margin: 4px 0;
+}
+
+/* Link al sitio */
+.topbar-link {
+    color: #4a5568;
+    font-size: 1rem;
+    padding: 0.4rem;
+    border-radius: 6px;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+}
+
+.topbar-link:hover {
+    background: #f0f2f5;
+    color: var(--panel-accent);
+}
+
+/* ===== SIDEBAR ===== */
+.panel-sidebar {
+    position: fixed;
+    top: var(--panel-topbar-h);
+    left: 0;
+    bottom: 0;
+    width: var(--panel-sidebar-w);
+    background: var(--panel-sidebar-bg);
+    z-index: 900;
+    transition: var(--transition);
+    box-shadow: 2px 0 8px rgba(0, 0, 0, 0.15);
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-nav {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1rem 0;
+}
+
+.sidebar-nav::-webkit-scrollbar {
+    width: 4px;
+}
+
+.sidebar-nav::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.sidebar-nav::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 4px;
+}
+
+.sidebar-menu {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.sidebar-item {
+    margin: 2px 0;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.8rem 1.2rem;
+    color: rgba(255, 255, 255, 0.9);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: var(--transition);
+    border-left: 3px solid transparent;
+}
+
+.sidebar-link:hover {
+    background: var(--panel-sidebar-hover);
+    border-left-color: white;
+    color: white;
+}
+
+.sidebar-link.active {
+    background: var(--panel-sidebar-active);
+    border-left-color: white;
+    color: white;
+    font-weight: 500;
+}
+
+.sidebar-icon {
+    width: 20px;
+    text-align: center;
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.sidebar-link:hover .sidebar-icon,
+.sidebar-link.active .sidebar-icon {
+    color: white;
+}
+
+.sidebar-text {
+    flex: 1;
+}
+
+.sidebar-badge {
+    background: rgba(255, 255, 255, 0.3);
+    color: white;
+    font-size: 0.7rem;
+    padding: 0.15rem 0.5rem;
+    border-radius: 10px;
+    font-weight: 500;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Footer del sidebar */
+.sidebar-footer {
+    padding: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: center;
+}
+
+.sidebar-version {
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+/* ===== OVERLAY ===== */
+.sidebar-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 850;
+}
+
+.sidebar-overlay.active {
+    display: block;
+}
+
+/* ===== MAIN CONTENT ===== */
+.panel-main {
+    margin-top: var(--panel-topbar-h);
+    margin-left: var(--panel-sidebar-w);
+    padding: 20px;
+    min-height: calc(100vh - var(--panel-topbar-h));
+    background: var(--panel-bg);
+    transition: var(--transition);
+}
+
+/* ===== SIDEBAR COLLAPSED ===== */
+@media (min-width: 769px) {
+    .panel-sidebar.collapsed {
+        width: 70px;
+    }
+    
+    .panel-sidebar.collapsed .sidebar-text,
+    .panel-sidebar.collapsed .sidebar-badge,
+    .panel-sidebar.collapsed .sidebar-footer {
+        display: none;
+    }
+    
+    .panel-sidebar.collapsed .sidebar-link {
+        justify-content: center;
+        padding: 0.8rem 0;
+    }
+    
+    .panel-sidebar.collapsed .sidebar-icon {
+        margin-right: 0;
+        font-size: 1.2rem;
+    }
+    
+    .panel-sidebar.collapsed ~ .panel-layout .panel-main {
+        margin-left: 70px;
+    }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .panel-topbar {
+        padding: 0 1rem;
+    }
+    
+    .topbar-titulo {
+        display: none;
+    }
+    
+    .user-name {
+        display: none;
+    }
+    
+    .user-dropdown {
+        right: 10px;
+        width: 200px;
+    }
+    
+    .panel-sidebar {
+        transform: translateX(-100%);
+        width: 250px;
+        box-shadow: none;
+    }
+    
+    .panel-sidebar.active {
+        transform: translateX(0);
+        box-shadow: 2px 0 15px rgba(0, 0, 0, 0.2);
+    }
+    
+    .panel-main {
+        margin-left: 0 !important;
+    }
+    
+    .sidebar-overlay.active {
+        display: block;
+    }
+}
+
+/* Utilidades */
+.overflow-hidden {
+    overflow: hidden;
+}

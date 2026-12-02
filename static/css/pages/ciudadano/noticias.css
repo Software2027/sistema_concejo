@@ -1,0 +1,440 @@
+/* Estilos para la página de listado de noticias */
+.page-noticias .hero-section {
+    background: linear-gradient(135deg, rgba(0,0,0,0.7), rgba(0,0,0,0.5)), url('/static/IMG/noticias.jpeg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed; /* Efecto parallax opcional */
+    padding: 6rem 2rem;
+    text-align: center;
+    color: white;
+    position: relative;
+    min-height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.page-noticias .hero-contenido {
+    max-width: 800px;
+    margin: 0 auto;
+    z-index: 2;
+}
+
+.page-noticias .hero-titulo {
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    font-family: 'Ubuntu', sans-serif;
+    color: white;
+    text-shadow: 
+        0 0 5px white,
+        0 0 10px #338c33,
+        0 0 15px rgba(51, 140, 51, 0.5);
+    position: relative;
+    display: inline-block;
+    padding-bottom: 15px;
+}
+
+.page-noticias .hero-titulo::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 10%;
+    width: 80%;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #338c33, white, #338c33, transparent);
+    border-radius: 2px;
+    box-shadow: 0 0 15px #338c33;
+}
+
+.page-noticias .hero-subtitulo {
+    font-size: 1.2rem;
+    opacity: 0.95;
+    font-weight: 300;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+    font-family: 'Ubuntu', sans-serif;
+
+}
+
+/* Filtros */
+.page-noticias .filtros-section {
+    background: white;
+    padding: 2rem 0;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 90;
+}
+
+.page-noticias .filtros-wrapper {
+    display: flex;
+    gap: 1rem;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+.page-noticias .filtros-form {
+    display: flex;
+    gap: 1rem;
+    width: 100%;
+    align-items: center;
+}
+
+.page-noticias .busqueda-wrapper {
+    flex: 1;
+    display: flex;
+    position: relative;
+}
+
+.page-noticias .busqueda-input {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: 1px solid #e0e0e0;
+    border-radius: 50px;
+    font-size: 1rem;
+    transition: all 0.3s;
+}
+
+.page-noticias .busqueda-input:focus {
+    outline: none;
+    border-color: #338c33;
+    box-shadow: 0 0 0 3px rgba(51,140,51,0.15);
+}
+
+.page-noticias .busqueda-btn {
+    position: absolute;
+    right: 5px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #338c33;
+    color: white;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.page-noticias .busqueda-btn:hover {
+    background: #267326;
+}
+
+.page-noticias .limpiar-btn {
+    position: absolute;
+    right: 55px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    color: #aaa;
+    border: none;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    transition: color 0.2s;
+    padding: 0;
+}
+
+.page-noticias .limpiar-btn:hover {
+    color: #555;
+}
+
+.page-noticias .categorias-wrapper {
+    flex: 1;
+}
+
+.page-noticias .categorias-select {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: 1px solid #e0e0e0;
+    border-radius: 50px;
+    font-size: 1rem;
+    background: white;
+    cursor: pointer;
+}
+
+.page-noticias .categorias-select:focus {
+    outline: none;
+    border-color: #338c33;
+}
+
+/* Grid de noticias */
+.page-noticias .noticias-section {
+    padding: 4rem 0 6rem;
+    background: #f9f9f9;
+}
+
+.page-noticias .noticias-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 2.5rem;
+    margin-bottom: 3rem;
+    padding: 10px;
+}
+
+/* Tarjeta de noticia */
+.page-noticias .noticia-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.page-noticias .noticia-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+}
+
+.page-noticias .card-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+.page-noticias .card-imagen {
+    position: relative;
+    height: 220px;
+    overflow: hidden;
+}
+
+.page-noticias .noticia-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+}
+
+.page-noticias .noticia-card:hover .noticia-img {
+    transform: scale(1.05);
+}
+
+.page-noticias .noticia-categoria {
+    position: absolute;
+    bottom: 1rem;
+    left: 1rem;
+    background: #338c33;
+    color: white;
+    padding: 0.3rem 1rem;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    z-index: 2;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.page-noticias .card-info {
+    padding: 1.5rem;
+}
+
+.page-noticias .noticia-meta {
+    margin-bottom: 0.8rem;
+}
+
+.page-noticias .noticia-fecha {
+    color: #999;
+    font-size: 0.9rem;
+}
+
+.page-noticias .noticia-fecha i {
+    margin-right: 0.3rem;
+}
+
+.page-noticias .noticia-titulo {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #338c33;
+    margin-bottom: 0.8rem;
+    line-height: 1.4;
+    font-family: 'Playfair Display', serif;
+}
+
+.page-noticias .noticia-resumen {
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.page-noticias .noticia-footer {
+    border-top: 1px solid #eee;
+    padding-top: 1rem;
+}
+
+.page-noticias .leer-mas {
+    color: #338c33;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: gap 0.3s;
+}
+
+.page-noticias .leer-mas i {
+    font-size: 0.8rem;
+    transition: transform 0.3s;
+}
+
+.page-noticias .noticia-card:hover .leer-mas i {
+    transform: translateX(5px);
+}
+
+/* Paginación */
+.page-noticias .paginacion-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-top: 3rem;
+}
+
+.page-noticias .paginacion {
+    display: flex;
+    gap: 0.5rem;
+    list-style: none;
+    padding: 0;
+}
+
+.page-noticias .page-item .page-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    background: white;
+    color: var(--text-color);
+    text-decoration: none;
+    transition: all 0.3s;
+    border: 1px solid #e0e0e0;
+}
+
+.page-noticias .page-item.active .page-link,
+.page-noticias .page-item .page-link:hover {
+    background: #338c33;
+    color: white;
+    border-color: #338c33;
+}
+
+.page-noticias .page-item.disabled .page-link {
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+/* Empty state */
+.empty-state {
+    text-align: center;
+    padding: 4rem 2rem;
+    background: #f9f9f9;
+    border-radius: 12px;
+    margin: 2rem 0;
+}
+
+.empty-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    opacity: 0.5;
+}
+
+.empty-state h3 {
+    color: #333;
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.empty-state p {
+    color: #666;
+    font-size: 1.1rem;
+}
+
+.empty-state a {
+    color: #338c33;
+    text-decoration: underline;
+    font-weight: 500;
+}
+
+.empty-state a:hover {
+    color: #267326;
+}
+
+
+
+/* Responsive */
+@media (max-width: 768px) {
+    .page-noticias .hero-titulo {
+        font-size: 2.2rem;
+    }
+    
+    .page-noticias .hero-section {
+        min-height: 200px;
+        padding: 3rem 1rem;
+        background-attachment: scroll; /* Desactivar parallax en móviles */
+    }
+    
+    .page-noticias .filtros-wrapper {
+        flex-direction: column;
+    }
+    
+    .page-noticias .noticias-grid {
+        grid-template-columns: 1fr;
+        padding: 0 1rem;
+    }
+}
+/* ── Mejoras de búsqueda ── */
+
+/* Input con padding derecho para que el texto no quede bajo los botones */
+.page-noticias .busqueda-input {
+    padding-right: 5.5rem !important;
+}
+
+/* Icono de lupa dentro del input (lado izquierdo) */
+.page-noticias .busqueda-wrapper::before {
+    content: '\f002';
+    font-family: 'Font Awesome 5 Free';
+    font-weight: 900;
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #bbb;
+    font-size: 0.85rem;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.page-noticias .busqueda-input {
+    padding-left: 2.5rem !important;
+}
+
+/* Resaltar términos encontrados */
+.busqueda-highlight {
+    background: #fff3cd;
+    color: #856404;
+    border-radius: 2px;
+    padding: 0 2px;
+    font-style: normal;
+}
+
+/* Contador de resultados */
+.resultado-contador {
+    max-width: 800px;
+    margin: 0.6rem auto 0;
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+    color: #555;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.resultado-contador i.fa-check-circle   { color: #338c33; }
+.resultado-contador i.fa-exclamation-circle { color: #e67e22; }
+.resultado-contador strong { color: #333; }

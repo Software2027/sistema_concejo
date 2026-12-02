@@ -1,0 +1,213 @@
+{% extends "base/base_estilo2.html" %}
+{% load static %}
+
+{% block title %}Eliminar Audiencia Pública - Panel{% endblock %}
+{% block nav_audiencias %}active{% endblock %}
+
+{% block contenido %}
+<div class="container">
+
+    <div class="page-header">
+        <div>
+            <h1>
+                <span class="icono">🗑️</span> Eliminar Audiencia Pública
+            </h1>
+            <p class="page-subtitle">
+                Confirmación de eliminación de la audiencia pública.
+            </p>
+        </div>
+        <a href="{% url cancelar_url %}" class="btn btn-secondary">
+            <span class="btn-icon">←</span> Volver
+        </a>
+    </div>
+
+    <div class="confirm-card">
+        <div class="confirm-card-header">
+            <span class="icono">⚠️</span>
+            <h2>¿Estás seguro de eliminar esta audiencia?</h2>
+        </div>
+
+        <div class="confirm-card-body">
+
+            <div class="warning-message">
+                <strong>¡Atención!</strong> Esta acción eliminará permanentemente la audiencia pública y todos sus archivos asociados.
+            </div>
+
+            <!-- Detalles de la audiencia -->
+            <div class="objeto-detalle">
+                <div class="titulo">
+                    {{ objeto.titulo }}
+                    {% if objeto.estado == 'publicada' %}
+                        <span class="badge badge-publicada">Publicada</span>
+                    {% elif objeto.estado == 'borrador' %}
+                        <span class="badge badge-borrador">Borrador</span>
+                    {% else %}
+                        <span class="badge badge-cancelada">Cancelada</span>
+                    {% endif %}
+                </div>
+
+                <div class="detalle-linea">
+                    <span class="label">📅 Fecha:</span>
+                    <span class="valor">{{ objeto.fecha|date:'d/m/Y' }}</span>
+                </div>
+
+                <div class="detalle-linea">
+                    <span class="label">🕐 Hora:</span>
+                    <span class="valor">{{ objeto.hora|time:'H:i' }}</span>
+                </div>
+
+                <div class="detalle-linea">
+                    <span class="label">📍 Lugar:</span>
+                    <span class="valor">{{ objeto.lugar }}</span>
+                </div>
+
+                {% if objeto.descripcion %}
+                    <div class="detalle-linea" style="align-items: flex-start;">
+                        <span class="label">📝 Descripción:</span>
+                        <span class="valor">{{ objeto.descripcion|truncatechars:150 }}</span>
+                    </div>
+                {% endif %}
+
+                <!-- Archivos asociados -->
+                <div class="archivos-asociados">
+                    <div class="titulo-secundario">📎 Archivos asociados</div>
+                    
+                    {% if objeto.archivo_1 %}
+                        <div class="archivo-item">
+                            <span class="icono">📄</span>
+                            <span class="nombre">{{ objeto.archivo_1.name|cut:'audiencias/' }}</span>
+                            <span class="tamano">{{ objeto.archivo_1.size|filesizeformat }}</span>
+                            <span style="font-size:0.75rem;color:#8a9ba8;">(Archivo 1)</span>
+                        </div>
+                    {% endif %}
+                    
+                    {% if objeto.archivo_2 %}
+                        <div class="archivo-item">
+                            <span class="icono">📄</span>
+                            <span class="nombre">{{ objeto.archivo_2.name|cut:'audiencias/' }}</span>
+                            <span class="tamano">{{ objeto.archivo_2.size|filesizeformat }}</span>
+                            <span style="font-size:0.75rem;color:#8a9ba8;">(Archivo 2)</span>
+                        </div>
+                    {% endif %}
+                    
+                    {% if objeto.imagen %}
+                        <div class="archivo-item">
+                            <span class="icono">🖼️</span>
+                            <span class="nombre">{{ objeto.imagen.name|cut:'audiencias/' }}</span>
+                            <span class="tamano">{{ objeto.imagen.size|filesizeformat }}</span>
+                            <span style="font-size:0.75rem;color:#8a9ba8;">(Imagen)</span>
+                        </div>
+                    {% endif %}
+                    
+                    {% if not objeto.archivo_1 and not objeto.archivo_2 and not objeto.imagen %}
+                        <div class="sin-archivos">No hay archivos asociados.</div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Advertencia -->
+            <div class="advertencia">
+                <span class="icono">⚠️</span>
+                <div class="mensaje">
+                    <strong>Esta acción no se puede deshacer.</strong>
+                    <br>
+                    Al eliminar esta audiencia, todos los archivos (documentos e imagen) también serán eliminados del servidor de forma permanente.
+                </div>
+            </div>
+
+            <!-- Formulario de confirmación -->
+            <form method="post">
+                {% csrf_token %}
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-danger">
+                        <span class="btn-icon">🗑️</span> Eliminar definitivamente
+                    </button>
+                    <a href="{% url cancelar_url %}" class="btn btn-secondary">
+                        <span class="btn-icon">✕</span> Cancelar
+                    </a>
+                </div>
+            </form>
+
+        </div>
+    </div>
+
+</div>
+{% endblock %}
+
+{% block css_extra %}
+    <link rel="stylesheet" href="{% static 'css/pages/panel/audiencias/confirmar_eliminar.css' %}">
+{% endblock %}
+
+{% block js_extra %}
+<script>
+    (function() {
+        'use strict';
+
+        // ── Confirmación de eliminación ──
+        const form = document.querySelector('form');
+        const deleteBtn = form ? form.querySelector('.btn-danger') : null;
+
+        if (deleteBtn) {
+            // Prevenir doble envío
+            form.addEventListener('submit', function(e) {
+                if (deleteBtn.disabled) {
+                    e.preventDefault();
+                    return;
+                }
+
+                // Deshabilitar botón y mostrar spinner
+                deleteBtn.disabled = true;
+                const originalText = deleteBtn.innerHTML;
+                deleteBtn.innerHTML = `
+                    <span class="spinner"></span>
+                    Eliminando...
+                `;
+                
+                // Si la confirmación falla, restaurar
+                setTimeout(function() {
+                    deleteBtn.disabled = false;
+                    deleteBtn.innerHTML = originalText;
+                }, 10000);
+            });
+
+            // Confirmación adicional con confirm() nativo de JS
+            // Esto es extra, ya que el usuario ya está en la página de confirmación
+            // pero es una capa extra de seguridad
+            form.addEventListener('submit', function(e) {
+                // No mostrar confirm adicional si el botón ya fue presionado
+                if (this.dataset.confirmed) {
+                    return;
+                }
+                
+                // Mostrar confirmación nativa como capa extra de seguridad
+                const confirmed = confirm('⚠️ ¿Estás ABSOLUTAMENTE seguro de eliminar esta audiencia y todos sus archivos? Esta acción no se puede deshacer.');
+                
+                if (!confirmed) {
+                    e.preventDefault();
+                    // Restaurar botón
+                    if (deleteBtn) {
+                        deleteBtn.disabled = false;
+                        deleteBtn.innerHTML = `
+                            <span class="btn-icon">🗑️</span> Eliminar definitivamente
+                        `;
+                    }
+                } else {
+                    this.dataset.confirmed = 'true';
+                }
+            });
+        }
+
+        // ── Efecto de hover en tarjeta ──
+        const card = document.querySelector('.confirm-card');
+        if (card) {
+            card.addEventListener('mouseenter', function() {
+                this.style.boxShadow = '0 6px 24px rgba(192, 57, 43, 0.12)';
+            });
+            card.addEventListener('mouseleave', function() {
+                this.style.boxShadow = '0 4px 16px rgba(192, 57, 43, 0.08)';
+            });
+        }
+
+    })();
+</script>
+{% endblock %}

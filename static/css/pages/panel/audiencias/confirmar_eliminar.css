@@ -1,0 +1,578 @@
+/* ========================================
+   AUDIENCIAS PÚBLICAS / CONFIRMAR_ELIMINAR.CSS
+   Panel - Municipalidad de Malagueño
+   Color principal: #338c33
+   ======================================== */
+
+.container {
+    max-width: 700px;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+}
+
+/* ── ENCABEZADO ── */
+.page-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 3px solid #c0392b;
+}
+
+.page-header h1 {
+    font-size: 2rem;
+    color: #c0392b;
+    margin: 0 0 0.25rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.page-header h1 .icono {
+    font-size: 2rem;
+    margin-right: 0.5rem;
+}
+
+.page-subtitle {
+    color: #5a6b7a;
+    font-size: 0.95rem;
+    margin: 0;
+}
+
+/* ── TARJETA DE CONFIRMACIÓN ── */
+.confirm-card {
+    background: #fff;
+    border: 1px solid #f0d0d0;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(192, 57, 43, 0.08);
+}
+
+.confirm-card-header {
+    background: #c0392b;
+    color: #fff;
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.confirm-card-header .icono {
+    font-size: 1.8rem;
+}
+
+.confirm-card-header h2 {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.confirm-card-body {
+    padding: 1.5rem;
+}
+
+/* ── MENSAJE DE ADVERTENCIA ── */
+.warning-message {
+    font-size: 1.05rem;
+    color: #2c3e50;
+    margin-bottom: 1.25rem;
+    padding: 0.75rem 1rem;
+    background: #fff8f0;
+    border-left: 4px solid #f57c00;
+    border-radius: 4px;
+}
+
+.warning-message strong {
+    color: #c0392b;
+}
+
+/* ── DETALLES DEL OBJETO A ELIMINAR ── */
+.objeto-detalle {
+    background: #fafcfc;
+    border: 1px solid #e8f0e8;
+    border-radius: 8px;
+    padding: 1.25rem;
+    margin-bottom: 1.25rem;
+}
+
+.objeto-detalle .titulo {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 0.5rem;
+}
+
+.objeto-detalle .titulo .badge {
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    padding: 0.2rem 0.6rem;
+    border-radius: 12px;
+    margin-left: 0.5rem;
+}
+
+.objeto-detalle .detalle-linea {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.3rem 0;
+    color: #5a6b7a;
+    font-size: 0.92rem;
+}
+
+.objeto-detalle .detalle-linea .label {
+    font-weight: 500;
+    color: #2c3e50;
+    min-width: 70px;
+}
+
+.objeto-detalle .detalle-linea .valor {
+    color: #2c3e50;
+}
+
+.objeto-detalle .detalle-linea .icono {
+    font-size: 1rem;
+    opacity: 0.7;
+}
+
+/* ── ARCHIVOS ASOCIADOS ── */
+.archivos-asociados {
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid #e8f0e8;
+}
+
+.archivos-asociados .titulo-secundario {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #5a6b7a;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.5rem;
+}
+
+.archivos-asociados .archivo-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.25rem 0;
+    font-size: 0.88rem;
+    color: #5a6b7a;
+}
+
+.archivos-asociados .archivo-item .icono {
+    font-size: 1rem;
+}
+
+.archivos-asociados .archivo-item .nombre {
+    color: #2c3e50;
+    word-break: break-all;
+}
+
+.archivos-asociados .archivo-item .tamano {
+    font-size: 0.78rem;
+    background: #f0f4f0;
+    padding: 0.1rem 0.5rem;
+    border-radius: 10px;
+    color: #8a9ba8;
+}
+
+.archivos-asociados .sin-archivos {
+    color: #8a9ba8;
+    font-size: 0.88rem;
+    font-style: italic;
+}
+
+/* ── ADVERTENCIA DE ELIMINACIÓN ── */
+.advertencia {
+    background: #ffebee;
+    border: 1px solid #f5c0c0;
+    border-radius: 8px;
+    padding: 0.9rem 1.1rem;
+    margin-bottom: 1.25rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    color: #c0392b;
+}
+
+.advertencia .icono {
+    font-size: 1.3rem;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+}
+
+.advertencia .mensaje {
+    font-size: 0.92rem;
+    line-height: 1.5;
+}
+
+.advertencia .mensaje strong {
+    color: #a93226;
+}
+
+/* ── BOTONES ── */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.7rem 1.75rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s;
+    border: none;
+    font-family: 'Ubuntu', sans-serif;
+    letter-spacing: 0.4px;
+}
+
+.btn-danger {
+    background: #c0392b;
+    color: #fff;
+    border: 2px solid #c0392b;
+}
+
+.btn-danger:hover {
+    background: #a93226;
+    border-color: #a93226;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(192, 57, 43, 0.35);
+}
+
+.btn-danger:active {
+    transform: translateY(0);
+}
+
+.btn-secondary {
+    background: #fff;
+    color: #2c3e50;
+    border: 2px solid #d0dae0;
+}
+
+.btn-secondary:hover {
+    background: #f0f5f0;
+    border-color: #a0c8a0;
+    transform: translateY(-2px);
+}
+
+.btn-sm {
+    padding: 0.5rem 1.25rem;
+    font-size: 0.88rem;
+}
+
+.btn-icon {
+    font-style: normal;
+    font-size: 1.1rem;
+}
+
+/* ── ACCIONES DEL FORMULARIO ── */
+.form-actions {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-top: 0.5rem;
+}
+
+.form-actions .btn {
+    min-height: 44px;
+}
+
+/* ── RESPONSIVE ── */
+
+/* Tablet */
+@media (max-width: 768px) {
+    .container {
+        padding: 0 0.85rem;
+        margin: 1rem auto;
+    }
+
+    .page-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.5rem;
+    }
+
+    .page-header h1 {
+        font-size: 1.5rem;
+    }
+
+    .page-header h1 .icono {
+        font-size: 1.5rem;
+    }
+
+    .confirm-card-header {
+        padding: 1rem 1.25rem;
+    }
+
+    .confirm-card-header h2 {
+        font-size: 1.05rem;
+    }
+
+    .confirm-card-body {
+        padding: 1.25rem;
+    }
+
+    .objeto-detalle {
+        padding: 1rem;
+    }
+
+    .objeto-detalle .titulo {
+        font-size: 1rem;
+    }
+
+    .objeto-detalle .detalle-linea {
+        font-size: 0.88rem;
+        flex-wrap: wrap;
+    }
+
+    .objeto-detalle .detalle-linea .label {
+        min-width: 60px;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .form-actions .btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .advertencia {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .archivos-asociados .archivo-item {
+        flex-wrap: wrap;
+    }
+}
+
+/* Móvil pequeño */
+@media (max-width: 480px) {
+    .container {
+        padding: 0 0.65rem;
+        margin: 0.5rem auto;
+    }
+
+    .page-header h1 {
+        font-size: 1.2rem;
+    }
+
+    .page-header h1 .icono {
+        font-size: 1.2rem;
+    }
+
+    .page-subtitle {
+        font-size: 0.85rem;
+    }
+
+    .confirm-card {
+        border-radius: 8px;
+    }
+
+    .confirm-card-header {
+        padding: 0.85rem 1rem;
+    }
+
+    .confirm-card-header .icono {
+        font-size: 1.4rem;
+    }
+
+    .confirm-card-header h2 {
+        font-size: 0.95rem;
+    }
+
+    .confirm-card-body {
+        padding: 1rem;
+    }
+
+    .warning-message {
+        font-size: 0.95rem;
+        padding: 0.6rem 0.85rem;
+    }
+
+    .objeto-detalle {
+        padding: 0.85rem;
+    }
+
+    .objeto-detalle .titulo {
+        font-size: 0.95rem;
+    }
+
+    .objeto-detalle .detalle-linea {
+        font-size: 0.85rem;
+        gap: 0.3rem;
+    }
+
+    .objeto-detalle .detalle-linea .label {
+        min-width: 50px;
+        font-size: 0.8rem;
+    }
+
+    .objeto-detalle .titulo .badge {
+        font-size: 0.6rem;
+        padding: 0.15rem 0.5rem;
+    }
+
+    .advertencia {
+        padding: 0.7rem 0.85rem;
+        font-size: 0.85rem;
+    }
+
+    .advertencia .icono {
+        font-size: 1.1rem;
+    }
+
+    .advertencia .mensaje {
+        font-size: 0.85rem;
+    }
+
+    .archivos-asociados .archivo-item {
+        font-size: 0.82rem;
+        padding: 0.2rem 0;
+    }
+
+    .archivos-asociados .archivo-item .tamano {
+        font-size: 0.7rem;
+    }
+
+    .btn {
+        font-size: 0.9rem;
+        padding: 0.6rem 1rem;
+        min-height: 44px;
+    }
+
+    .btn-sm {
+        font-size: 0.85rem;
+        padding: 0.5rem 0.85rem;
+        min-height: 40px;
+    }
+
+    .form-actions {
+        gap: 0.5rem;
+    }
+}
+
+/* ── ANIMACIONES ── */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse-danger {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.02);
+    }
+}
+
+.confirm-card {
+    animation: fadeIn 0.4s ease forwards;
+}
+
+.confirm-card-header {
+    animation: pulse-danger 2s ease-in-out infinite;
+}
+
+/* ── BOTÓN ELIMINAR CON EFECTO ── */
+.btn-danger {
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-danger::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.btn-danger:active::after {
+    width: 300px;
+    height: 300px;
+}
+
+/* ── MEJORAS DE ACCESIBILIDAD ── */
+.btn:focus-visible {
+    outline: 2px solid #338c33;
+    outline-offset: 2px;
+}
+
+.btn-danger:focus-visible {
+    outline-color: #c0392b;
+}
+
+/* ── ESTADO DE CARGA ── */
+.btn[disabled] {
+    opacity: 0.6;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.btn .spinner {
+    display: none;
+}
+
+.btn[disabled] .spinner {
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ── BADGE PARA ESTADO ── */
+.badge {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    border-radius: 12px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.badge-publicada {
+    background: #e8f5e9;
+    color: #267326;
+    border: 1px solid #a0c8a0;
+}
+
+.badge-borrador {
+    background: #fff3e0;
+    color: #b07800;
+    border: 1px solid #f0c060;
+}
+
+.badge-cancelada {
+    background: #ffebee;
+    color: #c0392b;
+    border: 1px solid #f5a0a0;
+}

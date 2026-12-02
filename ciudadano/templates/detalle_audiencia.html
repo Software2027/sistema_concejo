@@ -1,0 +1,212 @@
+{% extends "base/base_estilo1.html" %}
+{% load static %}
+
+{% block title %}{{ audiencia.titulo }} - Concejo Deliberante de Malagueño{% endblock %}
+
+{% block css_extra %}
+<link rel="stylesheet" href="{% static 'css/pages/ciudadano/detalle_audiencia.css' %}">
+{% endblock %}
+
+{% block contenido %}
+<div class="page-detalle-audiencia">
+
+    <!-- Hero con imagen de la audiencia -->
+    <section class="hero-audiencia" style="background-image: url('{% if audiencia.imagen %}{{ audiencia.imagen.url }}{% else %}{% static 'IMG/audiencias/placeholder-hero.jpg' %}{% endif %}')">
+        <div class="hero-overlay"></div>
+        <div class="hero-contenido">
+            <div class="container">
+                <div class="hero-badges">
+                    <span class="hero-badge">
+                        <i class="far fa-calendar-alt"></i>
+                        {{ audiencia.fecha|date:"d \d\e F \d\e Y" }}
+                    </span>
+                    <span class="hero-badge">
+                        <i class="far fa-clock"></i>
+                        {{ audiencia.hora|time:"H:i" }} hs
+                    </span>
+                    <span class="hero-badge">
+                        <i class="fas fa-map-marker-alt"></i>
+                        {{ audiencia.lugar }}
+                    </span>
+                </div>
+                <h1 class="hero-titulo">{{ audiencia.titulo }}</h1>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contenido -->
+    <section class="contenido-section">
+        <div class="container">
+            <div class="contenido-grid">
+
+                <!-- Artículo principal -->
+                <article class="audiencia-articulo">
+                    <div class="audiencia-contenido">
+                        <h2>Descripción</h2>
+                        {{ audiencia.descripcion|linebreaks }}
+
+                        {% if audiencia.normativa_antecedentes %}
+                            <h3>Normativa y antecedentes</h3>
+                            {{ audiencia.normativa_antecedentes|linebreaks }}
+                        {% endif %}
+
+                        <!-- === BANNER DE INSCRIPCIÓN === -->
+                        {% if audiencia.formulario_inscripcion or audiencia.link_formulario %}
+                            <div class="banner-inscripcion">
+                                <div class="banner-icono">
+                                    <i class="fas fa-clipboard-list"></i>
+                                </div>
+                                <div class="banner-texto">
+                                    <h3 class="banner-titulo">
+                                        <i class="fas fa-pen-alt"></i> Formulario de Inscripción
+                                    </h3>
+                                    
+                                    {% if audiencia.formulario_inscripcion %}
+                                        <div class="banner-descripcion">
+                                            {{ audiencia.formulario_inscripcion|linebreaks }}
+                                        </div>
+                                    {% endif %}
+                                    
+                                    {% if audiencia.link_formulario %}
+                                        <div class="banner-boton">
+                                            <a href="{{ audiencia.link_formulario }}" target="_blank" class="btn-inscribirse">
+                                                <i class="fas fa-external-link-alt"></i> Inscribirse aquí
+                                                <i class="fas fa-arrow-right"></i>
+                                            </a>
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- Archivos adjuntos -->
+                    {% if audiencia.archivo_1 or audiencia.archivo_2 %}
+                        <div class="archivos-section">
+                            <h3 class="archivos-titulo">
+                                <i class="fas fa-paperclip"></i> Documentos adjuntos
+                            </h3>
+                            <div class="archivos-lista">
+                                {% if audiencia.archivo_1 %}
+                                    <a href="{{ audiencia.archivo_1.url }}" target="_blank" class="archivo-link">
+                                        <i class="fas fa-file-pdf"></i>
+                                        <span>Documento 1</span>
+                                        <i class="fas fa-external-link-alt"></i>
+                                    </a>
+                                {% endif %}
+                                {% if audiencia.archivo_2 %}
+                                    <a href="{{ audiencia.archivo_2.url }}" target="_blank" class="archivo-link">
+                                        <i class="fas fa-file-pdf"></i>
+                                        <span>Documento 2</span>
+                                        <i class="fas fa-external-link-alt"></i>
+                                    </a>
+                                {% endif %}
+                            </div>
+                        </div>
+                    {% endif %}
+
+                    <!-- Botón volver -->
+                    <div class="volver-section">
+                        <a href="{% url 'ciudadano:audiencias' %}" class="btn-volver">
+                            <i class="fas fa-arrow-left"></i> Volver a audiencias
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Sidebar -->
+                <aside class="audiencia-sidebar">
+
+                    <!-- Información rápida -->
+                    <div class="sidebar-widget info-widget">
+                        <h3 class="widget-titulo">
+                            <i class="fas fa-info-circle"></i> Información de la audiencia
+                        </h3>
+                        <ul class="info-lista">
+                            <li class="info-item">
+                                <span class="info-icon"><i class="far fa-calendar-alt"></i></span>
+                                <span class="info-label">Fecha:</span>
+                                <span class="info-valor">{{ audiencia.fecha|date:"d/m/Y" }}</span>
+                            </li>
+                            <li class="info-item">
+                                <span class="info-icon"><i class="far fa-clock"></i></span>
+                                <span class="info-label">Hora:</span>
+                                <span class="info-valor">{{ audiencia.hora|time:"H:i" }} hs</span>
+                            </li>
+                            <li class="info-item">
+                                <span class="info-icon"><i class="fas fa-map-marker-alt"></i></span>
+                                <span class="info-label">Lugar:</span>
+                                <span class="info-valor">{{ audiencia.lugar }}</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Audiencias recientes -->
+                    <div class="sidebar-widget recientes-widget">
+                        <h3 class="widget-titulo">
+                            <i class="fas fa-clock"></i> Audiencias recientes
+                        </h3>
+                        {% if recientes %}
+                        <ul class="recientes-lista">
+                            {% for reciente in recientes %}
+                            <li class="reciente-item">
+                                <a href="{% url 'ciudadano:detalle_audiencia' reciente.pk %}" class="reciente-link">
+                                    <span class="reciente-titulo">
+                                        <i class="fas fa-file-alt"></i> {{ reciente.titulo|truncatechars:60 }}
+                                    </span>
+                                    <span class="reciente-fecha">
+                                        <i class="far fa-calendar-alt"></i> {{ reciente.fecha|date:"d M, Y" }}
+                                    </span>
+                                </a>
+                            </li>
+                            {% endfor %}
+                        </ul>
+                        {% else %}
+                        <p class="sin-resultados">
+                            <i class="fas fa-info-circle"></i> No hay otras audiencias disponibles.
+                        </p>
+                        {% endif %}
+                    </div>
+
+                </aside>
+            </div>
+        </div> 
+    </section>
+
+    <!-- Audiencias relacionadas -->
+    {% if relacionadas %}
+    <section class="relacionadas-section">
+        <div class="container">
+            <h2 class="relacionadas-titulo">
+                <i class="fas fa-link"></i> Audiencias relacionadas
+            </h2>
+            <div class="relacionadas-grid">
+                {% for rel in relacionadas %}
+                <article class="relacionada-card">
+                    <a href="{% url 'ciudadano:detalle_audiencia' rel.pk %}" class="card-link">
+                        <div class="card-imagen">
+                            {% if rel.imagen %}
+                                <img src="{{ rel.imagen.url }}" alt="{{ rel.titulo }}">
+                            {% else %}
+                                <img src="{% static 'IMG/audiencias/placeholder-small.jpg' %}" alt="{{ rel.titulo }}">
+                            {% endif %}
+                        </div>
+                        <div class="card-info">
+                            <h3 class="card-titulo">{{ rel.titulo|truncatechars:70 }}</h3>
+                            <span class="card-fecha">
+                                <i class="far fa-calendar-alt"></i> {{ rel.fecha|date:"d M, Y" }}
+                            </span>
+                        </div>
+                    </a>
+                </article>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+    {% endif %}
+
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/ciudadano/detalle_audiencia.js' %}"></script>
+{% endblock %}

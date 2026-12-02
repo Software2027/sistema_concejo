@@ -1,0 +1,600 @@
+/* ========================================
+   AUDIENCIAS PÚBLICAS / FORM.CSS
+   Panel - Municipalidad de Malagueño
+   Color principal: #338c33
+   ======================================== */
+
+.container {
+    max-width: 900px;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+}
+
+/* ── ENCABEZADO ── */
+.page-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 3px solid #338c33;
+}
+
+.page-header h1 {
+    font-size: 2rem;
+    color: #2c3e50;
+    margin: 0 0 0.25rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.page-subtitle {
+    color: #5a6b7a;
+    font-size: 0.95rem;
+    margin: 0;
+}
+
+/* ── ALERTAS ── */
+.alert {
+    padding: 0.9rem 1.25rem;
+    border-radius: 8px;
+    border-left: 4px solid transparent;
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+}
+.alert-success { background: #e8f2e8; border-left-color: #338c33; color: #267326; }
+.alert-error   { background: #ffebee; border-left-color: #c0392b; color: #c0392b; }
+.alert-info    { background: #e3f2fd; border-left-color: #1976d2; color: #0d47a1; }
+.alert-warning { background: #fff3e0; border-left-color: #f57c00; color: #e65100; }
+
+/* ── FORMULARIO ── */
+.form-card {
+    background: #fff;
+    border: 1px solid #e8f0e8;
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+/* Grupos de campos */
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+}
+
+.form-group {
+    margin-bottom: 1.25rem;
+}
+
+.form-group--full {
+    grid-column: 1 / -1;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 0.4rem;
+}
+
+.form-group label .required {
+    color: #c0392b;
+    margin-left: 0.15rem;
+}
+
+.form-group .help-text {
+    display: block;
+    font-size: 0.8rem;
+    color: #8a9ba8;
+    margin-top: 0.35rem;
+}
+
+.form-group .help-text a {
+    color: #338c33;
+    text-decoration: none;
+}
+
+.form-group .help-text a:hover {
+    text-decoration: underline;
+}
+
+/* Inputs */
+.form-control {
+    width: 100%;
+    padding: 0.7rem 1rem;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-family: 'Ubuntu', sans-serif;
+    background: #fff;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    box-sizing: border-box;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: #338c33;
+    box-shadow: 0 0 0 3px rgba(51, 140, 51, 0.1);
+}
+
+.form-control--error {
+    border-color: #c0392b;
+}
+
+.form-control--error:focus {
+    border-color: #c0392b;
+    box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.1);
+}
+
+/* Textarea */
+textarea.form-control {
+    resize: vertical;
+    min-height: 100px;
+    font-family: 'Ubuntu', sans-serif;
+}
+
+/* Select */
+select.form-control {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23338c33' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    padding-right: 2.5rem;
+    cursor: pointer;
+}
+
+/* File input */
+.form-control-file {
+    padding: 0.6rem 0.8rem;
+    border: 2px dashed #d0e0d0;
+    border-radius: 8px;
+    background: #fafcfc;
+    cursor: pointer;
+    width: 100%;
+    transition: border-color 0.2s, background 0.2s;
+}
+
+.form-control-file:hover {
+    border-color: #338c33;
+    background: #f0f7f0;
+}
+
+.form-control-file:focus {
+    outline: none;
+    border-color: #338c33;
+    box-shadow: 0 0 0 3px rgba(51, 140, 51, 0.1);
+}
+
+/* Error messages */
+.error-message {
+    color: #c0392b;
+    font-size: 0.82rem;
+    margin-top: 0.35rem;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.error-message::before {
+    content: '⚠️';
+    font-size: 0.9rem;
+}
+
+/* ── PREVISUALIZACIÓN DE ARCHIVOS ── */
+.archivo-actual {
+    margin-top: 0.5rem;
+    padding: 0.6rem 0.9rem;
+    background: #f0f7f0;
+    border-radius: 6px;
+    border: 1px solid #d0e8d0;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+}
+
+.archivo-actual .icono {
+    font-size: 1.2rem;
+}
+
+.archivo-actual .nombre {
+    font-size: 0.9rem;
+    color: #2c3e50;
+    word-break: break-all;
+}
+
+.archivo-actual .nombre a {
+    color: #338c33;
+    text-decoration: none;
+}
+
+.archivo-actual .nombre a:hover {
+    text-decoration: underline;
+}
+
+.archivo-actual .tamano {
+    font-size: 0.78rem;
+    color: #8a9ba8;
+    background: #e8f2e8;
+    padding: 0.15rem 0.6rem;
+    border-radius: 12px;
+}
+
+/* Previsualización de imagen */
+.imagen-preview {
+    margin-top: 0.75rem;
+    padding: 0.75rem;
+    background: #fafcfc;
+    border: 1px solid #e0e8e0;
+    border-radius: 8px;
+    display: inline-block;
+}
+
+.imagen-preview img {
+    max-height: 120px;
+    max-width: 180px;
+    border-radius: 6px;
+    border: 2px solid #e0e8e0;
+    display: block;
+}
+
+.imagen-preview .label {
+    display: block;
+    font-size: 0.75rem;
+    color: #8a9ba8;
+    margin-bottom: 0.3rem;
+}
+
+/* ── BOTÓN DE ACCIÓN RÁPIDA ── */
+.acciones-rapidas {
+    margin-top: 0.5rem;
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+/* ── ALERTA INFORMATIVA ── */
+.alert-info-box {
+    background: #e3f2fd;
+    border: 1px solid #bbdefb;
+    border-radius: 8px;
+    padding: 0.9rem 1.25rem;
+    color: #0d47a1;
+    font-size: 0.9rem;
+    margin-bottom: 1.25rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+}
+
+.alert-info-box .icono {
+    font-size: 1.3rem;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+}
+
+.alert-info-box strong {
+    color: #0d47a1;
+}
+
+/* ── BOTONES ── */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.7rem 1.75rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s;
+    border: none;
+    font-family: 'Ubuntu', sans-serif;
+    letter-spacing: 0.4px;
+}
+
+.btn-primary {
+    background: #338c33;
+    color: #fff;
+    border: 2px solid #338c33;
+}
+
+.btn-primary:hover {
+    background: #267326;
+    border-color: #267326;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(51, 140, 51, 0.3);
+}
+
+.btn-secondary {
+    background: #fff;
+    color: #2c3e50;
+    border: 2px solid #d0dae0;
+}
+
+.btn-secondary:hover {
+    background: #f0f5f0;
+    border-color: #a0c8a0;
+    transform: translateY(-1px);
+}
+
+.btn-danger {
+    background: #c0392b;
+    color: #fff;
+    border: 2px solid #c0392b;
+}
+
+.btn-danger:hover {
+    background: #a93226;
+    border-color: #a93226;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(192, 57, 43, 0.3);
+}
+
+.btn-outline-danger {
+    background: transparent;
+    color: #c0392b;
+    border: 2px solid #c0392b;
+}
+
+.btn-outline-danger:hover {
+    background: #c0392b;
+    color: #fff;
+    transform: translateY(-1px);
+}
+
+.btn-sm {
+    padding: 0.5rem 1.25rem;
+    font-size: 0.88rem;
+}
+
+.btn-icon {
+    font-style: normal;
+    font-size: 1.1rem;
+}
+
+/* ── BOTONES DE FORMULARIO ── */
+.form-actions {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 2px solid #f0f4f0;
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.form-actions .btn {
+    min-height: 44px;
+}
+
+/* ── RESPONSIVE ── */
+
+/* Tablet */
+@media (max-width: 768px) {
+    .container {
+        padding: 0 0.85rem;
+        margin: 1rem auto;
+    }
+
+    .page-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.75rem;
+    }
+
+    .page-header h1 {
+        font-size: 1.5rem;
+    }
+
+    .form-card {
+        padding: 1.25rem;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .form-group {
+        margin-bottom: 1rem;
+    }
+
+    .form-group--full {
+        grid-column: 1;
+    }
+
+    .form-control {
+        font-size: 16px; /* Evita zoom en iOS */
+        padding: 0.65rem 0.85rem;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .form-actions .btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .archivo-actual {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .imagen-preview {
+        width: 100%;
+        text-align: center;
+    }
+
+    .imagen-preview img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .alert-info-box {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+/* Móvil pequeño */
+@media (max-width: 480px) {
+    .container {
+        padding: 0 0.65rem;
+    }
+
+    .page-header h1 {
+        font-size: 1.3rem;
+    }
+
+    .page-subtitle {
+        font-size: 0.85rem;
+    }
+
+    .form-card {
+        padding: 1rem;
+        border-radius: 8px;
+    }
+
+    .form-group label {
+        font-size: 0.82rem;
+    }
+
+    .form-control {
+        font-size: 16px;
+        padding: 0.6rem 0.75rem;
+    }
+
+    textarea.form-control {
+        min-height: 80px;
+    }
+
+    .form-control-file {
+        padding: 0.5rem;
+        font-size: 0.85rem;
+    }
+
+    .btn {
+        font-size: 0.9rem;
+        padding: 0.6rem 1rem;
+        min-height: 44px;
+    }
+
+    .btn-sm {
+        font-size: 0.85rem;
+        padding: 0.5rem 0.85rem;
+        min-height: 40px;
+    }
+
+    .form-actions {
+        margin-top: 1.5rem;
+        padding-top: 1rem;
+    }
+
+    .archivo-actual {
+        padding: 0.5rem 0.7rem;
+        font-size: 0.85rem;
+    }
+
+    .archivo-actual .nombre {
+        font-size: 0.82rem;
+    }
+
+    .imagen-preview img {
+        max-height: 100px;
+    }
+
+    .error-message {
+        font-size: 0.78rem;
+    }
+
+    .alert {
+        padding: 0.7rem 1rem;
+        font-size: 0.9rem;
+    }
+
+    .alert-info-box {
+        padding: 0.7rem 1rem;
+        font-size: 0.85rem;
+    }
+}
+
+/* ── ANIMACIONES ── */
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.form-card {
+    animation: slideDown 0.3s ease forwards;
+}
+
+.alert {
+    animation: slideDown 0.3s ease forwards;
+}
+
+/* ── ESTADO DE CARGA ── */
+.btn[disabled] {
+    opacity: 0.6;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.btn .spinner {
+    display: none;
+}
+
+.btn[disabled] .spinner {
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ── MEJORAS DE ACCESIBILIDAD ── */
+.form-control:focus-visible {
+    outline: 2px solid #338c33;
+    outline-offset: 1px;
+}
+
+.btn:focus-visible {
+    outline: 2px solid #338c33;
+    outline-offset: 2px;
+}
+
+/* Campo requerido visual */
+label .required {
+    color: #c0392b;
+    font-weight: 700;
+}
+
+/* --- ESTILOS PARA EL CHECKBOX DE LIMPIEZA DE DJANGO --- */
+/* Django agrega un checkbox para "limpiar" archivos, lo ocultamos */
+.clearable-file-input {
+    display: none !important;
+}
+
+/* Si existe algún label asociado al checkbox de limpieza */
+.clearable-file-input + label {
+    display: none !important;
+}

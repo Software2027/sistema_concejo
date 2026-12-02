@@ -1,0 +1,215 @@
+{% extends "base/base_estilo1.html" %}
+{% load static %}
+
+{% block title %}Contacto - Concejo Deliberante de Malagueño{% endblock %}
+
+{% block css_extra %}
+<link rel="stylesheet" href="{% static 'css/pages/ciudadano/contacto.css' %}">
+{% endblock %}
+
+{% block nav_contacto %}active{% endblock %}
+
+{% block contenido %}
+<div class="page-contacto">
+    <!-- Hero section -->
+    <section class="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="hero-contenido">
+            <h1 class="hero-titulo">Contacto</h1>
+            <p class="hero-subtitulo">Comunicate con el Concejo Deliberante</p>
+        </div>
+    </section>
+
+    <!-- Información de contacto y formulario -->
+    <section class="contacto-section">
+        <div class="container">
+            <div class="contacto-grid">
+                <!-- Columna izquierda: Info de contacto -->
+                <div class="contacto-info">
+                    <h2 class="info-titulo">Información de contacto</h2>
+                    <p class="info-descripcion">
+                        Estamos para atender tus consultas, sugerencias o inquietudes. 
+                        Completá el formulario o utilizá cualquiera de estos medios para 
+                        comunicarte con nosotros.
+                    </p>
+
+                    <div class="info-items">
+                        <div class="info-item">
+                            <div class="item-icono">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="item-contenido">
+                                <h3 class="item-titulo">Dirección</h3>
+                                <p class="item-texto">De los Mineros S/N</p>
+                                <p class="item-texto">Malagueño, Córdoba</p>
+                            </div>
+                        </div>
+
+                        <div class="info-item">
+                            <div class="item-icono">
+                                <i class="fas fa-phone-alt"></i>
+                            </div>
+                            <div class="item-contenido">
+                                <h3 class="item-titulo">Teléfonos</h3>
+                                <p class="item-texto">351 235-0262</p>
+                            </div>
+                        </div>
+
+                        <div class="info-item">
+                            <div class="item-icono">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="item-contenido">
+                                <h3 class="item-titulo">Email</h3>
+                                <p class="item-texto">muni.secretariaparlamentaria@gmail.com</p>
+                            </div>
+                        </div>
+
+                        <div class="info-item">
+                            <div class="item-icono">
+                                <i class="far fa-clock"></i>
+                            </div>
+                            <div class="item-contenido">
+                                <h3 class="item-titulo">Horario de atención</h3>
+                                <p class="item-texto">Lunes a Viernes: 7:30 - 14:00 hs</p>
+                                <p class="item-texto">Sesiones: Jueves 8:00 hs</p>
+                            </div>
+                        </div>
+                    </div> 
+
+                    <!-- Redes sociales -->
+                    <div class="info-redes">
+                        <h3 class="redes-titulo">Seguinos en redes</h3>
+                        <div class="redes-links">
+                            <a href="https://www.facebook.com/people/Municipalidad-de-Malague%C3%B1o/100064558574689/" class="red-link facebook" target="_blank">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="https://www.instagram.com/munimalagueno/?hl=es" class="red-link instagram" target="_blank">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="https://www.youtube.com/@munimalagueno" class="red-link youtube" target="_blank">
+                                <i class="fab fa-youtube"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna derecha: Formulario de contacto -->
+                <div class="contacto-formulario">
+                    <h2 class="formulario-titulo">Enviar mensaje</h2>
+                    
+                    <form method="POST" action="{% url 'ciudadano:contacto' %}" class="form-contacto" id="contacto-form">
+                        {% csrf_token %}
+                        
+                        <!-- Mostrar mensajes de éxito/error para carga normal -->
+                        {% if messages %}
+                            {% for message in messages %}
+                                <div class="alert alert-{{ message.tags }}">
+                                    {{ message }}
+                                </div>
+                            {% endfor %}
+                        {% endif %}
+
+                        <!-- Mostrar errores no asociados a campos -->
+                        {% if form.non_field_errors %}
+                            <div class="alert alert-error">
+                                {{ form.non_field_errors }}
+                            </div>
+                        {% endif %}
+
+                        <div class="form-grupo">
+                            <label for="{{ form.nombre.id_for_label }}" class="form-label">
+                                {{ form.nombre.label }} <span class="required">*</span>
+                            </label>
+                            {{ form.nombre }}
+                            {% if form.nombre.errors %}
+                                <div class="form-error">
+                                    {{ form.nombre.errors.0 }}
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <div class="form-grupo">
+                            <label for="{{ form.email.id_for_label }}" class="form-label">
+                                {{ form.email.label }} <span class="required">*</span>
+                            </label>
+                            {{ form.email }}
+                            {% if form.email.errors %}
+                                <div class="form-error">
+                                    {{ form.email.errors.0 }}
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <div class="form-grupo">
+                            <label for="{{ form.telefono.id_for_label }}" class="form-label">
+                                {{ form.telefono.label }}
+                            </label>
+                            {{ form.telefono }}
+                            {% if form.telefono.errors %}
+                                <div class="form-error">
+                                    {{ form.telefono.errors.0 }}
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <div class="form-grupo">
+                            <label for="{{ form.asunto.id_for_label }}" class="form-label">
+                                {{ form.asunto.label }} <span class="required">*</span>
+                            </label>
+                            {{ form.asunto }}
+                            {% if form.asunto.errors %}
+                                <div class="form-error">
+                                    {{ form.asunto.errors.0 }}
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <div class="form-grupo">
+                            <label for="{{ form.mensaje.id_for_label }}" class="form-label">
+                                {{ form.mensaje.label }} <span class="required">*</span>
+                            </label>
+                            {{ form.mensaje }}
+                            {% if form.mensaje.errors %}
+                                <div class="form-error">
+                                    {{ form.mensaje.errors.0 }}
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <div class="form-consentimiento">
+                            <input type="checkbox" name="consentimiento" id="consentimiento" required>
+                            <label for="consentimiento">
+                                Acepto que mis datos sean utilizados para responder a mi consulta 
+                                según la <a href="#" target="_blank">Política de Privacidad</a>.
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn-enviar" id="btn-enviar">
+                            <i class="fas fa-paper-plane"></i> Enviar mensaje
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mapa de ubicación -->
+    <section class="mapa-section">
+        <div class="mapa-wrapper">
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d13620.32977203415!2d-64.366242!3d-31.464213!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x942d6640efe7d0b9%3A0x4b8bd5d3c8b3f3a0!2sMalague%C3%B1o%2C%20C%C3%B3rdoba!5e0!3m2!1ses!2sar!4v1620000000000!5m2!1ses!2sar" 
+                width="100%" 
+                height="400" 
+                style="border:0;" 
+                allowfullscreen="" 
+                loading="lazy">
+            </iframe>
+        </div>
+    </section>
+</div>
+{% endblock %}
+
+{% block scripts_head %}
+<script src="{% static 'js/ciudadano/contacto.js' %}"></script>
+{% endblock %}

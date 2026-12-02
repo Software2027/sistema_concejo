@@ -1,0 +1,171 @@
+{% extends "base/base_estilo2.html" %}
+{% load static %}
+
+{% block title %}Noticias - Panel{% endblock %}
+{% block nav_noticias %}active{% endblock %}
+
+{% block contenido %}
+<div class="container">
+
+    <div class="page-header">
+        <div>
+            <h1>Noticias</h1>
+            <p class="page-subtitle">
+                {% if usuario.role == 'secretaria' %}
+                    Tus noticias cargadas. El administrador las publicará.
+                {% else %}
+                    Administrá las noticias del sitio público.
+                {% endif %}
+            </p>
+        </div>
+        <a href="{% url 'panel:noticia_crear' %}" class="btn btn-primary">
+            <span class="btn-icon">＋</span>
+            {% if usuario.role == 'secretaria' %}Nueva noticia (borrador){% else %}Nueva noticia{% endif %}
+        </a>
+    </div>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="filtros-card">
+        <form method="get" class="filtros-form">
+            <div class="filtros-grid">
+                <div class="filtro-group">
+                    <label for="q">Buscar</label>
+                    <input type="text" id="q" name="q" value="{{ filtro_q }}" placeholder="Buscar por título...">
+                </div>
+                <div class="filtro-group">
+                    <label for="estado">Estado</label>
+                    <select id="estado" name="estado">
+                        <option value="">Todos</option>
+                        <option value="publicada" {% if filtro_estado == 'publicada' %}selected{% endif %}>Publicada</option>
+                        <option value="borrador"  {% if filtro_estado == 'borrador'  %}selected{% endif %}>Borrador</option>
+                    </select>
+                </div>
+                <div class="filtro-group">
+                    <label for="año">Año</label>
+                    <select id="año" name="año">
+                        <option value="">Todos</option>
+                        {% for fecha in años_disponibles %}
+                            <option value="{{ fecha.year }}" {% if filtro_año == fecha.year|stringformat:"s" %}selected{% endif %}>
+                                {{ fecha.year }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="filtro-group">
+                    <label for="mes">Mes</label>
+                    <select id="mes" name="mes">
+                        <option value="">Todos</option>
+                        {% for num, nombre in meses %}
+                            <option value="{{ num }}" {% if filtro_mes == num|stringformat:"s" %}selected{% endif %}>
+                                {{ nombre }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+            <div class="filtros-acciones">
+                <button type="submit" class="btn btn-primary btn-sm">Filtrar</button>
+                <a href="{% url 'panel:noticias_lista' %}" class="btn btn-secondary btn-sm">Limpiar</a>
+            </div>
+        </form>
+    </div>
+
+    {% if noticias %}
+        <div class="tabla-card">
+            <table class="tabla">
+                <thead>
+                    <tr>
+                        <th class="col-imagen">Imagen</th>
+                        <th class="col-titulo">Título</th>
+                        <th class="col-fecha">Fecha</th>
+                        <th class="col-estado">Estado</th>
+                        <th class="col-acciones">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for noticia in noticias %}
+                    <tr>
+                        <td class="col-imagen">
+                            {% if noticia.imagen %}
+                                <img src="{{ noticia.imagen.url }}" alt="{{ noticia.titulo }}" class="miniatura">
+                            {% else %}
+                                <div class="miniatura-placeholder">📰</div>
+                            {% endif %}
+                        </td>
+                        <td class="col-titulo">
+                            <span class="noticia-titulo">{{ noticia.titulo }}</span>
+                            {% if noticia.slug %}
+                                <small class="noticia-slug">{{ noticia.slug }}</small>
+                            {% endif %}
+                        </td>
+                        <td class="col-fecha">
+                            <span class="fecha-display">{{ noticia.fecha_publicacion|date:"d/m/Y" }}</span>
+                            <small class="hora-display">{{ noticia.fecha_publicacion|date:"H:i" }}</small>
+                        </td>
+                        <td class="col-estado">
+                            {% if noticia.estado == 'publicada' %}
+                                <span class="badge badge-publicada">Publicada</span>
+                            {% else %}
+                                <span class="badge badge-borrador">Borrador</span>
+                            {% endif %}
+                        </td>
+                        <td class="col-acciones">
+                            <div class="acciones">
+                                <a href="{% url 'panel:noticia_editar' noticia.pk %}" class="btn-accion btn-editar" title="Editar">✏️</a>
+                                {# Solo admin puede eliminar #}
+                                {% if usuario.role == 'admin' %}
+                                    <a href="{% url 'panel:noticia_eliminar' noticia.pk %}" class="btn-accion btn-eliminar" title="Eliminar">🗑️</a>
+                                {% endif %}
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% if noticias.has_other_pages %}
+        <div class="paginacion">
+            {% if noticias.has_previous %}
+                <a href="?page={{ noticias.previous_page_number }}&q={{ filtro_q }}&año={{ filtro_año }}&mes={{ filtro_mes }}&estado={{ filtro_estado }}" class="pag-btn">‹ Anterior</a>
+            {% endif %}
+            {% for i in noticias.paginator.page_range %}
+                {% if noticias.number == i %}
+                    <span class="pag-btn pag-activo">{{ i }}</span>
+                {% elif i > noticias.number|add:'-3' and i < noticias.number|add:'3' %}
+                    <a href="?page={{ i }}&q={{ filtro_q }}&año={{ filtro_año }}&mes={{ filtro_mes }}&estado={{ filtro_estado }}" class="pag-btn">{{ i }}</a>
+                {% endif %}
+            {% endfor %}
+            {% if noticias.has_next %}
+                <a href="?page={{ noticias.next_page_number }}&q={{ filtro_q }}&año={{ filtro_año }}&mes={{ filtro_mes }}&estado={{ filtro_estado }}" class="pag-btn">Siguiente ›</a>
+            {% endif %}
+        </div>
+        {% endif %}
+
+    {% else %}
+        <div class="empty-state">
+            <div class="empty-icon">📰</div>
+            <h3>No hay noticias</h3>
+            <p>
+                {% if filtro_q or filtro_año or filtro_mes or filtro_estado %}
+                    No se encontraron noticias con los filtros aplicados.
+                    <a href="{% url 'panel:noticias_lista' %}">Limpiar filtros</a>
+                {% else %}
+                    Todavía no se cargó ninguna noticia.
+                {% endif %}
+            </p>
+            <a href="{% url 'panel:noticia_crear' %}" class="btn btn-primary">＋ Crear primera noticia</a>
+        </div>
+    {% endif %}
+
+</div>
+{% endblock %}
+
+{% block css_extra %}
+    <link rel="stylesheet" href="{% static 'css/pages/panel/noticias/lista.css' %}">
+{% endblock %}

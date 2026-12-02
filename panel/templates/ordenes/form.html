@@ -1,0 +1,166 @@
+{% extends "base/base_estilo2.html" %}
+{% load static %}
+
+{% block title %}{{ accion }} Orden del Día - Panel{% endblock %}
+{% block nav_ordenes %}active{% endblock %}
+
+{% block contenido %}
+<div class="container">
+
+    <h1>{{ accion }} Orden del Día</h1>
+
+    {% if form.non_field_errors %}
+        <div class="alert alert-danger">
+            {% for error in form.non_field_errors %}{{ error }}{% endfor %}
+        </div>
+    {% endif %}
+
+    {# Aviso para secretaría #}
+    {% if usuario.role == 'secretaria' %}
+        <div class="alert alert-info">
+            <i class="fas fa-info-circle"></i>
+            Las órdenes que cargues quedarán en estado <strong>Pendiente de aprobación</strong> hasta que el administrador las publique.
+        </div>
+    {% endif %}
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        {# IDENTIFICACIÓN #}
+        <div class="form-section">
+            <h2>Identificación</h2>
+            <div class="grid-2">
+                <div class="form-group">
+                    {{ form.numero.label_tag }}
+                    {{ form.numero }}
+                    {% if form.numero.errors %}<div class="error">{{ form.numero.errors }}</div>{% endif %}
+                    {% if form.numero.help_text %}<small class="help-text">{{ form.numero.help_text }}</small>{% endif %}
+                </div>
+                <div class="form-group date-field">
+                    {{ form.fecha.label_tag }}
+                    {{ form.fecha }}
+                    {% if form.fecha.errors %}<div class="error">{{ form.fecha.errors }}</div>{% endif %}
+                    {% if form.fecha.help_text %}<small class="help-text">{{ form.fecha.help_text }}</small>{% endif %}
+                </div>
+            </div>
+            <div class="form-group" style="margin-top: 1.5rem;">
+                {{ form.titulo.label_tag }}
+                {{ form.titulo }}
+                {% if form.titulo.errors %}<div class="error">{{ form.titulo.errors }}</div>{% endif %}
+                {% if form.titulo.help_text %}<small class="help-text">{{ form.titulo.help_text }}</small>{% endif %}
+            </div>
+        </div>
+
+        {# ARCHIVO PDF #}
+        <div class="form-section pdf-section">
+            <h2>Archivo PDF</h2>
+            <div class="grid-pdf">
+                <div class="pdf-upload-col">
+                    <div class="form-group">
+                        {{ form.archivo_pdf.label_tag }}
+                        {{ form.archivo_pdf }}
+                        {% if form.archivo_pdf.errors %}<div class="error">{{ form.archivo_pdf.errors }}</div>{% endif %}
+                        {% if form.archivo_pdf.help_text %}<small class="help-text">{{ form.archivo_pdf.help_text }}</small>{% endif %}
+                    </div>
+                    <p class="pdf-hint">Solo archivos <strong>PDF</strong>. Tamaño máximo: 15 MB.</p>
+                </div>
+                <div class="pdf-estado-col">
+                    <div class="pdf-card" id="pdfCard">
+                        {% if orden and orden.archivo_pdf %}
+                            <div class="pdf-card-inner pdf-card-inner--existe">
+                                <div class="pdf-icono">📄</div>
+                                <p class="pdf-card-label">PDF actual</p>
+                                <a href="{{ orden.archivo_pdf.url }}" target="_blank" class="btn-ver-pdf">Ver PDF ↗</a>
+                                <p class="pdf-card-aviso" id="pdfNuevoAviso" style="display:none;">✅ Se reemplazará al guardar</p>
+                            </div>
+                        {% else %}
+                            <div class="pdf-card-inner pdf-card-inner--vacio" id="pdfCardVacio">
+                                <div class="pdf-icono pdf-icono--muted">📂</div>
+                                <p class="pdf-card-label pdf-card-label--muted">Sin PDF cargado</p>
+                            </div>
+                            <div class="pdf-card-inner pdf-card-inner--nuevo" id="pdfCardNuevo" style="display:none;">
+                                <div class="pdf-icono">📄</div>
+                                <p class="pdf-card-label">Listo para subir</p>
+                                <p class="pdf-nombre" id="pdfNombre"></p>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {# PUBLICACIÓN Y OBSERVACIONES #}
+        <div class="form-section">
+            <h2>Publicación y notas</h2>
+
+            <div class="form-group estado-group">
+                {% if usuario.role == 'admin' %}
+                    {# Admin puede elegir el estado #}
+                    {{ form.estado.label_tag }}
+                    {{ form.estado }}
+                    {% if form.estado.errors %}<div class="error">{{ form.estado.errors }}</div>{% endif %}
+                {% else %}
+                    {# Secretaría: campo oculto, el backend fuerza 'pendiente' #}
+                    {{ form.estado }}
+                    <p class="estado-info">
+                        <span class="badge badge-pendiente">Pendiente de aprobación</span>
+                        Esta orden quedará pendiente hasta que el administrador la apruebe y publique.
+                    </p>
+                {% endif %}
+            </div>
+
+            <div class="form-group" style="margin-top: 1.5rem;">
+                {{ form.observaciones.label_tag }}
+                {{ form.observaciones }}
+                {% if form.observaciones.errors %}<div class="error">{{ form.observaciones.errors }}</div>{% endif %}
+                {% if form.observaciones.help_text %}<small class="help-text">{{ form.observaciones.help_text }}</small>{% endif %}
+            </div>
+        </div>
+
+        {# ACCIONES #}
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">
+                {% if accion == 'Cargar' %}
+                    {% if usuario.role == 'secretaria' %}Guardar (pendiente de aprobación){% else %}Guardar y publicar{% endif %}
+                {% else %}
+                    Guardar cambios
+                {% endif %}
+            </button>
+            <a href="{% url 'panel:ordenes_lista' %}" class="btn btn-secondary">Cancelar</a>
+        </div>
+
+    </form>
+
+    <a href="{% url 'panel:ordenes_lista' %}" class="btn btn-link">← Volver al listado</a>
+</div>
+
+<script>
+(function () {
+    const input      = document.getElementById('id_archivo_pdf');
+    const cardVacio  = document.getElementById('pdfCardVacio');
+    const cardNuevo  = document.getElementById('pdfCardNuevo');
+    const pdfNombre  = document.getElementById('pdfNombre');
+    const nuevoAviso = document.getElementById('pdfNuevoAviso');
+    if (!input) return;
+    input.addEventListener('change', function () {
+        const file = this.files[0];
+        if (!file) return;
+        if (cardVacio && cardNuevo) {
+            cardVacio.style.display = 'none';
+            cardNuevo.style.display = 'flex';
+            if (pdfNombre) pdfNombre.textContent = file.name;
+        }
+        if (nuevoAviso) nuevoAviso.style.display = 'block';
+    });
+})();
+</script>
+
+{% endblock %}
+
+{% block css_extra %}
+    <link rel="stylesheet" href="{% static 'css/pages/panel/ordenes/form.css' %}">
+{% endblock %}
+
+{% block scripts_extra %}
+    <script src="{% static 'js/panel/form-submit.js' %}"></script>
+{% endblock %}

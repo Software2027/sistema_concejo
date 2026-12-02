@@ -1,0 +1,183 @@
+{% extends "base/base_estilo2.html" %}
+{% load static %}
+
+{% block title %}Órdenes del Día - Panel{% endblock %}
+{% block nav_ordenes %}active{% endblock %}
+
+{% block contenido %}
+<div class="container">
+
+    <div class="page-header">
+        <div>
+            <h1>Órdenes del Día</h1>
+            <p class="page-subtitle">
+                {% if solo_lectura %}
+                    Podés ver todas las órdenes, incluyendo las pendientes de aprobación.
+                {% elif usuario.role == 'secretaria' %}
+                    Cargá órdenes del día. El administrador las aprobará y publicará.
+                {% else %}
+                    Administrá las órdenes del día del Concejo Deliberante.
+                {% endif %}
+            </p>
+        </div>
+        {% if not solo_lectura %}
+            <a href="{% url 'panel:orden_crear' %}" class="btn btn-primary">
+                <span class="btn-icon">＋</span> Cargar nueva orden
+            </a>
+        {% endif %}
+    </div>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="filtros-card">
+        <form method="get" class="filtros-form">
+            <div class="filtros-grid">
+                <div class="filtro-group">
+                    <label for="q">Buscar</label>
+                    <input type="text" id="q" name="q" value="{{ filtro_q }}" placeholder="Número o título...">
+                </div>
+                {% if not solo_lectura %}
+                <div class="filtro-group">
+                    <label for="estado">Estado</label>
+                    <select id="estado" name="estado">
+                        <option value="">Todos</option>
+                        <option value="publicada" {% if filtro_estado == 'publicada' %}selected{% endif %}>Publicada</option>
+                        <option value="pendiente" {% if filtro_estado == 'pendiente' %}selected{% endif %}>Pendiente de aprobación</option>
+                    </select>
+                </div>
+                {% endif %}
+                <div class="filtro-group">
+                    <label for="año">Año</label>
+                    <select id="año" name="año">
+                        <option value="">Todos</option>
+                        {% for fecha in años_disponibles %}
+                            <option value="{{ fecha.year }}" {% if filtro_año == fecha.year|stringformat:"s" %}selected{% endif %}>
+                                {{ fecha.year }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="filtro-group">
+                    <label for="mes">Mes</label>
+                    <select id="mes" name="mes">
+                        <option value="">Todos</option>
+                        {% for num, nombre in meses %}
+                            <option value="{{ num }}" {% if filtro_mes == num|stringformat:"s" %}selected{% endif %}>
+                                {{ nombre }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+            <div class="filtros-acciones">
+                <button type="submit" class="btn btn-primary btn-sm">Filtrar</button>
+                <a href="." class="btn btn-secondary btn-sm">Limpiar</a>
+            </div>
+        </form>
+    </div>
+
+    {% if ordenes %}
+        <div class="tabla-card">
+            <table class="tabla">
+                <thead>
+                    <tr>
+                        <th class="col-numero">N° Orden</th>
+                        <th class="col-titulo">Título / Descripción</th>
+                        <th class="col-fecha">Fecha sesión</th>
+                        <th class="col-carga">Cargada</th>
+                        <th class="col-pdf">PDF</th>
+                        <th class="col-estado">Estado</th>
+                        {% if not solo_lectura %}<th class="col-acciones">Acciones</th>{% endif %}
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for orden in ordenes %}
+                    <tr>
+                        <td class="col-numero">
+                            <span class="numero-badge">{{ orden.numero }}</span>
+                        </td>
+                        <td class="col-titulo">
+                            <span class="orden-titulo">{{ orden.titulo }}</span>
+                        </td>
+                        <td class="col-fecha">{{ orden.fecha|date:"d/m/Y" }}</td>
+                        <td class="col-carga">
+                            <span class="fecha-carga">{{ orden.fecha_carga|date:"d/m/Y" }}</span>
+                            <small class="hora-carga">{{ orden.fecha_carga|date:"H:i" }}</small>
+                        </td>
+                        <td class="col-pdf">
+                            {% if orden.archivo_pdf %}
+                                <a href="{{ orden.archivo_pdf.url }}" target="_blank" class="btn-pdf" title="Ver PDF">📄 Ver</a>
+                            {% else %}
+                                <span class="sin-pdf">Sin PDF</span>
+                            {% endif %}
+                        </td>
+                        <td class="col-estado">
+                            {% if orden.estado == 'publicada' %}
+                                <span class="badge badge-publicada">Publicada</span>
+                            {% else %}
+                                <span class="badge badge-pendiente">Pendiente</span>
+                            {% endif %}
+                        </td>
+                        {% if not solo_lectura %}
+                        <td class="col-acciones">
+                            <div class="acciones">
+                                <a href="{% url 'panel:orden_editar' orden.pk %}" class="btn-accion btn-editar" title="Editar">✏️</a>
+                                {# Solo admin puede eliminar #}
+                                {% if usuario.role == 'admin' %}
+                                    <a href="{% url 'panel:orden_eliminar' orden.pk %}" class="btn-accion btn-eliminar" title="Eliminar">🗑️</a>
+                                {% endif %}
+                            </div>
+                        </td>
+                        {% endif %}
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% if ordenes.has_other_pages %}
+        <div class="paginacion">
+            {% if ordenes.has_previous %}
+                <a href="?page={{ ordenes.previous_page_number }}&q={{ filtro_q }}&año={{ filtro_año }}&mes={{ filtro_mes }}&estado={{ filtro_estado }}" class="pag-btn">‹ Anterior</a>
+            {% endif %}
+            {% for i in ordenes.paginator.page_range %}
+                {% if ordenes.number == i %}
+                    <span class="pag-btn pag-activo">{{ i }}</span>
+                {% elif i > ordenes.number|add:'-3' and i < ordenes.number|add:'3' %}
+                    <a href="?page={{ i }}&q={{ filtro_q }}&año={{ filtro_año }}&mes={{ filtro_mes }}&estado={{ filtro_estado }}" class="pag-btn">{{ i }}</a>
+                {% endif %}
+            {% endfor %}
+            {% if ordenes.has_next %}
+                <a href="?page={{ ordenes.next_page_number }}&q={{ filtro_q }}&año={{ filtro_año }}&mes={{ filtro_mes }}&estado={{ filtro_estado }}" class="pag-btn">Siguiente ›</a>
+            {% endif %}
+        </div>
+        {% endif %}
+
+    {% else %}
+        <div class="empty-state">
+            <div class="empty-icon">📑</div>
+            <h3>No hay órdenes del día</h3>
+            <p>
+                {% if filtro_q or filtro_año or filtro_mes or filtro_estado %}
+                    No se encontraron órdenes con los filtros aplicados.
+                    <a href=".">Limpiar filtros</a>
+                {% else %}
+                    Todavía no se cargó ninguna orden del día.
+                {% endif %}
+            </p>
+            {% if not solo_lectura %}
+                <a href="{% url 'panel:orden_crear' %}" class="btn btn-primary">＋ Cargar primera orden</a>
+            {% endif %}
+        </div>
+    {% endif %}
+
+</div>
+{% endblock %}
+
+{% block css_extra %}
+    <link rel="stylesheet" href="{% static 'css/pages/panel/ordenes/lista.css' %}">
+{% endblock %}

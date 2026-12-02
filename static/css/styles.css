@@ -1,0 +1,169 @@
+
+/* ===================================================
+   RESET Y ESTILOS BASE
+   =================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Ubuntu', sans-serif;
+    color: var(--texto-oscuro);
+    line-height: 1.6;
+    background-color: var(--texto-blanco);
+}
+
+h1, h2, h3, h4, h5, h6, p {
+    font-family: 'Ubuntu', sans-serif;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* ===================================================
+   UTILIDADES
+   =================================================== */
+
+/* Sección decorador */
+.seccion-decorador {
+    text-align: center;
+    margin-bottom: 0.5rem;
+}
+
+.seccion-decorador span {
+    display: inline-block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--verde-principal);
+    position: relative;
+    padding: 0 15px;
+}
+
+.seccion-decorador span::before,
+.seccion-decorador span::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 30px;
+    height: 1px;
+    background-color: var(--dorado-acento);
+}
+
+.seccion-decorador span::before {
+    left: -30px;
+}
+
+.seccion-decorador span::after {
+    right: -30px;
+}
+
+.seccion-titulo {
+    font-size: 2.2rem;
+    text-align: center;
+    margin-bottom: 1rem;
+    color: var(--texto-oscuro);
+}
+
+/* ===================================================
+   PAGE HEADER
+   =================================================== */
+.page-header {
+    background: linear-gradient(135deg, var(--verde-muy-oscuro), var(--verde-fondo));
+    padding: 4rem 0;
+    margin-bottom: 2rem;
+    position: relative;
+    color: var(--texto-blanco);
+}
+
+.page-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('/static/IMG/patron.png') repeat;
+    opacity: 0.1;
+}
+
+.page-header-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    position: relative;
+    z-index: 2;
+}
+
+.page-header-breadcrumb {
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+}
+
+.page-header-breadcrumb a {
+    color: rgba(255, 255, 255, 0.8);
+    transition: color var(--transition-base);
+}
+
+.page-header-breadcrumb a:hover {
+    color: var(--dorado-acento);
+}
+
+.page-header-breadcrumb i {
+    margin: 0 0.5rem;
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.page-header-titulo {
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+    max-width: 800px;
+}
+
+.page-header-subtitulo {
+    font-size: 1.1rem;
+    opacity: 0.9;
+    max-width: 600px;
+}
+
+/* ===================================================
+   RESPONSIVE
+   =================================================== */
+@media (max-width: 768px) {
+    .page-header-titulo {
+        font-size: 2.2rem;
+    }
+    
+    .seccion-titulo {
+        font-size: 1.8rem;
+    }
+    
+    .seccion-decorador span::before,
+    .seccion-decorador span::after {
+        width: 20px;
+    }
+    
+    .seccion-decorador span::before {
+        left: -20px;
+    }
+    
+    .seccion-decorador span::after {
+        right: -20px;
+    }
+}
+
+.sin-resultados {
+    text-align: center;
+    padding: 3rem;
+    color: var(--texto-gris);
+    font-size: 1.1rem;
+    grid-column: 1 / -1;
+}
