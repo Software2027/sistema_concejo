@@ -3,21 +3,22 @@ import os
 from django.db import models
 from django.utils.text import slugify
 from django.core.validators import MinValueValidator, MaxValueValidator
+from django.core.files.uploadedfile import UploadedFile
 from django.db.models.signals import post_delete
 from django.dispatch import receiver
-from .utils import *
+from .utils import (
+    UploadToNormalizado,
+    audiencia_archivo_upload_path,
+    eliminar_archivo_fisico,
+    normalizar_nombre_archivo,
+)
 import shutil
 from django.conf import settings
 
 
 def _eliminar_archivo(campo_archivo):
     """Elimina el archivo físico de un FileField/ImageField si existe."""
-    if campo_archivo and campo_archivo.name:
-        try:
-            if os.path.isfile(campo_archivo.path):
-                os.remove(campo_archivo.path)
-        except Exception:
-            pass
+    eliminar_archivo_fisico(campo_archivo)
 
 
 def _limpiar_texto(texto: str) -> str:
@@ -370,31 +371,6 @@ class VisitaContador(models.Model):
 # =====================================================
 # AUDIENCIA PÚBLICA
 # =====================================================
-def _eliminar_archivo(campo_archivo):
-    """Elimina el archivo físico de un FileField/ImageField si existe."""
-    if campo_archivo and campo_archivo.name:
-        try:
-            if os.path.isfile(campo_archivo.path):
-                os.remove(campo_archivo.path)
-        except Exception:
-            pass
-
-
-def _limpiar_texto(texto: str) -> str:
-    """Elimina caracteres Unicode invisibles o problemáticos."""
-    import unicodedata
-    if not texto:
-        return texto
-    resultado = ''.join(
-        c for c in texto
-        if unicodedata.category(c) != 'Cf' and ord(c) <= 0xFFFF
-    )
-    return resultado
-
-
-# =====================================================
-# AUDIENCIA PÚBLICA
-# =====================================================
 
 def audiencia_upload_path(instance, filename):
     """
@@ -430,24 +406,12 @@ class AudienciaPublica(models.Model):
     formulario_inscripcion = models.TextField('Formulario de inscripción', blank=True, help_text='Texto informativo sobre cómo inscribirse a la audiencia. Se mostrará en el banner de inscripción.')
     link_formulario = models.URLField('Link del formulario de inscripción', max_length=500, blank=True, null=True, help_text='URL del formulario de inscripción (Google Forms, etc.). Si se completa, se mostrará un botón de acceso directo.')
     
-    # Archivos con upload personalizado
-    archivo_1 = models.FileField(
-        'Archivo 1', 
-        upload_to=audiencia_upload_path, 
-        blank=True, 
-        null=True
-    )
-    archivo_2 = models.FileField(
-        'Archivo 2', 
-        upload_to=audiencia_upload_path, 
-        blank=True, 
-        null=True
-    )
+    # Imagen destacada con upload personalizado (documentos adjuntos en AudienciaArchivo)
     imagen = models.ImageField(
-        'Imagen', 
-        upload_to=audiencia_upload_path, 
-        blank=True, 
-        null=True
+        'Imagen',
+        upload_to=audiencia_upload_path,
+        blank=True,
+        null=True,
     )
 
     estado = models.CharField(
@@ -496,61 +460,129 @@ class AudienciaPublica(models.Model):
 
     def save(self, *args, **kwargs):
         # Limpiar caracteres invisibles/problemáticos
-        for campo in ('titulo', 'descripcion', 'lugar', 'normativa_antecedentes'):
+        for campo in ('titulo', 'descripcion', 'lugar', 'normativa_antecedentes', 'formulario_inscripcion'):
             valor = getattr(self, campo, '')
             if valor:
                 setattr(self, campo, _limpiar_texto(valor))
-        
+
         # Verificar si es una nueva instancia (sin ID)
         es_nuevo = self.pk is None
-        
+
         if es_nuevo:
-            # Guardar los archivos en variables temporales
-            archivo_1_temp = self.archivo_1
-            archivo_2_temp = self.archivo_2
             imagen_temp = self.imagen
-            
-            # Temporalmente, quitar los archivos para que no intenten subirse sin ID
-            self.archivo_1 = None
-            self.archivo_2 = None
-            self.imagen = None
-            
-            # Guardar para obtener el ID
-            super().save(*args, **kwargs)
-            
-            # Restaurar los archivos
-            self.archivo_1 = archivo_1_temp
-            self.archivo_2 = archivo_2_temp
-            self.imagen = imagen_temp
-            
-            # Guardar nuevamente con los archivos (ahora con ID)
+            if imagen_temp:
+                # Guardar primero sin imagen para obtener el ID de carpeta
+                self.imagen = None
+                super().save(*args, **kwargs)
+                self.imagen = imagen_temp
+                super().save(update_fields=['imagen'])
+                return
             super().save(*args, **kwargs)
             return
-        
-        # Para edición: eliminar archivos anteriores si se reemplazan
+
+        # Para edición: eliminar imagen anterior si se reemplaza o se limpia
         try:
             anterior = AudienciaPublica.objects.get(pk=self.pk)
-            
-            # Verificar archivo_1
-            if anterior.archivo_1 and anterior.archivo_1 != self.archivo_1:
-                _eliminar_archivo(anterior.archivo_1)
-            
-            # Verificar archivo_2
-            if anterior.archivo_2 and anterior.archivo_2 != self.archivo_2:
-                _eliminar_archivo(anterior.archivo_2)
-            
-            # Verificar imagen
-            if anterior.imagen and anterior.imagen != self.imagen:
-                _eliminar_archivo(anterior.imagen)
-                
+            if anterior.imagen:
+                es_nueva_imagen = isinstance(getattr(self.imagen, '_file', None), UploadedFile)
+                cambio_imagen = anterior.imagen.name != (self.imagen.name if self.imagen else '')
+                if es_nueva_imagen or cambio_imagen:
+                    _eliminar_archivo(anterior.imagen)
         except AudienciaPublica.DoesNotExist:
             pass
-        
+
         super().save(*args, **kwargs)
 
 
+class AudienciaArchivo(models.Model):
+    """
+    Archivos adjuntos asociados a una AudienciaPublica (máximo 6 por audiencia).
+    Se guardan en media/audiencias/{audiencia_id}/{nombre_normalizado}.
+    """
+    MAX_ARCHIVOS_POR_AUDIENCIA = 6
 
+    audiencia = models.ForeignKey(
+        AudienciaPublica,
+        on_delete=models.CASCADE,
+        related_name='archivos',
+        verbose_name='Audiencia pública',
+    )
+    titulo = models.CharField(
+        'Nombre descriptivo',
+        max_length=150,
+        blank=True,
+        help_text='Opcional. Si se deja vacío se mostrará el nombre del archivo.',
+    )
+    archivo = models.FileField(
+        'Archivo',
+        upload_to=audiencia_archivo_upload_path,
+    )
+    orden = models.PositiveSmallIntegerField('Orden', default=0)
+    fecha_carga = models.DateTimeField('Fecha de carga', auto_now_add=True)
 
+    class Meta:
+        db_table = 'audiencia_archivo'
+        verbose_name = 'Archivo de Audiencia'
+        verbose_name_plural = 'Archivos de Audiencia'
+        ordering = ['orden', 'id']
+
+    def __str__(self):
+        return f'{self.etiqueta_publica} ({self.audiencia})'
+
+    @property
+    def nombre_archivo(self):
+        if self.archivo and self.archivo.name:
+            return os.path.basename(self.archivo.name)
+        return ''
+
+    @property
+    def etiqueta_publica(self):
+        if self.titulo and self.titulo.strip():
+            return self.titulo.strip()
+        return self.nombre_archivo or 'Documento adjunto'
+
+    @property
+    def extension(self):
+        if self.archivo and self.archivo.name:
+            return os.path.splitext(self.archivo.name)[1].lower()
+        return ''
+
+    @property
+    def icono_fa(self):
+        ext = self.extension
+        if ext == '.pdf':
+            return 'fas fa-file-pdf'
+        if ext in ('.doc', '.docx'):
+            return 'fas fa-file-word'
+        if ext in ('.xls', '.xlsx', '.csv'):
+            return 'fas fa-file-excel'
+        if ext in ('.jpg', '.jpeg', '.png', '.webp', '.gif'):
+            return 'fas fa-file-image'
+        return 'fas fa-file-alt'
+
+    @property
+    def tamano_seguro(self):
+        try:
+            if self.archivo and self.archivo.name and os.path.isfile(self.archivo.path):
+                return self.archivo.size
+        except Exception:
+            pass
+        return None
+
+    def save(self, *args, **kwargs):
+        if self.titulo:
+            self.titulo = _limpiar_texto(self.titulo)
+
+        # Al reemplazar un archivo existente, eliminar el archivo físico anterior
+        if self.pk:
+            anterior = AudienciaArchivo.objects.filter(pk=self.pk).first()
+            if anterior and anterior.archivo:
+                es_nuevo_archivo = isinstance(getattr(self.archivo, '_file', None), UploadedFile)
+                cambio_nombre = anterior.archivo.name != (self.archivo.name if self.archivo else '')
+                if es_nuevo_archivo or cambio_nombre:
+                    _eliminar_archivo(anterior.archivo)
+
+        super().save(*args, **kwargs)
 
 
 # =====================================================
@@ -576,24 +608,27 @@ def orden_dia_post_delete(sender, instance, **kwargs):
 def sesion_post_delete(sender, instance, **kwargs):
     _eliminar_archivo(instance.sesion_pdf)
     
+@receiver(post_delete, sender=AudienciaArchivo)
+def audiencia_archivo_post_delete(sender, instance, **kwargs):
+    """Elimina físicamente el archivo adjunto cuando se borra el registro."""
+    _eliminar_archivo(instance.archivo)
+
+
 @receiver(post_delete, sender=AudienciaPublica)
 def audiencia_post_delete(sender, instance, **kwargs):
     """
     Elimina la carpeta completa de la audiencia cuando se borra el registro.
     """
     carpeta_audiencia = instance.get_ruta_carpeta_completa()
-    
+
     if os.path.exists(carpeta_audiencia):
         try:
             # Eliminar la carpeta completa con todos sus archivos
             shutil.rmtree(carpeta_audiencia)
         except Exception:
-            # Si falla, intentar eliminar archivos uno por uno
-            for campo in ['archivo_1', 'archivo_2', 'imagen']:
-                archivo = getattr(instance, campo)
-                if archivo:
-                    _eliminar_archivo(archivo)
-            
+            if instance.imagen:
+                _eliminar_archivo(instance.imagen)
+
             # Intentar eliminar la carpeta vacía
             try:
                 if os.path.exists(carpeta_audiencia):

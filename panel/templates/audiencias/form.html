@@ -163,62 +163,148 @@
                     <small class="help-text">{{ form.link_formulario.help_text }}</small>
                 </div>
 
-                <!-- Archivo 1 -->
-                <div class="form-group">
-                    <label for="{{ form.archivo_1.id_for_label }}">
-                        Archivo 1
-                    </label>
-                    {{ form.archivo_1 }}
-                    {% if form.archivo_1.errors %}
-                        {% for error in form.archivo_1.errors %}
-                            <div class="error-message">{{ error }}</div>
-                        {% endfor %}
-                    {% endif %}
-                    
-                    {% if audiencia and audiencia.archivo_1 %}
-                        <div class="archivo-actual">
-                            <span class="icono">📄</span>
-                            <span class="nombre">
-                                <a href="{{ audiencia.archivo_1.url }}" target="_blank">
-                                    {{ audiencia.archivo_1.name|cut:'audiencias/' }}
-                                </a>
-                            </span>
-                            <span class="tamano">
-                                {{ audiencia.archivo_1.size|filesizeformat }}
-                            </span>
+                <!-- Documentos adjuntos (hasta 6 archivos) -->
+                <div class="form-group form-group--full">
+                    <div class="archivos-section-panel">
+                        <div class="archivos-section-header">
+                            <div>
+                                <label class="archivos-section-titulo">
+                                    📎 Documentos adjuntos
+                                </label>
+                                <small class="help-text">
+                                    Podés subir hasta {{ max_archivos }} archivos (máx. {{ max_tamano_mb }} MB c/u). El nombre se normalizará automáticamente al guardar.
+                                </small>
+                            </div>
+                            <span class="archivos-contador" id="archivosContador">0 / {{ max_archivos }}</span>
                         </div>
-                    {% endif %}
-                    
-                    <small class="help-text">{{ form.archivo_1.help_text|safe }}</small>
-                </div>
 
-                <!-- Archivo 2 -->
-                <div class="form-group">
-                    <label for="{{ form.archivo_2.id_for_label }}">
-                        Archivo 2
-                    </label>
-                    {{ form.archivo_2 }}
-                    {% if form.archivo_2.errors %}
-                        {% for error in form.archivo_2.errors %}
-                            <div class="error-message">{{ error }}</div>
-                        {% endfor %}
-                    {% endif %}
-                    
-                    {% if audiencia and audiencia.archivo_2 %}
-                        <div class="archivo-actual">
-                            <span class="icono">📄</span>
-                            <span class="nombre">
-                                <a href="{{ audiencia.archivo_2.url }}" target="_blank">
-                                    {{ audiencia.archivo_2.name|cut:'audiencias/' }}
-                                </a>
-                            </span>
-                            <span class="tamano">
-                                {{ audiencia.archivo_2.size|filesizeformat }}
+                        {{ formset.management_form }}
+
+                        {% if formset.non_form_errors %}
+                            {% for error in formset.non_form_errors %}
+                                <div class="alert alert-error">{{ error }}</div>
+                            {% endfor %}
+                        {% endif %}
+
+                        <div id="archivosLista" class="archivos-lista-formset" data-max-archivos="{{ max_archivos }}">
+                            {% for archivo_form in formset %}
+                                <div class="archivo-item-card {% if archivo_form.DELETE.value %}archivo-item-card--eliminado{% endif %}"
+                                     data-existente="{% if archivo_form.instance.pk %}true{% else %}false{% endif %}">
+                                    {{ archivo_form.id }}
+                                    <div class="archivo-delete-hidden">
+                                        {{ archivo_form.DELETE }}
+                                    </div>
+
+                                    <div class="archivo-item-header">
+                                        <span class="archivo-item-numero">
+                                            {% if archivo_form.instance.pk %}
+                                                📄 Documento guardado
+                                            {% else %}
+                                                📄 Nuevo documento
+                                            {% endif %}
+                                        </span>
+
+                                        {% if archivo_form.instance.pk %}
+                                            <button type="button" class="btn-eliminar-archivo" data-action="toggle-delete">
+                                                {% if archivo_form.DELETE.value %}↩️ Deshacer eliminación{% else %}🗑️ Eliminar archivo{% endif %}
+                                            </button>
+                                        {% else %}
+                                            <button type="button" class="btn-eliminar-archivo" data-action="remove-new">
+                                                ✕ Quitar
+                                            </button>
+                                        {% endif %}
+                                    </div>
+
+                                    {% if archivo_form.instance.pk and archivo_form.instance.archivo %}
+                                        <div class="archivo-actual">
+                                            <span class="icono">📄</span>
+                                            <span class="nombre">
+                                                <a href="{{ archivo_form.instance.archivo.url }}" target="_blank" rel="noopener">
+                                                    {{ archivo_form.instance.nombre_archivo }}
+                                                </a>
+                                            </span>
+                                            {% if archivo_form.instance.tamano_seguro %}
+                                                <span class="tamano">
+                                                    {{ archivo_form.instance.tamano_seguro|filesizeformat }}
+                                                </span>
+                                            {% endif %}
+                                        </div>
+                                    {% endif %}
+
+                                    <div class="archivo-item-eliminado-aviso">
+                                        ⚠️ Este archivo se eliminará del registro y del servidor al guardar los cambios.
+                                    </div>
+
+                                    <div class="archivo-item-campos">
+                                        <div class="archivo-campo">
+                                            <label for="{{ archivo_form.titulo.id_for_label }}">
+                                                Nombre visible (opcional)
+                                            </label>
+                                            {{ archivo_form.titulo }}
+                                            {% for error in archivo_form.titulo.errors %}
+                                                <div class="error-message">{{ error }}</div>
+                                            {% endfor %}
+                                        </div>
+
+                                        <div class="archivo-campo">
+                                            <label for="{{ archivo_form.archivo.id_for_label }}">
+                                                {% if archivo_form.instance.pk %}Reemplazar archivo (opcional){% else %}Seleccionar archivo *{% endif %}
+                                            </label>
+                                            {{ archivo_form.archivo }}
+                                            {% if archivo_form.instance.pk %}
+                                                <small class="help-text">Si elegís un nuevo archivo, el anterior será eliminado automáticamente del servidor.</small>
+                                            {% endif %}
+                                            {% for error in archivo_form.archivo.errors %}
+                                                <div class="error-message">{{ error }}</div>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+
+                        <!-- Plantilla oculta de empty_form para agregar archivos dinámicamente -->
+                        <template id="emptyArchivoFormTemplate">
+                            <div class="archivo-item-card" data-existente="false">
+                                {{ formset.empty_form.id }}
+                                <div class="archivo-delete-hidden">
+                                    {{ formset.empty_form.DELETE }}
+                                </div>
+
+                                <div class="archivo-item-header">
+                                    <span class="archivo-item-numero">📄 Nuevo documento</span>
+                                    <button type="button" class="btn-eliminar-archivo" data-action="remove-new">
+                                        ✕ Quitar
+                                    </button>
+                                </div>
+
+                                <div class="archivo-item-campos">
+                                    <div class="archivo-campo">
+                                        <label for="{{ formset.empty_form.titulo.id_for_label }}">
+                                            Nombre visible (opcional)
+                                        </label>
+                                        {{ formset.empty_form.titulo }}
+                                    </div>
+
+                                    <div class="archivo-campo">
+                                        <label for="{{ formset.empty_form.archivo.id_for_label }}">
+                                            Seleccionar archivo *
+                                        </label>
+                                        {{ formset.empty_form.archivo }}
+                                    </div>
+                                </div>
+                            </div>
+                        </template>
+
+                        <div class="archivos-agregar-bar">
+                            <button type="button" id="btnAgregarArchivo" class="btn btn-secondary btn-sm btn-agregar-archivo">
+                                ＋ Agregar archivo
+                            </button>
+                            <span id="archivosLimiteMsg" class="archivos-limite-msg" style="display: none;">
+                                Alcanzaste el límite máximo de {{ max_archivos }} archivos.
                             </span>
                         </div>
-                    {% endif %}
-                    
-                    <small class="help-text">{{ form.archivo_2.help_text|safe }}</small>
+                    </div>
                 </div>
 
                 <!-- Imagen -->
@@ -237,10 +323,14 @@
                         <div class="imagen-preview">
                             <span class="label">Vista previa:</span>
                             <img src="{{ audiencia.imagen.url }}" alt="{{ audiencia.titulo }}">
+                            <label class="imagen-eliminar-label" for="{{ form.eliminar_imagen.id_for_label }}">
+                                {{ form.eliminar_imagen }}
+                                <span>Eliminar imagen actual al guardar</span>
+                            </label>
                         </div>
                     {% endif %}
                     
-                    <small class="help-text">{{ form.imagen.help_text|safe }}</small>
+                    <small class="help-text">{{ form.imagen.help_text }}</small>
                 </div>
 
                 <!-- Estado (solo admin) -->
@@ -288,89 +378,163 @@
     <link rel="stylesheet" href="{% static 'css/pages/panel/audiencias/form.css' %}">
 {% endblock %}
 
-{% block js_extra %}
+{% block scripts_panel %}
 <script>
     (function() {
         'use strict';
 
+        // ── Gestión dinámica de hasta 6 archivos adjuntos (FormSet) ──
+        const lista = document.getElementById('archivosLista');
+        const btnAgregar = document.getElementById('btnAgregarArchivo');
+        const template = document.getElementById('emptyArchivoFormTemplate');
+        const totalFormsInput = document.getElementById('id_archivos-TOTAL_FORMS');
+        const contadorEl = document.getElementById('archivosContador');
+        const limiteMsgEl = document.getElementById('archivosLimiteMsg');
+
+        if (lista && btnAgregar && template && totalFormsInput) {
+            const MAX_ARCHIVOS = parseInt(lista.dataset.maxArchivos || '6', 10);
+
+            function contarActivos() {
+                const cards = lista.querySelectorAll('.archivo-item-card');
+                let activos = 0;
+                cards.forEach(function(card) {
+                    const delCheckbox = card.querySelector('input[type="checkbox"][name$="-DELETE"]');
+                    if (!delCheckbox || !delCheckbox.checked) {
+                        activos++;
+                    }
+                });
+                return activos;
+            }
+
+            function actualizarEstadoUI() {
+                const activos = contarActivos();
+                if (contadorEl) {
+                    contadorEl.textContent = activos + ' / ' + MAX_ARCHIVOS;
+                    contadorEl.classList.toggle('archivos-contador--lleno', activos >= MAX_ARCHIVOS);
+                }
+                const lleno = activos >= MAX_ARCHIVOS;
+                btnAgregar.disabled = lleno;
+                if (limiteMsgEl) {
+                    limiteMsgEl.style.display = lleno ? 'inline' : 'none';
+                }
+            }
+
+            function reindexarFormularios() {
+                const cards = lista.querySelectorAll('.archivo-item-card');
+                cards.forEach(function(card, idx) {
+                    card.querySelectorAll('input, select, textarea, label').forEach(function(el) {
+                        if (el.name) {
+                            el.name = el.name.replace(/archivos-\d+-/, 'archivos-' + idx + '-');
+                        }
+                        if (el.id) {
+                            el.id = el.id.replace(/id_archivos-\d+-/, 'id_archivos-' + idx + '-');
+                        }
+                        const htmlFor = el.getAttribute('for');
+                        if (htmlFor) {
+                            el.setAttribute('for', htmlFor.replace(/id_archivos-\d+-/, 'id_archivos-' + idx + '-'));
+                        }
+                    });
+                });
+                totalFormsInput.value = cards.length;
+            }
+
+            function agregarArchivo() {
+                if (contarActivos() >= MAX_ARCHIVOS) {
+                    return;
+                }
+                const index = parseInt(totalFormsInput.value, 10);
+                const html = template.innerHTML.replace(/__prefix__/g, index);
+                const wrapper = document.createElement('div');
+                wrapper.innerHTML = html.trim();
+                const nuevaCard = wrapper.firstElementChild;
+                lista.appendChild(nuevaCard);
+                totalFormsInput.value = index + 1;
+                actualizarEstadoUI();
+            }
+
+            btnAgregar.addEventListener('click', agregarArchivo);
+
+            // Delegación de eventos para eliminar / deshacer / quitar
+            lista.addEventListener('click', function(e) {
+                const btn = e.target.closest('button[data-action]');
+                if (!btn) return;
+
+                const card = btn.closest('.archivo-item-card');
+                const action = btn.dataset.action;
+
+                if (action === 'remove-new') {
+                    card.remove();
+                    reindexarFormularios();
+                    actualizarEstadoUI();
+                } else if (action === 'toggle-delete') {
+                    const delCheckbox = card.querySelector('input[type="checkbox"][name$="-DELETE"]');
+                    if (!delCheckbox) return;
+
+                    // Si intenta deshacer eliminación cuando ya hay 6 activos, bloquear
+                    if (delCheckbox.checked && contarActivos() >= MAX_ARCHIVOS) {
+                        alert('Ya tenés ' + MAX_ARCHIVOS + ' archivos activos. Quitá o eliminá otro para poder restaurar este.');
+                        return;
+                    }
+
+                    delCheckbox.checked = !delCheckbox.checked;
+                    card.classList.toggle('archivo-item-card--eliminado', delCheckbox.checked);
+                    btn.textContent = delCheckbox.checked ? '↩️ Deshacer eliminación' : '🗑️ Eliminar archivo';
+                    actualizarEstadoUI();
+                }
+            });
+
+            // Mostrar tamaño/nombre al seleccionar archivo en cada input
+            lista.addEventListener('change', function(e) {
+                const input = e.target;
+                if (!input.matches('input[type="file"]')) return;
+                const file = input.files[0];
+                const campo = input.closest('.archivo-campo');
+                if (!campo) return;
+
+                let info = campo.querySelector('.archivo-seleccionado-info');
+                if (file) {
+                    if (!info) {
+                        info = document.createElement('small');
+                        info.className = 'archivo-seleccionado-info';
+                        campo.appendChild(info);
+                    }
+                    const kb = (file.size / 1024).toFixed(1);
+                    info.textContent = 'Seleccionado: ' + file.name + ' (' + kb + ' KB)';
+                } else if (info) {
+                    info.remove();
+                }
+            });
+
+            // En creación nueva (sin archivos cargados), mostrar 1 bloque listo para subir
+            if (lista.querySelectorAll('.archivo-item-card').length === 0) {
+                agregarArchivo();
+            } else {
+                actualizarEstadoUI();
+            }
+        }
+
         // ── Previsualización de imagen ──
         const imagenInput = document.getElementById('{{ form.imagen.id_for_label }}');
-        const previewContainer = document.querySelector('.imagen-preview');
-
-        if (imagenInput && !previewContainer) {
-            // Si no hay preview existente, creamos uno para la previsualización
-            imagenInput.addEventListener('change', function(e) {
+        if (imagenInput) {
+            imagenInput.addEventListener('change', function() {
                 const file = this.files[0];
                 if (file && file.type.startsWith('image/')) {
                     const reader = new FileReader();
-                    reader.onload = function(e) {
-                        // Buscar o crear el contenedor de preview
-                        let container = document.querySelector('.imagen-preview');
+                    reader.onload = function(ev) {
+                        let container = imagenInput.parentNode.querySelector('.imagen-preview');
                         if (!container) {
                             container = document.createElement('div');
                             container.className = 'imagen-preview';
-                            this.parentNode.appendChild(container);
+                            imagenInput.parentNode.appendChild(container);
                         }
-                        container.innerHTML = `
-                            <span class="label">Vista previa:</span>
-                            <img src="${e.target.result}" alt="Vista previa">
-                        `;
-                    }.bind(this);
+                        let img = container.querySelector('img');
+                        if (!img) {
+                            container.innerHTML = '<span class="label">Vista previa:</span><img alt="Vista previa">';
+                            img = container.querySelector('img');
+                        }
+                        img.src = ev.target.result;
+                    };
                     reader.readAsDataURL(file);
-                }
-            });
-        }
-
-        // ── Mostrar nombre del archivo seleccionado ──
-        const fileInputs = document.querySelectorAll('.form-control-file');
-        fileInputs.forEach(function(input) {
-            input.addEventListener('change', function(e) {
-                const file = this.files[0];
-                if (file) {
-                    // Buscar el help-text para mostrar el nombre
-                    const helpText = this.parentElement.querySelector('.help-text');
-                    if (helpText) {
-                        const nombreOriginal = helpText.innerHTML;
-                        // Guardar el texto original si no está guardado
-                        if (!helpText.dataset.original) {
-                            helpText.dataset.original = nombreOriginal;
-                        }
-                        helpText.innerHTML = `
-                            <strong>Archivo seleccionado:</strong> ${file.name} 
-                            (${(file.size / 1024).toFixed(1)} KB)
-                            <br>
-                            <span style="color: #8a9ba8;">${helpText.dataset.original}</span>
-                        `;
-                    }
-                }
-            });
-        });
-
-        // ── Validación de fecha en cliente ──
-        const fechaInput = document.getElementById('{{ form.fecha.id_for_label }}');
-        if (fechaInput) {
-            fechaInput.addEventListener('change', function() {
-                const selectedDate = new Date(this.value + 'T00:00:00');
-                const today = new Date();
-                today.setHours(0, 0, 0, 0);
-                
-                if (selectedDate < today) {
-                    // Buscar o crear mensaje de error
-                    let errorMsg = this.parentElement.querySelector('.error-message');
-                    if (!errorMsg) {
-                        errorMsg = document.createElement('div');
-                        errorMsg.className = 'error-message';
-                        this.parentElement.appendChild(errorMsg);
-                    }
-                    errorMsg.textContent = 'La fecha no puede ser anterior a hoy.';
-                    this.classList.add('form-control--error');
-                } else {
-                    // Limpiar error
-                    const errorMsg = this.parentElement.querySelector('.error-message');
-                    if (errorMsg && errorMsg.textContent.includes('anterior a hoy')) {
-                        errorMsg.remove();
-                    }
-                    this.classList.remove('form-control--error');
                 }
             });
         }

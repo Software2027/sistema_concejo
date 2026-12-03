@@ -1,4 +1,5 @@
 from django import forms
+from django.forms import BaseInlineFormSet, inlineformset_factory
 from django.db.models import Q
 from django.contrib.auth.hashers import make_password
 from ciudadano.models import *
@@ -367,12 +368,17 @@ class AudienciaPublicaForm(forms.ModelForm):
         ),
         input_formats=['%H:%M'],
     )
+    eliminar_imagen = forms.BooleanField(
+        required=False,
+        label='Eliminar imagen actual',
+        widget=forms.CheckboxInput(attrs={'class': 'checkbox-eliminar-imagen'}),
+    )
 
     class Meta:
         model = AudienciaPublica
         fields = [
             'titulo', 'descripcion', 'fecha', 'hora', 'lugar',
-            'normativa_antecedentes', 'formulario_inscripcion', 'link_formulario', 'archivo_1', 'archivo_2', 'imagen', 'estado'
+            'normativa_antecedentes', 'formulario_inscripcion', 'link_formulario', 'imagen', 'estado'
         ]
         labels = {
             'titulo': 'Título',
@@ -383,8 +389,6 @@ class AudienciaPublicaForm(forms.ModelForm):
             'normativa_antecedentes': 'Normativa y antecedentes',
             'formulario_inscripcion': 'Formulario de inscripción',
             'link_formulario': 'Link del formulario de inscripción',
-            'archivo_1': 'Archivo 1',
-            'archivo_2': 'Archivo 2',
             'imagen': 'Imagen',
             'estado': 'Estado de publicación',
         }
@@ -397,8 +401,6 @@ class AudienciaPublicaForm(forms.ModelForm):
             'normativa_antecedentes': 'Normativa que regula la audiencia y antecedentes relevantes.',
             'formulario_inscripcion': 'Texto o instrucciones para la inscripción. Se mostrará en un banner destacado.',
             'link_formulario': 'URL del formulario (ej: https://forms.gle/xxx). Se mostrará como botón "Inscribirse aquí".',
-            'archivo_1': 'Documento adicional (PDF, Word, etc.) - El nombre se normalizará automáticamente.',
-            'archivo_2': 'Documento adicional (PDF, Word, etc.) - El nombre se normalizará automáticamente.',
             'imagen': 'Imagen destacada para la audiencia - El nombre se normalizará automáticamente.',
         }
         widgets = {
@@ -421,45 +423,37 @@ class AudienciaPublicaForm(forms.ModelForm):
                 'placeholder': 'Normativa y antecedentes...',
                 'class': 'form-control',
             }),
-            'formulario_inscripcion': forms.Textarea(attrs={  # <-- AGREGAR
+            'formulario_inscripcion': forms.Textarea(attrs={
                 'rows': 6,
                 'placeholder': 'Ej: Para inscribirse, completar el formulario en...',
                 'class': 'form-control',
             }),
-            
-            'link_formulario': forms.URLInput(attrs={  # <-- AGREGAR
+            'link_formulario': forms.URLInput(attrs={
                 'placeholder': 'https://forms.gle/Dhcy7Dap4GnEnU6C7',
                 'class': 'form-control',
             }),
-            'archivo_1': forms.FileInput(attrs={'class': 'form-control'}),
-            'archivo_2': forms.FileInput(attrs={'class': 'form-control'}),
             'imagen': forms.FileInput(attrs={
                 'accept': 'image/*',
-                'class': 'form-control',
+                'class': 'form-control form-control-file',
             }),
             'estado': forms.Select(attrs={'class': 'form-control'}),
         }
 
     def __init__(self, *args, usuario=None, **kwargs):
         super().__init__(*args, **kwargs)
-        
-        # Configurar campos de archivo en edición
+
+        # Configurar imagen en edición
         if self.instance and self.instance.pk:
-            for campo in ['archivo_1', 'archivo_2', 'imagen']:
-                self.fields[campo].required = False
-                # Eliminar el checkbox de "limpiar" que Django agrega automáticamente
-                if hasattr(self.fields[campo].widget, 'clear_checkbox'):
-                    self.fields[campo].widget.clear_checkbox = False
-                # Mostrar el archivo actual si existe
-                archivo_actual = getattr(self.instance, campo)
-                if archivo_actual:
-                    nombre_archivo = archivo_actual.name.split('/')[-1]
-                    self.fields[campo].help_text = f'Archivo actual: <a href="{archivo_actual.url}" target="_blank">{nombre_archivo}</a>. Seleccioná uno nuevo para reemplazarlo.'
-        
+            self.fields['imagen'].required = False
+            if self.instance.imagen:
+                self.fields['imagen'].help_text = 'Seleccioná una nueva imagen para reemplazar la actual (la anterior se eliminará del servidor).'
+
         # Si el usuario es secretaria, forzar estado a borrador
         if usuario and usuario.role == 'secretaria':
             self.fields['estado'].widget = forms.HiddenInput()
             self.fields['estado'].initial = AudienciaPublica.ESTADO_BORRADOR
+
+    MAX_TAMANO_IMAGEN_MB = 10
 
     def clean_estado(self):
         estado = self.cleaned_data.get('estado')
@@ -467,52 +461,86 @@ class AudienciaPublicaForm(forms.ModelForm):
             return AudienciaPublica.ESTADO_BORRADOR
         return estado
 
-    def clean(self):
-        cleaned_data = super().clean()
-        fecha = cleaned_data.get('fecha')
-        
-        if fecha and not self.instance.pk:  # Solo validar si es nueva (sin ID)
-            from django.utils import timezone
-            if fecha < timezone.now().date():
-                raise forms.ValidationError("La fecha no puede ser anterior a hoy.")
-        
-        return cleaned_data
-
-    def clean_archivo_1(self):
-        archivo = self.cleaned_data.get('archivo_1')
-        # Si es None o vacío, permitirlo (no es requerido)
-        if not archivo:
-            return archivo
-        
-        # Verificar que sea un objeto UploadedFile (nuevo archivo subido)
-        # y no un ImageFieldFile existente
-        if hasattr(archivo, 'content_type'):
-            # Validar tamaño (15 MB) solo para archivos nuevos
-            if archivo.size > 15 * 1024 * 1024:
-                raise forms.ValidationError("El archivo no puede superar los 15 MB.")
-        return archivo
-
-    def clean_archivo_2(self):
-        archivo = self.cleaned_data.get('archivo_2')
-        if not archivo:
-            return archivo
-        
-        if hasattr(archivo, 'content_type'):
-            if archivo.size > 15 * 1024 * 1024:
-                raise forms.ValidationError("El archivo no puede superar los 15 MB.")
-        return archivo
-
     def clean_imagen(self):
         imagen = self.cleaned_data.get('imagen')
         if not imagen:
             return imagen
-        
+
         # Solo validar si es un archivo nuevo (UploadedFile)
         if hasattr(imagen, 'content_type'):
-            # Validar que sea una imagen
             if not imagen.content_type.startswith('image/'):
                 raise forms.ValidationError("El archivo debe ser una imagen.")
-            # Validar tamaño (5 MB)
-            if imagen.size > 5 * 1024 * 1024:
-                raise forms.ValidationError("La imagen no puede superar los 5 MB.")
+            if imagen.size > self.MAX_TAMANO_IMAGEN_MB * 1024 * 1024:
+                raise forms.ValidationError(f"La imagen no puede superar los {self.MAX_TAMANO_IMAGEN_MB} MB.")
         return imagen
+
+
+class AudienciaArchivoForm(forms.ModelForm):
+    """Formulario individual para cada documento adjunto de una Audiencia Pública."""
+
+    MAX_TAMANO_ARCHIVO_MB = 50
+
+    class Meta:
+        model = AudienciaArchivo
+        fields = ['titulo', 'archivo']
+        labels = {
+            'titulo': 'Nombre descriptivo (opcional)',
+            'archivo': 'Archivo',
+        }
+        widgets = {
+            'titulo': forms.TextInput(attrs={
+                'class': 'form-control',
+                'placeholder': 'Ej: Decreto de convocatoria, Anexo I (opcional)',
+            }),
+            'archivo': forms.FileInput(attrs={
+                'class': 'form-control form-control-file archivo-adjunto-input',
+            }),
+        }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if self.instance and self.instance.pk and self.instance.archivo:
+            self.fields['archivo'].required = False
+
+    def clean_archivo(self):
+        archivo = self.cleaned_data.get('archivo')
+        if not archivo:
+            return archivo
+
+        if hasattr(archivo, 'content_type'):
+            if archivo.size > self.MAX_TAMANO_ARCHIVO_MB * 1024 * 1024:
+                raise forms.ValidationError(f"El archivo no puede superar los {self.MAX_TAMANO_ARCHIVO_MB} MB.")
+        return archivo
+
+
+class BaseAudienciaArchivoFormSet(BaseInlineFormSet):
+    """Formset con validación estricta del límite máximo de 6 archivos activos."""
+
+    def clean(self):
+        super().clean()
+        if any(self.errors):
+            return
+
+        activos = 0
+        for form in self.forms:
+            if not form.cleaned_data or form.cleaned_data.get('DELETE'):
+                continue
+            if form.cleaned_data.get('archivo') or (form.instance and form.instance.pk):
+                activos += 1
+
+        if activos > AudienciaArchivo.MAX_ARCHIVOS_POR_AUDIENCIA:
+            raise forms.ValidationError(
+                f"Solo se permiten hasta {AudienciaArchivo.MAX_ARCHIVOS_POR_AUDIENCIA} archivos adjuntos por audiencia."
+            )
+
+
+AudienciaArchivoFormSet = inlineformset_factory(
+    AudienciaPublica,
+    AudienciaArchivo,
+    form=AudienciaArchivoForm,
+    formset=BaseAudienciaArchivoFormSet,
+    extra=0,
+    max_num=AudienciaArchivo.MAX_ARCHIVOS_POR_AUDIENCIA,
+    validate_max=True,
+    can_delete=True,
+)

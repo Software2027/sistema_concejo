@@ -154,7 +154,7 @@ def audiencias(request):
     """
     Listado de audiencias públicas publicadas.
     """
-    queryset = AudienciaPublica.objects.filter(estado='publicada')
+    queryset = AudienciaPublica.objects.filter(estado='publicada').prefetch_related('archivos')
 
     # Búsqueda por texto
     q = request.GET.get('q', '').strip()
@@ -199,7 +199,11 @@ def detalle_audiencia(request, pk):
     """
     Detalle de una audiencia pública.
     """
-    audiencia = get_object_or_404(AudienciaPublica, pk=pk, estado='publicada')
+    audiencia = get_object_or_404(
+        AudienciaPublica.objects.prefetch_related('archivos'),
+        pk=pk,
+        estado='publicada',
+    )
 
     # Audiencias recientes para el sidebar (excluyendo la actual)
     recientes = AudienciaPublica.objects.filter(estado='publicada').exclude(pk=pk)[:4]

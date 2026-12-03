@@ -1,6 +1,8 @@
+from django.conf import settings
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
+from django.db import transaction
 from django.db.models import Q
 from django.utils import timezone
 from django.core.paginator import Paginator
@@ -11,11 +13,12 @@ from ciudadano.models import *
 from .models import *
 from .forms import *
 from .decorators import *
+from .decorators import _verificar_sesion_activa
 
 
 
 def _get_usuario(request):
-    return Usuario.objects.filter(id=request.session.get('user_id')).first()
+    return Usuario.objects.filter(id=request.session.get('user_id'), is_active=True).first()
 
 
 # ============================================
@@ -23,7 +26,8 @@ def _get_usuario(request):
 # ============================================
 
 def login_view(request):
-    if request.session.get('user_id'):
+    usuario_activo, _ = _verificar_sesion_activa(request)
+    if usuario_activo:
         return redirect(reverse('panel:dashboard'))
 
     if request.method == 'POST':
@@ -41,11 +45,14 @@ def login_view(request):
                 messages.error(request, 'Tu cuenta está desactivada. Contactá al administrador.')
                 return render(request, 'login.html')
 
+            timeout_segundos = getattr(settings, 'SESSION_COOKIE_AGE', 1800)
             request.session.flush()
             request.session.cycle_key()
-            request.session['user_id']   = usuario.id
-            request.session['user_role'] = usuario.role
-            request.session['user_name'] = usuario.username
+            request.session['user_id']       = usuario.id
+            request.session['user_role']     = usuario.role
+            request.session['user_name']     = usuario.username
+            request.session['last_activity'] = int(timezone.now().timestamp())
+            request.session.set_expiry(timeout_segundos)
 
             return redirect(reverse('panel:dashboard'))
         else:
@@ -627,9 +634,9 @@ def audiencias_lista(request):
     
     # Admin ve todas, secretaría solo las suyas
     if usuario.es_admin():
-        qs = AudienciaPublica.objects.all().order_by('-fecha', '-hora')
+        qs = AudienciaPublica.objects.prefetch_related('archivos').order_by('-fecha', '-hora')
     else:
-        qs = AudienciaPublica.objects.filter(creado_por=usuario).order_by('-fecha', '-hora')
+        qs = AudienciaPublica.objects.filter(creado_por=usuario).prefetch_related('archivos').order_by('-fecha', '-hora')
 
     # Filtros
     q = request.GET.get('q', '').strip()
@@ -674,13 +681,22 @@ def audiencia_crear(request):
     if request.method == 'POST':
         form = AudienciaPublicaForm(request.POST, request.FILES, usuario=usuario)
         form._usuario_role = usuario.role
-        if form.is_valid():
-            audiencia = form.save(commit=False)
-            audiencia.creado_por = usuario
-            if usuario.es_secretaria():
-                audiencia.estado = AudienciaPublica.ESTADO_BORRADOR
-            audiencia.save()
-            
+        formset = AudienciaArchivoFormSet(request.POST, request.FILES, prefix='archivos')
+        if form.is_valid() and formset.is_valid():
+            with transaction.atomic():
+                audiencia = form.save(commit=False)
+                audiencia.creado_por = usuario
+                if usuario.es_secretaria():
+                    audiencia.estado = AudienciaPublica.ESTADO_BORRADOR
+                audiencia.save()
+
+                formset.instance = audiencia
+                archivos = formset.save(commit=False)
+                for idx, adjunto in enumerate(archivos, start=1):
+                    adjunto.audiencia = audiencia
+                    adjunto.orden = idx
+                    adjunto.save()
+
             if usuario.es_secretaria():
                 messages.success(request, f'Audiencia "{audiencia.titulo}" guardada como borrador. El administrador deberá publicarla.')
             else:
@@ -690,10 +706,14 @@ def audiencia_crear(request):
             messages.error(request, 'Por favor, corregí los errores del formulario.')
     else:
         form = AudienciaPublicaForm(usuario=usuario)
+        formset = AudienciaArchivoFormSet(prefix='archivos')
 
     return render(request, 'audiencias/form.html', {
-        'form': form, 
-        'accion': 'Crear', 
+        'form': form,
+        'formset': formset,
+        'max_archivos': AudienciaArchivo.MAX_ARCHIVOS_POR_AUDIENCIA,
+        'max_tamano_mb': AudienciaArchivoForm.MAX_TAMANO_ARCHIVO_MB,
+        'accion': 'Crear',
         'usuario': usuario,
     })
 
@@ -701,7 +721,7 @@ def audiencia_crear(request):
 @admin_or_secretaria_required
 def audiencia_editar(request, pk):
     usuario = _get_usuario(request)
-    audiencia = get_object_or_404(AudienciaPublica, pk=pk)
+    audiencia = get_object_or_404(AudienciaPublica.objects.prefetch_related('archivos'), pk=pk)
 
     # Secretaria solo puede editar sus propias audiencias
     if usuario.es_secretaria() and audiencia.creado_por != usuario:
@@ -711,29 +731,53 @@ def audiencia_editar(request, pk):
     if request.method == 'POST':
         form = AudienciaPublicaForm(request.POST, request.FILES, instance=audiencia, usuario=usuario)
         form._usuario_role = usuario.role
-        if form.is_valid():
-            audiencia = form.save(commit=False)
-            if usuario.es_secretaria():
-                audiencia.estado = AudienciaPublica.ESTADO_BORRADOR
-            audiencia.save()
+        formset = AudienciaArchivoFormSet(request.POST, request.FILES, instance=audiencia, prefix='archivos')
+        if form.is_valid() and formset.is_valid():
+            with transaction.atomic():
+                audiencia = form.save(commit=False)
+                if usuario.es_secretaria():
+                    audiencia.estado = AudienciaPublica.ESTADO_BORRADOR
+                if form.cleaned_data.get('eliminar_imagen') and 'imagen' not in request.FILES:
+                    audiencia.imagen = None
+                audiencia.save()
+
+                archivos = formset.save(commit=False)
+
+                # Eliminar registros y archivos físicos marcados para borrar
+                for obj_eliminar in formset.deleted_objects:
+                    obj_eliminar.delete()
+
+                # Guardar archivos nuevos o actualizados (el reemplazo borra el archivo físico anterior)
+                ultimo_orden = audiencia.archivos.count()
+                for adjunto in archivos:
+                    adjunto.audiencia = audiencia
+                    if not adjunto.pk and not adjunto.orden:
+                        ultimo_orden += 1
+                        adjunto.orden = ultimo_orden
+                    adjunto.save()
+
             messages.success(request, f'Audiencia "{audiencia.titulo}" actualizada correctamente.')
             return redirect('panel:audiencias_lista')
         else:
             messages.error(request, 'Por favor, corregí los errores del formulario.')
     else:
         form = AudienciaPublicaForm(instance=audiencia, usuario=usuario)
+        formset = AudienciaArchivoFormSet(instance=audiencia, prefix='archivos')
 
     return render(request, 'audiencias/form.html', {
-        'form': form, 
-        'accion': 'Editar', 
-        'audiencia': audiencia, 
+        'form': form,
+        'formset': formset,
+        'max_archivos': AudienciaArchivo.MAX_ARCHIVOS_POR_AUDIENCIA,
+        'max_tamano_mb': AudienciaArchivoForm.MAX_TAMANO_ARCHIVO_MB,
+        'accion': 'Editar',
+        'audiencia': audiencia,
         'usuario': usuario,
     })
 
 
 @admin_required
 def audiencia_eliminar(request, pk):
-    audiencia = get_object_or_404(AudienciaPublica, pk=pk)
+    audiencia = get_object_or_404(AudienciaPublica.objects.prefetch_related('archivos'), pk=pk)
     if request.method == 'POST':
         titulo = audiencia.titulo
         audiencia.delete()

@@ -123,9 +123,14 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 LOGIN_URL = '/panel/login/'
 LOGIN_REDIRECT_URL = '/panel/dashboard/'
 
+# Duración de sesión (30 minutos de inactividad, renovable en cada petición)
+SESSION_COOKIE_AGE = 1800          # 30 minutos en segundos
+SESSION_SAVE_EVERY_REQUEST = True  # Renueva la expiración con cada actividad
+SESSION_EXPIRE_AT_BROWSER_CLOSE = False
+
 # Configuración de archivos subidos
-FILE_UPLOAD_MAX_MEMORY_SIZE = 5242880  # 5MB
-DATA_UPLOAD_MAX_MEMORY_SIZE = 5242880
+FILE_UPLOAD_MAX_MEMORY_SIZE = 10 * 1024 * 1024   # 10 MB en RAM (mayores se vuelcan a disco temporal)
+DATA_UPLOAD_MAX_MEMORY_SIZE = 50 * 1024 * 1024   # 50 MB para datos de formulario
 
 # Seguridad (para producción)
 if not DEBUG:

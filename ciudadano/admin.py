@@ -1,11 +1,13 @@
 from django.contrib import admin
 from .models import (
+    AudienciaArchivo,
+    AudienciaPublica,
     Concejal,
     Noticia,
     OrdenDia,
     Sesion,
     MensajeContacto,
-    VisitaContador
+    VisitaContador,
 )
 
 # CONCEJAL
@@ -60,3 +62,19 @@ class VisitaContadorAdmin(admin.ModelAdmin):
     
     def has_delete_permission(self, request, obj=None):
         return False
+
+
+class AudienciaArchivoInline(admin.TabularInline):
+    model = AudienciaArchivo
+    extra = 0
+    max_num = AudienciaArchivo.MAX_ARCHIVOS_POR_AUDIENCIA
+    fields = ['titulo', 'archivo', 'orden']
+
+
+@admin.register(AudienciaPublica)
+class AudienciaPublicaAdmin(admin.ModelAdmin):
+    list_display = ['titulo', 'fecha', 'hora', 'lugar', 'estado']
+    list_filter = ['estado', 'fecha']
+    search_fields = ['titulo', 'descripcion', 'lugar']
+    readonly_fields = ['fecha_carga', 'fecha_actualizacion']
+    inlines = [AudienciaArchivoInline]

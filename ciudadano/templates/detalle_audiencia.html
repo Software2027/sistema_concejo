@@ -11,7 +11,7 @@
 <div class="page-detalle-audiencia">
 
     <!-- Hero con imagen de la audiencia -->
-    <section class="hero-audiencia" style="background-image: url('{% if audiencia.imagen %}{{ audiencia.imagen.url }}{% else %}{% static 'IMG/audiencias/placeholder-hero.jpg' %}{% endif %}')">
+    <section class="hero-audiencia" style="background-image: url('{% if audiencia.imagen %}{{ audiencia.imagen.url }}{% else %}{% static 'IMG/hero-audiencias.jpeg' %}{% endif %}')">
         <div class="hero-overlay"></div>
         <div class="hero-contenido">
             <div class="container">
@@ -81,26 +81,19 @@
                     </div>
 
                     <!-- Archivos adjuntos -->
-                    {% if audiencia.archivo_1 or audiencia.archivo_2 %}
+                    {% if audiencia.archivos.all %}
                         <div class="archivos-section">
                             <h3 class="archivos-titulo">
                                 <i class="fas fa-paperclip"></i> Documentos adjuntos
                             </h3>
                             <div class="archivos-lista">
-                                {% if audiencia.archivo_1 %}
-                                    <a href="{{ audiencia.archivo_1.url }}" target="_blank" class="archivo-link">
-                                        <i class="fas fa-file-pdf"></i>
-                                        <span>Documento 1</span>
+                                {% for adjunto in audiencia.archivos.all %}
+                                    <a href="{{ adjunto.archivo.url }}" target="_blank" rel="noopener" class="archivo-link">
+                                        <i class="{{ adjunto.icono_fa }}"></i>
+                                        <span>{{ adjunto.etiqueta_publica }}</span>
                                         <i class="fas fa-external-link-alt"></i>
                                     </a>
-                                {% endif %}
-                                {% if audiencia.archivo_2 %}
-                                    <a href="{{ audiencia.archivo_2.url }}" target="_blank" class="archivo-link">
-                                        <i class="fas fa-file-pdf"></i>
-                                        <span>Documento 2</span>
-                                        <i class="fas fa-external-link-alt"></i>
-                                    </a>
-                                {% endif %}
+                                {% endfor %}
                             </div>
                         </div>
                     {% endif %}

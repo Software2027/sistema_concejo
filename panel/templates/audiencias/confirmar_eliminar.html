@@ -72,23 +72,16 @@
                 <div class="archivos-asociados">
                     <div class="titulo-secundario">📎 Archivos asociados</div>
                     
-                    {% if objeto.archivo_1 %}
+                    {% for adjunto in objeto.archivos.all %}
                         <div class="archivo-item">
                             <span class="icono">📄</span>
-                            <span class="nombre">{{ objeto.archivo_1.name|cut:'audiencias/' }}</span>
-                            <span class="tamano">{{ objeto.archivo_1.size|filesizeformat }}</span>
-                            <span style="font-size:0.75rem;color:#8a9ba8;">(Archivo 1)</span>
+                            <span class="nombre">{{ adjunto.etiqueta_publica }}</span>
+                            {% if adjunto.tamano_seguro %}
+                                <span class="tamano">{{ adjunto.tamano_seguro|filesizeformat }}</span>
+                            {% endif %}
+                            <span style="font-size:0.75rem;color:#8a9ba8;">(Archivo {{ forloop.counter }})</span>
                         </div>
-                    {% endif %}
-                    
-                    {% if objeto.archivo_2 %}
-                        <div class="archivo-item">
-                            <span class="icono">📄</span>
-                            <span class="nombre">{{ objeto.archivo_2.name|cut:'audiencias/' }}</span>
-                            <span class="tamano">{{ objeto.archivo_2.size|filesizeformat }}</span>
-                            <span style="font-size:0.75rem;color:#8a9ba8;">(Archivo 2)</span>
-                        </div>
-                    {% endif %}
+                    {% endfor %}
                     
                     {% if objeto.imagen %}
                         <div class="archivo-item">
@@ -99,7 +92,7 @@
                         </div>
                     {% endif %}
                     
-                    {% if not objeto.archivo_1 and not objeto.archivo_2 and not objeto.imagen %}
+                    {% if not objeto.archivos.all and not objeto.imagen %}
                         <div class="sin-archivos">No hay archivos asociados.</div>
                     {% endif %}
                 </div>
@@ -138,7 +131,7 @@
     <link rel="stylesheet" href="{% static 'css/pages/panel/audiencias/confirmar_eliminar.css' %}">
 {% endblock %}
 
-{% block js_extra %}
+{% block scripts_panel %}
 <script>
     (function() {
         'use strict';

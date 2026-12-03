@@ -121,16 +121,13 @@
                         </td>
                         <td class="col-archivos">
                             <div class="archivos-icons">
-                                {% if audiencia.archivo_1 %}
-                                    <a href="{{ audiencia.archivo_1.url }}" target="_blank" class="archivo-icon" title="Archivo 1">📄1</a>
-                                {% endif %}
-                                {% if audiencia.archivo_2 %}
-                                    <a href="{{ audiencia.archivo_2.url }}" target="_blank" class="archivo-icon" title="Archivo 2">📄2</a>
-                                {% endif %}
+                                {% for adjunto in audiencia.archivos.all %}
+                                    <a href="{{ adjunto.archivo.url }}" target="_blank" rel="noopener" class="archivo-icon" title="{{ adjunto.etiqueta_publica }}">📄{{ forloop.counter }}</a>
+                                {% endfor %}
                                 {% if audiencia.imagen %}
-                                    <a href="{{ audiencia.imagen.url }}" target="_blank" class="archivo-icon archivo-icon--imagen" title="Imagen">🖼️</a>
+                                    <a href="{{ audiencia.imagen.url }}" target="_blank" rel="noopener" class="archivo-icon archivo-icon--imagen" title="Imagen">🖼️</a>
                                 {% endif %}
-                                {% if not audiencia.archivo_1 and not audiencia.archivo_2 and not audiencia.imagen %}
+                                {% if not audiencia.archivos.all and not audiencia.imagen %}
                                     <span class="archivo-icon" style="background:transparent;border:none;color:#aaa;cursor:default;">—</span>
                                 {% endif %}
                             </div>

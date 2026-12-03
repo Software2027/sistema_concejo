@@ -99,9 +99,9 @@
                                 </p>
                                 <div class="audiencia-footer">
                                     <span class="ver-mas">Ver más <i class="fas fa-arrow-right"></i></span>
-                                    {% if audiencia.archivo_1 or audiencia.archivo_2 %}
-                                        <span class="audiencia-archivos" title="Documentos adjuntos">
-                                            <i class="fas fa-paperclip"></i>
+                                    {% if audiencia.archivos.all %}
+                                        <span class="audiencia-archivos" title="{{ audiencia.archivos.all|length }} documento(s) adjunto(s)">
+                                            <i class="fas fa-paperclip"></i> {{ audiencia.archivos.all|length }}
                                         </span>
                                     {% endif %}
                                 </div>
